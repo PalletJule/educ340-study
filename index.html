@@ -107,7 +107,7 @@ table.stack td:not(:first-child)::before{content:attr(data-l);display:block;font
 [hidden]{display:none!important}.acct button{min-height:36px;padding:4px 12px;font-size:14px;margin-left:6px}.acct b{background:none}.gate{position:fixed;inset:0;z-index:50;background:var(--bg);display:flex;justify-content:center;overflow-y:auto}.gbox{width:min(100%,440px);min-height:100dvh;display:flex;flex-direction:column;padding:16px 24px max(20px,env(safe-area-inset-bottom))}.gtop{display:flex;align-items:center;gap:8px;min-height:44px}.gbrand{font-size:14px;color:var(--sub)}.gicon{border:0;background:none;font-size:24px;min-width:44px;padding:0}.gq{font-size:26px;line-height:1.38;margin:36px 0 8px;letter-spacing:-.01em}.gs{color:var(--sub);font-size:16px;line-height:1.6;margin:0 0 28px}.gin{width:100%;font-size:24px;font-weight:600;line-height:1.4;font-family:inherit;color:var(--ink);background:none;border:0;border-bottom:2px solid var(--line);padding:10px 0;border-radius:0}.gin:focus{outline:none;border-bottom-color:#3182f6}.dots{display:flex;gap:18px;justify-content:center;margin:28px 0 10px}.dots i{width:16px;height:16px;border-radius:50%;background:var(--line);transition:background .12s}.dots i.on{background:var(--ink)}.dots.shake{animation:sh .35s}@keyframes sh{20%,60%{transform:translateX(-8px)}40%,80%{transform:translateX(8px)}}.gerr{min-height:1.6em;text-align:center;color:#f04452;font-size:15px;margin:0 0 8px}.pad{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:auto}.pad button{border:0;background:none;font-size:28px;font-weight:600;line-height:1;font-family:inherit;color:var(--ink);min-height:64px;border-radius:14px}.pad button:active{background:var(--soft)}.gbottom{margin-top:auto;padding-top:16px;display:grid;gap:6px}#g2:not([hidden])~.gbottom{margin-top:12px}#g2{display:flex;flex-direction:column;flex:1}#g2[hidden]{display:none}.cta{width:100%;min-height:56px;border:0;border-radius:16px;background:#3182f6;color:#fff;font-size:17px;font-weight:700}.cta:disabled{opacity:.35}.ghost{border:0;background:none;color:var(--sub);font-size:15px}.gping{margin:0;text-align:center;font-size:12.5px;color:var(--sub);overflow-wrap:anywhere}.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);background:#191f28;color:#fff;padding:12px 18px;border-radius:14px;font-size:15px;opacity:0;pointer-events:none;transition:.25s;z-index:60;max-width:calc(100% - 32px)}.toast.show{opacity:1;transform:translate(-50%,0)}@media(prefers-reduced-motion:reduce){.dots.shake{animation:none}.toast,.dots i{transition:none}}
 </style></head><body>
 <div id="gate" class="gate" role="dialog" aria-modal="true" aria-labelledby="gq1" hidden><div class="gbox">
-<div class="gtop"><button type="button" id="gback" class="gicon" aria-label="뒤로" hidden>←</button><span class="gbrand">교육사회학 기말 학습지 · v1.4</span></div>
+<div class="gtop"><button type="button" id="gback" class="gicon" aria-label="뒤로" hidden>←</button><span class="gbrand">교육사회학 기말 학습지 · v1.5</span></div>
 <section id="g1"><h2 class="gq" id="gq1">이름을 알려주세요</h2><p class="gs">다른 기기에서 이어 볼 때 쓰는 이름이에요.<br>실명 대신 별명도 괜찮아요.</p>
 <input id="nm" class="gin" maxlength="30" autocomplete="username" placeholder="이름 또는 별명" aria-label="이름 또는 별명"></section>
 <section id="g2" hidden><h2 class="gq" id="g2q">PIN 4자리를 입력해주세요</h2><p class="gs" id="g2s"></p>
@@ -136,8 +136,8 @@ table.stack td:not(:first-child)::before{content:attr(data-l);display:block;font
 <p><b>시험</b> · 강의계획서상 15주차에 서술형·단답형 대면 지필, 40점. 학생 문항은 일부가 출제된다는 안내에 따라 대비한다.</p>
 <h3>자료 표시</h3>
 <p>W7 p.25–27은 W7 강의안 PDF의 25~27번째 쪽을 뜻한다. 그래프 수치와 제도 사례는 강의안에 제시된 시점과 기준을 따른다.</p><p>학습지의 답안과 채점 요소는 수업 자료에 근거한 연습용이다.</p>
-<h3>문제 지도 <small>학생 문제 38개 · 모의 8개</small></h3>
-<div class="grid" id="grid"><a href="#q01" data-g="q01">01</a><a href="#q02" data-g="q02">02</a><a href="#q03" data-g="q03">03</a><a href="#q04" data-g="q04">04</a><a href="#q05" data-g="q05">05</a><a href="#q06" data-g="q06">06</a><a href="#q07" data-g="q07">07</a><a href="#q08" data-g="q08">08</a><a href="#q09" data-g="q09">09</a><a href="#q10" data-g="q10">10</a><a href="#q11" data-g="q11">11</a><a href="#q12" data-g="q12">12</a><a href="#q13" data-g="q13">13</a><a href="#q14" data-g="q14">14</a><a href="#q15" data-g="q15">15</a><a href="#q16" data-g="q16">16</a><a href="#q17" data-g="q17">17</a><a href="#q18" data-g="q18">18</a><a href="#q19" data-g="q19">19</a><a href="#q20" data-g="q20">20</a><a href="#q21" data-g="q21">21</a><a href="#q22" data-g="q22">22</a><a href="#q23" data-g="q23">23</a><a href="#q24" data-g="q24">24</a><a href="#q25" data-g="q25">25</a><a href="#q26" data-g="q26">26</a><a href="#q27" data-g="q27">27</a><a href="#q28" data-g="q28">28</a><a href="#q29" data-g="q29">29</a><a href="#q30" data-g="q30">30</a><a href="#q31" data-g="q31">31</a><a href="#q32" data-g="q32">32</a><a href="#q33" data-g="q33">33</a><a href="#q34" data-g="q34">34</a><a href="#q35" data-g="q35">35</a><a href="#q36" data-g="q36">36</a><a href="#q37" data-g="q37">37</a><a href="#q38" data-g="q38">38</a><a href="#m1" data-g="m1">M1</a><a href="#m2" data-g="m2">M2</a><a href="#m3" data-g="m3">M3</a><a href="#m4" data-g="m4">M4</a><a href="#m5" data-g="m5">M5</a><a href="#m6" data-g="m6">M6</a><a href="#m7" data-g="m7">M7</a><a href="#m8" data-g="m8">M8</a></div>
+<h3>문제 지도 <small>학생 문제 38개 · 모의 8개 · 강의안 연습 12개</small></h3>
+<div class="grid" id="grid"><a href="#q01" data-g="q01">01</a><a href="#q02" data-g="q02">02</a><a href="#q03" data-g="q03">03</a><a href="#q04" data-g="q04">04</a><a href="#q05" data-g="q05">05</a><a href="#q06" data-g="q06">06</a><a href="#q07" data-g="q07">07</a><a href="#q08" data-g="q08">08</a><a href="#q09" data-g="q09">09</a><a href="#q10" data-g="q10">10</a><a href="#q11" data-g="q11">11</a><a href="#q12" data-g="q12">12</a><a href="#q13" data-g="q13">13</a><a href="#q14" data-g="q14">14</a><a href="#q15" data-g="q15">15</a><a href="#q16" data-g="q16">16</a><a href="#q17" data-g="q17">17</a><a href="#q18" data-g="q18">18</a><a href="#q19" data-g="q19">19</a><a href="#q20" data-g="q20">20</a><a href="#q21" data-g="q21">21</a><a href="#q22" data-g="q22">22</a><a href="#q23" data-g="q23">23</a><a href="#q24" data-g="q24">24</a><a href="#q25" data-g="q25">25</a><a href="#q26" data-g="q26">26</a><a href="#q27" data-g="q27">27</a><a href="#q28" data-g="q28">28</a><a href="#q29" data-g="q29">29</a><a href="#q30" data-g="q30">30</a><a href="#q31" data-g="q31">31</a><a href="#q32" data-g="q32">32</a><a href="#q33" data-g="q33">33</a><a href="#q34" data-g="q34">34</a><a href="#q35" data-g="q35">35</a><a href="#q36" data-g="q36">36</a><a href="#q37" data-g="q37">37</a><a href="#q38" data-g="q38">38</a><a href="#m1" data-g="m1">M1</a><a href="#m2" data-g="m2">M2</a><a href="#m3" data-g="m3">M3</a><a href="#m4" data-g="m4">M4</a><a href="#m5" data-g="m5">M5</a><a href="#m6" data-g="m6">M6</a><a href="#m7" data-g="m7">M7</a><a href="#m8" data-g="m8">M8</a><a href="#p1" data-g="p1">P1</a><a href="#p2" data-g="p2">P2</a><a href="#p3" data-g="p3">P3</a><a href="#p4" data-g="p4">P4</a><a href="#p5" data-g="p5">P5</a><a href="#p6" data-g="p6">P6</a><a href="#p7" data-g="p7">P7</a><a href="#p8" data-g="p8">P8</a><a href="#p9" data-g="p9">P9</a><a href="#p10" data-g="p10">P10</a><a href="#p11" data-g="p11">P11</a><a href="#p12" data-g="p12">P12</a></div>
 <p class="legend">초록은 맞힌 문제, 주황은 다시 볼 문제입니다.</p>
 <div class="acct"><p class="legend" id="loggedin" hidden><b id="whoami"></b> 이름으로 보는 중 <button type="button" id="out">로그아웃</button></p>
 <p class="legend" id="loggedout">로그인하지 않았어요 <button type="button" id="loginbtn">이름과 PIN으로 로그인</button></p>
@@ -175,6 +175,42 @@ table.stack td:not(:first-child)::before{content:attr(data-l);display:block;font
 <div class="tw"><table class="pairs"><thead><tr><th>구분</th><th>강의안에 나온 관계</th></tr></thead><tbody><tr><td data-l="구분">사회교육·평생교육</td><td data-l="강의안에 나온 관계">사회교육법이 평생교육법으로 전부개정. 강의안은 헌법 제31조 ⑤ 국가의 평생교육 진흥 의무, ⑥ 교육제도 등의 법률 규정을 제시한다. 평생교육법 제2조의 법적 정의는 학교 정규교육과정 외 조직적 교육활동이다.</td></tr><tr><td data-l="구분">성인교육·평생학습</td><td data-l="강의안에 나온 관계">Rubenson은 영미권 일부에서 평생학습이 성인교육의 의미로 좁혀 쓰인다고 지적. 성인은 생물학적 연령·사회적 역할·심리적 인식으로 정의할 수 있다.</td></tr><tr><td data-l="구분">고등교육·평생학습</td><td data-l="강의안에 나온 관계">한숭희·이은정은 지식경제 속 대학 보편화와 성인계속교육을 함께 본다. 청년 초기교육의 과잉 공급과 성인의 계속교육 수요가 공존할 수 있어 두 체제의 연결을 제안한다.</td></tr></tbody></table></div>
 <p>토의에서 1974년생 ‘뻔후’ 장단점, 계약학과와 Ayala-Hurtado의 ‘<b class="k">기대 경계성</b>’을 다뤘다. 기대 경계성은 대졸자가 학위 이후에 기대한 미래와 불확실한 현재 사이에 머무는 경험을 생각해 보는 개념이다.</p>
 <aside class="note tip"><strong>4주차와 8주차</strong><p>로컬 폴더에서 별도 강의안을 찾지 못했다. 강의계획서에는 4주차 중간과제 1, 8주차 중간과제 2 제출이 표시되어 있다.</p><p>W3와 W5의 ‘Learning Journey’ 연결 범위는 W5 p.16을 참고한다.</p></aside>
+<h3 class="qh">이 단원 문제 <small>학생 출제 문제가 없는 단원이라 모의문제와 강의안 연습문제로 점검합니다</small></h3>
+<article class="q" id="um2" data-id="m2">
+<header><span class="num">모의 M2</span><h4>학습의 시간과 공간</h4><span class="tag">W3</span><span class="tag">5점</span></header>
+<div class="prompt"><p>회사가 대학과 협력해 재직자 야간 과정을 운영한다. lifelong과 lifewide를 각각 적용하고, 이 제도에 대한 평생교육 담론의 상반된 평가를 하나씩 쓰시오.</p></div>
+<textarea rows="2" placeholder="내 답을 먼저 써 보세요" aria-label="모의 M2 내 답"></textarea>
+<details><summary>해설 보기</summary><div class="ans"><p>야간 과정은 교육이 청소년기를 넘어 성인기까지 이어진다는 점에서 <b class="k">lifelong</b>이다. 대학·일터·일상 등 교육이 이루어지는 공간과 활동을 연결한다는 점에서 <b class="k">lifewide</b>다.</p><p>개인이 필요한 배움에 접근할 수 있게 돕는 제도일 수 있고, 회사가 원하는 역량을 근로자가 자신의 시간과 비용으로 스스로 갖추도록 요구하는 방식이 될 수도 있다.</p><p class="meta"><span>채점</span>시간 1, 공간 1, 학습 자율화 1, 국가·기업의 요구나 개인 책임 1, 사례 연결 1.</p><p class="meta"><span>근거</span>W3 p.3–10, 16.</p></div></details>
+<div class="mark"><button type="button" data-v="ok">맞혔다</button><button type="button" data-v="re">다시 볼 문제</button></div>
+</article>
+<article class="q" id="p1" data-id="p1">
+<header><span class="num">연습 P1</span><h4>학습사회로의 전환</h4><span class="tag">W3</span><span class="tag">강의안 연습</span></header>
+<div class="prompt"><p>강의안은 학교교육 사회에서 평생학습 사회로의 전환이 교육 체계 밖의 제도까지 바꾼다고 말한다. 그 제도를 두 가지 이상 쓰고, Hutchins(1968)·조대연(2021)·곽삼근(2013)이 학습사회를 정의할 때 각각 강조한 점을 쓰시오.</p></div>
+<textarea rows="2" placeholder="내 답을 먼저 써 보세요" aria-label="연습 P1 내 답"></textarea>
+<details><summary>해설 보기</summary><div class="ans"><p>전환은 교육 체계뿐 아니라 <b>학력 제도</b>, <b>자격 제도</b>, 인재 양성과 관리 방식, <b class="k">사회적 선발</b> 제도, 나아가 사회 체계의 유지 방식까지 바꾸어 총체적 사회 변혁으로 이어진다. Hutchins는 누구나 평생에 걸쳐 교육받을 수 있고 배움과 자아실현, 인간다워지는 것 자체가 목표가 되는 사회를 강조한다.</p><p>조대연은 시간과 공간의 초월성, 모두를 위한 평등에 기초한 대중성, 통합성에 기반한 학습의 지원·관리·평가를 강조한다. 곽삼근은 학습이 삶의 중심이 되는 <b>학습의 일상화</b>를 강조한다.</p><p class="meta"><span>채점</span>교육 체계 밖 제도 2개 각 1, 세 학자의 강조점 각 1.</p><p class="meta"><span>근거</span>W3 p.2–7.</p></div></details>
+<div class="mark"><button type="button" data-v="ok">맞혔다</button><button type="button" data-v="re">다시 볼 문제</button></div>
+</article>
+<article class="q" id="p2" data-id="p2">
+<header><span class="num">연습 P2</span><h4>제2세대 학교 비판과 평생교육</h4><span class="tag">W3</span><span class="tag">강의안 연습</span></header>
+<div class="prompt"><p>한숭희(2002)가 1970년대 평생교육 담론을 ‘제2세대 학교 비판론’이라 부른 이유를 설명하시오. 또 평생교육을 사회교육의 ‘또 다른 포장’으로 보는 이해를 한숭희가 비판한 까닭을 쓰시오.</p></div>
+<textarea rows="2" placeholder="내 답을 먼저 써 보세요" aria-label="연습 P2 내 답"></textarea>
+<details><summary>해설 보기</summary><div class="ans"><p>평생교육 담론은 학교교육학이 결과적으로 만들어 낸 <b>구조적으로 닫힌 교육담론</b>을 해체하고, 교육담론이 스스로 생성·구성되는 진화 가능성, 곧 비판적 자생력을 되살리려는 시도에서 출발했기 때문이다. 한숭희는 평생교육을 ‘교육을 무엇으로 이해할 것인가’에 답하는 하나의 <b>패러다임(인식틀)</b>으로 본다.</p><p>그래서 평생교육을 묻는 일은 교육이 무엇인지 묻는 데서 다시 시작해야 하며, 평생교육을 과거 사회교육을 대신하는 한정된 의미로 보면 그 뜻을 격하하게 된다.</p><p class="meta"><span>채점</span>닫힌 교육담론의 해체 1, 비판적 자생력 복원 1, 패러다임·인식틀 1, 사회교육 대체로 좁히는 이해의 한계 1.</p><p class="meta"><span>근거</span>W3 p.2–7, 12.</p></div></details>
+<div class="mark"><button type="button" data-v="ok">맞혔다</button><button type="button" data-v="re">다시 볼 문제</button></div>
+</article>
+<article class="q" id="p3" data-id="p3">
+<header><span class="num">연습 P3</span><h4>형식·비형식·무형식과 두 가지 확대</h4><span class="tag">W3</span><span class="tag">강의안 연습</span></header>
+<div class="prompt"><p>고등학교 정규 수업, 주민센터의 성인 문해 강좌, 유튜브를 보며 혼자 요리를 익히는 일을 형식교육·비형식교육·무형식교육으로 분류하시오. 이어 평생교육의 ‘물리적 확대’와 ‘화학적 확대’를 구별하시오.</p></div>
+<textarea rows="2" placeholder="내 답을 먼저 써 보세요" aria-label="연습 P3 내 답"></textarea>
+<details><summary>해설 보기</summary><div class="ans"><p>고등학교 정규 수업은 <b>형식교육</b>, 주민센터 성인 문해 강좌는 학교 밖에서 조직된 <b>비형식교육</b>, 유튜브로 요리를 익히는 일은 일상 경험 속 <b>무형식교육</b>이다. 평생교육은 시간축(<b class="k">lifelong</b>)과 공간축(<b class="k">lifewide</b>)을 따라 이 셋을 교육의 영역 안에 엮는다.</p><p><b class="k">물리적 확대</b>는 교육의 대상·시기·장소를 넓히는 변화이고, <b class="k">화학적 확대</b>는 그동안 분절되어 있던 교육 부문들이 서로 연계되면서 교육을 이해하는 틀 자체가 바뀌는 변화로 풀 수 있다.</p><p class="meta"><span>채점</span>세 사례 분류 각 1, 물리적·<b class="k">화학적 확대</b>의 구별 1.</p><p class="meta"><span>근거</span>W3 p.8–12. 강의안은 형식·비형식·무형식교육과 ‘물리적 확대 vs. 화학적 확대’를 용어로만 제시한다. 각 용어의 풀이는 이 학습지의 정리다.</p></div></details>
+<div class="mark"><button type="button" data-v="ok">맞혔다</button><button type="button" data-v="re">다시 볼 문제</button></div>
+</article>
+<article class="q" id="p4" data-id="p4">
+<header><span class="num">연습 P4</span><h4>법·성인교육·고등교육과 평생교육</h4><span class="tag">W3</span><span class="tag">강의안 연습</span></header>
+<div class="prompt"><p>사회교육법 제2조와 평생교육법 제2조가 각각 교육을 정의하는 방식의 공통점 하나를 쓰시오. 이어 Rubenson(2011)이 지적한 평생학습 개념 사용의 문제와, 한숭희·이은정(2016)이 제안한 대학의 발전 방향을 쓰시오.</p></div>
+<textarea rows="2" placeholder="내 답을 먼저 써 보세요" aria-label="연습 P4 내 답"></textarea>
+<details><summary>해설 보기</summary><div class="ans"><p>두 법 모두 <b>학교(정규)교육을 제외한 모든 형태의 조직적인 교육활동</b>으로 정의한다. 평생교육법은 여기에 학력보완교육, 성인 문해교육, <b class="k">직업능력</b> 향상교육, 성인 진로개발역량 향상교육, 인문교양교육, 문화예술교육, 시민참여교육 등을 열거한다.</p><p>Rubenson은 영미권 성인교육계에서 평생학습이 그 한 부분인 <b>성인학습</b>과 같은 뜻으로 좁게 쓰인다고 지적했다. 한숭희·이은정은 한국의 대학 과다공급이 청년층 초기교육에서만 나타나는 현상이고 성인계속교육 차원을 간과한다고 보며, 대학을 고등교육과 평생학습이 연결된 <b>고등평생학습복합체제</b>로 발전시키자고 제안한다.</p><p class="meta"><span>채점</span>두 법의 공통 정의 1, Rubenson의 지적 1, 초기교육 과잉과 성인계속교육 간과 1, 고등평생학습복합체제 1.</p><p class="meta"><span>근거</span>W3 p.13–17.</p></div></details>
+<div class="mark"><button type="button" data-v="ok">맞혔다</button><button type="button" data-v="re">다시 볼 문제</button></div>
+</article>
 <p class="mref">모의시험에서 다시 점검 <a href="#m2">M2</a></p>
 </section><section class="unit" id="w5"><p class="kicker">W5 · EDUC340_W5.pdf · 16쪽</p><h2>기능주의 교육이론</h2>
 <h3>사회를 어떻게 보는가 <small>p.2–7</small></h3>
@@ -598,6 +634,35 @@ table.stack td:not(:first-child)::before{content:attr(data-l);display:block;font
 <p><b>역기능</b></p><ol class="nums"><li><span class="n">①</span><div>암기 위주</div></li><li><span class="n">②</span><div>교육과정 일부만 평가</div></li><li><span class="n">③</span><div>선택적 교수·학습</div></li><li><span class="n">④</span><div>벼락치기와 정상 학습습관 약화</div></li><li><span class="n">⑤</span><div>불안과 부정행위 등 비정상 행동</div></li><li><span class="n">⑥</span><div>교육과정·교육방법 개혁 저해.</div></li></ol>
 <p><b>사회적 기능</b></p><ol class="nums"><li><span class="n">①</span><div><b class="k">사회적 선발</b></div></li><li><span class="n">②</span><div>지식 공식화·위계화</div></li><li><span class="n">③</span><div>사회통제</div></li><li><span class="n">④</span><div>사회질서의 <b class="k">정당화</b>·<b class="k">재생산</b></div></li><li><span class="n">⑤</span><div>문화의 형성과 변화.</div></li></ol><p>‘지식에 대한 <b class="k">관료적 세례</b>’는 시험이 공식적으로 가치 있는 지식과 답의 표현 방식을 지정한다는 뜻이다.</p>
 <aside class="note check"><strong>스스로 확인</strong><p>생성형 AI가 정답을 잘 맞히는 상황에서 선택형 문항과 풀이 과정 설명을 함께 평가하는 안을 제시하고, 교육적 기능 하나와 사회적 기능 하나를 연결한다. W12 p.14는 학생 출제 활동, p.15는 AI 시대 선발 토의다.</p></aside>
+<h3 class="qh">이 단원 문제 <small>학생 출제 문제가 없는 단원이라 모의문제와 강의안 연습문제로 점검합니다</small></h3>
+<article class="q" id="um7" data-id="m7">
+<header><span class="num">모의 M7</span><h4>시험이 수업을 바꾸는 경로</h4><span class="tag">W12</span><span class="tag">5점</span></header>
+<div class="prompt"><p>한 학교가 선다형 위주의 졸업시험에 토론 기록과 논술형 문항을 추가했다. 평가의 환류를 교육목표·내용·교수활동과 연결하고, 시험의 순기능과 역기능을 각각 하나 쓰시오.</p></div>
+<textarea rows="2" placeholder="내 답을 먼저 써 보세요" aria-label="모의 M7 내 답"></textarea>
+<details><summary>해설 보기</summary><div class="ans"><p>평가에서 토론과 논증이 중요해지면 목표에 논증 능력을 반영하고, 내용에 근거 활용과 반론 검토를 넣으며, 수업은 토론과 논술 연습을 늘릴 수 있다. <b class="k">순기능</b>은 공통 기준으로 최저 학습 수준을 제시하는 것이고, <b class="k">역기능</b>은 점수에 직접 연결되는 토론 기록의 형식만 반복 연습하는 선택적 교수·학습이 생길 수 있다는 점이다.</p><p class="meta"><span>채점</span>목표·내용·교수활동의 변화 각 1, <b class="k">순기능</b> 1, <b class="k">역기능</b> 1.</p><p class="meta"><span>근거</span>W12 p.10–13.</p></div></details>
+<div class="mark"><button type="button" data-v="ok">맞혔다</button><button type="button" data-v="re">다시 볼 문제</button></div>
+</article>
+<article class="q" id="p5" data-id="p5">
+<header><span class="num">연습 P5</span><h4>한국 교육선발의 특성</h4><span class="tag">W12</span><span class="tag">강의안 연습</span></header>
+<div class="prompt"><p>한국 교육선발의 특성 네 가지(입학단계에서의 선발, 상급학교에 의한 선발, 상대적 경쟁선발, 객관식 시험선발) 중 두 가지를 골라 각각 고등학교 교육에 미치는 영향을 쓰시오. 이어 유럽·미국과 비교해 한국의 졸업 단계와 입학·진학 단계 선발이 가진 문제를 각각 쓰시오.</p></div>
+<textarea rows="2" placeholder="내 답을 먼저 써 보세요" aria-label="연습 P5 내 답"></textarea>
+<details><summary>해설 보기</summary><div class="ans"><p><b>입학단계 선발</b>은 ‘입학은 대단히 어려운데 졸업은 매우 쉬운’ 구조라, 고등학생의 학습 부담을 과도하게 높여 청소년기의 정상적 발달을 저해하고 고등학교 교육 전체를 비정상적으로 만든다. <b>상급학교에 의한 선발</b>에서는 대학이 입시를 장악하므로 고등학교 교육이 대학의 지배에서 벗어나지 못하는 교육의 비민주성이 생기고, 대학의 학문 중심 성향을 반영해 창의력·종합적 사고력·비판력보다 암기력·이해력을 주로 재는 문제가 출제된다.</p><p><b>상대적 경쟁선발</b>은 얼마나 배웠는지보다 석차에 관심을 두게 하고 평가기준을 질적으로 단순화한다. <b>객관식 시험선발</b>은 채점자의 주관성뿐 아니라 수험생의 주관적 답안 작성을 배제한다.</p><p>평가방식은 교육의 성격까지 결정하며, 객관식 평가에 대비하는 장기간의 훈련은 <b>권위주의적 사회구조에 쉽게 순응하는 인간</b>을 형성한다. 졸업 단계에서 유럽은 바칼로레아·아비투어 같은 엄격한 심사를 거치지만, 한국은 수학 연한과 기준 교과단위를 이수하면 형식적 졸업사정으로 졸업장을 주므로 교육의 질 관리 문제가 생긴다.</p><p>입학·진학 단계에서 유럽과 미국은 대학 입시 경쟁의 강도가 낮은 <b>분산선발</b>이라 중등학교 교육이 정상적으로 운영되지만, 한국은 대학입학 단계에 선발을 몰아 둔 <b>집중선발</b>이라 입시경쟁이 치열하다.</p><p class="meta"><span>채점</span>고른 특성의 영향 각 2(객관식을 고르면 답안 작성 배제와 권위주의 순응 포함), 졸업 단계의 질 관리 문제 1, 분산선발과 집중선발 1.</p><p class="meta"><span>근거</span>W12 p.2–9.</p></div></details>
+<div class="mark"><button type="button" data-v="ok">맞혔다</button><button type="button" data-v="re">다시 볼 문제</button></div>
+</article>
+<article class="q" id="p6" data-id="p6">
+<header><span class="num">연습 P6</span><h4>시험의 교육적 기능</h4><span class="tag">W12</span><span class="tag">강의안 연습</span></header>
+<div class="prompt"><p>Butterfield(1990)와 Montgomery(1978)가 제시한 시험의 목적·기능을 각각 두 가지 이상 쓰시오. 이어 ‘평가는 교육의 결과에 대한 행위라기보다 교육적 행위 그 자체’라는 말을 Tyler의 교육과정 모형으로 설명하시오.</p></div>
+<textarea rows="2" placeholder="내 답을 먼저 써 보세요" aria-label="연습 P6 내 답"></textarea>
+<details><summary>해설 보기</summary><div class="ans"><p>Butterfield는 시험의 목적을 ① 동기유발 ② 진단 ③ 성적증명 ④ 선발로 제시했다. Montgomery는 ① 자격부여 ② 경쟁촉진 ③ 선발 ④ 목표와 유인 ⑤ 교육과정 결정 ⑥ 학습성취의 확<b class="k">인과</b> 미래학습의 예언을 제시했다.</p><p>Tyler 모형은 <span class="flow"><span>교육목표</span><i>→</i><span>교육내용</span><i>→</i><span>교수활동</span><i>→</i><span>평가</span></span>로 이어진다. 평가는 결과를 측정·확인·가치판단하는 데서 끝나지 않고 다시 목표·내용·교수활동으로 <b>환류</b>되어 영향을 주므로, 그 자체가 교육적 행위가 된다.</p><p class="meta"><span>채점</span>Butterfield 2개 1, Montgomery 2개 1, 네 단계 모형 1, <b class="k">환류</b> 1.</p><p class="meta"><span>근거</span>W12 p.10–11. 강의안 표기는 ‘Tylor(1902-1994)’다.</p></div></details>
+<div class="mark"><button type="button" data-v="ok">맞혔다</button><button type="button" data-v="re">다시 볼 문제</button></div>
+</article>
+<article class="q" id="p7" data-id="p7">
+<header><span class="num">연습 P7</span><h4>지식에 대한 관료적 세례</h4><span class="tag">W12</span><span class="tag">강의안 연습</span></header>
+<div class="prompt"><p>‘시험은 지식에 대한 관료적 세례이다’라는 말의 뜻을 설명하시오. 이어 시험의 사회적 기능 다섯 가지 중 두 가지를 골라 이 말과 연결하시오.</p></div>
+<textarea rows="2" placeholder="내 답을 먼저 써 보세요" aria-label="연습 P7 내 답"></textarea>
+<details><summary>해설 보기</summary><div class="ans"><p>시험은 세속적 지식을 성스러운 지식으로 바꾸는 공식적 의식과 같다. 무엇이 가치 있는 지식이고 어떻게 표현해야 하는지를 시험이 공식적으로 정해 학생에게 요구한다는 뜻이다.</p><p><b>지식의 공식화와 위계화</b>와 연결하면, 시험에 나오는 지식은 공인된 지식이 되고 나오지 않는 지식보다 위에 놓인다. <b>사회질서의 정당화와 재생산</b>과 연결하면, 지식의 사회적 의미규정과 표현방식을 강요하면서 지배문화와 그 가치관을 정당한 것으로 주입하게 된다.</p><p>그 밖의 기능은 <b class="k">사회적 선발</b>, 사회통제, 문화의 형성과 변화다.</p><p class="meta"><span>채점</span><b class="k">관료적 세례</b>의 뜻 2, 고른 기능의 연결 각 1.</p><p class="meta"><span>근거</span>W12 p.12–13. 강의안은 다섯 기능의 이름만 제시한다. 기능과 ‘관료적 세례’를 잇는 풀이는 이 학습지의 해석이다.</p></div></details>
+<div class="mark"><button type="button" data-v="ok">맞혔다</button><button type="button" data-v="re">다시 볼 문제</button></div>
+</article>
 <p class="mref">모의시험에서 다시 점검 <a href="#m7">M7</a></p>
 </section><section class="unit" id="w13a"><p class="kicker">W13 · EDUC340_W13.pdf · p.1–19</p><h2>학업성취의 측정과 결정요인</h2>
 <h3>학업성취를 어떻게 읽는가 <small>p.2–12</small></h3>
@@ -607,6 +672,28 @@ table.stack td:not(:first-child)::before{content:attr(data-l);display:block;font
 <p>디지털 세계에서의 학습은 모델링·프로그래밍으로 문제를 풀고 계획·점검·조정하는 능력도 관찰한다. 해양 생태계 모형 및 Karel 거북이 코딩이 예시다.</p><p>2022 창의적 사고력 예시는 같은 삽화에 서로 다른 제목 3개를 붙이는 과제다. p.11–12의 거리뷰 검색 활동도 서로 다른 정보 탐색과제의 사례로 읽을 수 있다.</p>
 <h3>학업성취를 만드는 요인 <small>p.13–19</small></h3>
 <div class="tw"><table class="pairs"><thead><tr><th>수준</th><th>핵심과 해석할 때 주의할 점</th></tr></thead><tbody><tr><td data-l="수준">개인</td><td data-l="핵심과 해석할 때 주의할 점">지능과 성취의 상관은 강의안에서 .50~.70. 지능검사에는 유전 외 환경과 계층문화의 영향도 들어간다. 적성, 흥미, 성별·나이·국적, 보충·사교육도 관련 요인.</td></tr><tr><td data-l="수준">학교</td><td data-l="핵심과 해석할 때 주의할 점">시설·재정·교구·학급 규모, 학교풍토·유형, 교사의 실력·열의·학생 관계 등의 조합. Coleman(1966)은 당시 관찰된 격차를 학교의 교육조건 차이만으로 설명하기 어렵다는 논쟁을 촉발했다.</td></tr><tr><td data-l="수준">가정</td><td data-l="핵심과 해석할 때 주의할 점"><b class="k">재정자본</b>(지출·물질 자원), <b class="k">인간자본</b>(부모 지식·경험·기술), <b class="k">문화자본</b>(학교가 가치 있게 인정하는 문화), <b class="k">사회자본</b>(부모·학교·지역의 관계). 가족구조·대화·가정 언어·형제 수 등도 작동한다.</td></tr><tr><td data-l="수준">지역</td><td data-l="핵심과 해석할 때 주의할 점">지역사회 <i class="ar">→</i> 학교 특성 <i class="ar">→</i> 성취. 건강·주거·복지, 소득·지방재정, 취업, 인구 이동·밀도·계층, 주민의 지식 등 생태학적 맥락을 고려한다.</td></tr><tr><td data-l="수준">사교육</td><td data-l="핵심과 해석할 때 주의할 점">보충 또는 경쟁 목적. 강의안의 2024<i class="ar">→</i>2025 참여율 80.0%<i class="ar">→</i>75.7%. 전체 학생과 참여 학생의 비용 평균은 분모가 다르며, 사교육 효과 연구의 결과는 엇갈린다.</td></tr></tbody></table></div>
+<h3 class="qh">이 단원 문제 <small>학생 출제 문제가 없는 단원이라 모의문제와 강의안 연습문제로 점검합니다</small></h3>
+<article class="q" id="um8" data-id="m8">
+<header><span class="num">모의 M8</span><h4>사교육과 성취의 해석</h4><span class="tag">W13</span><span class="tag">5점</span></header>
+<div class="prompt"><p>사교육 참여 학생의 평균 점수가 더 높은 경우, 이것만으로 사교육 효과를 확정할 수 있는가? 가능한 다른 요인 두 가지와 학교에서 시도할 개선 방안 하나를 쓰시오.</p></div>
+<textarea rows="2" placeholder="내 답을 먼저 써 보세요" aria-label="모의 M8 내 답"></textarea>
+<details><summary>해설 보기</summary><div class="ans"><p>참여 집단과 비참여 집단의 <b class="k">원래 차이</b>까지 섞일 수 있으므로 평균 점수 차이만으로 효과를 확정할 수 없다. 부모 SES는 사교육 접근과 학습환경에 모두 영향을 줄 수 있고, 기존 성취 수준도 추가 학습 참여와 향후 성적에 영향을 줄 수 있다.</p><p>학교가 기초학력 진단 후 무료 소집단 보충수업을 제공하고 시작점과 성취 변화 및 접근 격차를 함께 확인할 수 있다.</p><p class="meta"><span>채점</span><b class="k">인과</b> 해석의 한계 1, 다른 요인과 경로 2, 실행안 1, 평가 방법 1.</p><p class="meta"><span>근거</span>W13 p.13–23.</p></div></details>
+<div class="mark"><button type="button" data-v="ok">맞혔다</button><button type="button" data-v="re">다시 볼 문제</button></div>
+</article>
+<article class="q" id="p8" data-id="p8">
+<header><span class="num">연습 P8</span><h4>평균과 분포를 함께 읽기</h4><span class="tag">W13</span><span class="tag">강의안 연습</span></header>
+<div class="prompt"><p>PISA 2025에서 한국의 읽기 평균은 515점에서 501점으로 떨어졌고, 상위 성취수준(5수준 이상) 비율은 13.3%<i class="ar">→</i>10.3%, 하위 성취수준(2수준 미달) 비율은 14.7%<i class="ar">→</i>17.8%로 바뀌었다. 평균만 볼 때와 분포를 함께 볼 때 알 수 있는 것의 차이를 쓰고, 이 결과만으로 ‘한국 학생의 학업성취 전체가 떨어졌다’고 말할 수 없는 이유를 학업성취의 정의로 설명하시오.</p></div>
+<textarea rows="2" placeholder="내 답을 먼저 써 보세요" aria-label="연습 P8 내 답"></textarea>
+<details><summary>해설 보기</summary><div class="ans"><p>평균은 집단의 중심이 내려갔다는 것만 보여 준다. 분포를 함께 보면 상위는 3.0%p 줄고 하위는 3.1%p 늘어 <b>분포 전체가 아래로 이동</b>했고, 저성취 학생이 늘었다는 점까지 알 수 있다.</p><p><b>학업성취</b>는 지식·사회적 능력·가치관·예술능력·운동기능 등 <b>인지적·정의적·신체적</b> 학습결과의 총칭이다. 읽기라는 한 영역의 성취도로 개인·학교·국가 전체의 <b class="k">학업성취</b>를 해석하면 오류다.</p><p>같은 조사에서도 수학(527<i class="ar">→</i>522)·과학(528<i class="ar">→</i>526)은 유의한 하락으로 제시되지 않았다. 다만 수학도 분포를 보면 상위 비율은 유지되었지만 하위 비율은 16.2%<i class="ar">→</i>18.6%로 2.4%p 늘었다.</p><p class="meta"><span>채점</span>평균의 정보 1, 분포 이동과 저성취 증가 1, <b class="k">학업성취</b>의 세 영역 1, 소수 교과로 일반화하는 오류 1.</p><p class="meta"><span>근거</span>W13 p.2–12.</p></div></details>
+<div class="mark"><button type="button" data-v="ok">맞혔다</button><button type="button" data-v="re">다시 볼 문제</button></div>
+</article>
+<article class="q" id="p9" data-id="p9">
+<header><span class="num">연습 P9</span><h4>배경이 설명하는 분산과 네 가지 자본</h4><span class="tag">W13</span><span class="tag">강의안 연습</span></header>
+<div class="prompt"><p>PISA 2025 과학에서 한국은 ESCS(경제·사회·문화적 배경)가 설명하는 점수 분산 비율이 7.7%로 OECD 평균 11.6%보다 낮았다. 이것만으로 ‘한국에서는 가정배경이 성적에 거의 영향을 주지 않는다’고 말할 수 있는지 판단하고, 가정배경이 학업성취에 작용하는 네 가지 자본을 쓰시오.</p></div>
+<textarea rows="2" placeholder="내 답을 먼저 써 보세요" aria-label="연습 P9 내 답"></textarea>
+<details><summary>해설 보기</summary><div class="ans"><p>그렇게 말할 수 없다. 설명 분산 비율은 배경과 점수가 얼마나 강하게 관련되는지를 보여 주는 지표이고, 배경에 따른 격차의 크기는 따로 봐야 한다.</p><p>같은 표에서 한국의 사회경제적 상·하위 집단 간 점수 차는 여전히 <b>69점</b>(OECD 평균 85점)이다. 가정배경과 <b class="k">학업성취</b>를 매개하는 네 가지 자본(Dijkstra &amp; Peschar, 2003)은 <b>재정자본</b>(가정이 자녀 공부를 돕기 위해 지출하는 금액), <b>인간자본</b>(부모의 지식·경험·지적 기능), <b>문화자본</b>(Bourdieu, 학교교육과정과 일치도가 높은 문화활동), <b>사회자본</b>(Coleman 1988, 학부모 간 유대와 학교운영위원회 참여 같은 관계)이다.</p><p class="meta"><span>채점</span>판단과 근거(관련의 강도와 격차의 크기 구별, 상·하위 점수 차 69점) 2, 네 자본 각 0.5.</p><p class="meta"><span>근거</span>W13 p.6, 13–19, 24. 강의안의 표는 지표 이름과 수치만 제시한다. 두 지표를 구별하는 풀이는 이 학습지의 해석이다.</p></div></details>
+<div class="mark"><button type="button" data-v="ok">맞혔다</button><button type="button" data-v="re">다시 볼 문제</button></div>
+</article>
 <p class="mref">모의시험에서 다시 점검 <a href="#m8">M8</a></p>
 </section><section class="unit" id="w13b"><p class="kicker">W13 · EDUC340_W13.pdf · p.20–27</p><h2>학교 효과성·성취격차·AI</h2>
 <h3>학교가 바꿀 수 있는 것은 무엇인가 <small>p.20–23</small></h3>
@@ -618,6 +705,28 @@ table.stack td:not(:first-child)::before{content:attr(data-l);display:block;font
 <p>강의안은 수능 수학에 대한 LLM 성과를 2026학년도 시험 평가 연구와 2027학년도 시험 관련 사례로 제시한다. 이는 다양한 도구가 답을 낼 수 있는 상황에 어떤 과정을 <b class="k">학업성취</b>로 볼지 토의하기 위한 자료다.</p>
 <p><b>응용 답안 예시.</b> 개인의 독립 해결력과 AI 보조 상황의 검토·활용 역량을 구별하여 평가한다. 예를 들어 먼저 독립 풀이를 쓰게 한 뒤 AI 답안을 받아 오류를 고치고 선택한 해결 과정을 구술하도록 한다.</p><p>저비용 개별 피드백이 격차를 줄일 수 있고, 유료 접근·기기·교사 지원·검증 문해력의 차이는 격차를 키울 수 있으므로 접근 보장과 활용 교육을 함께 설계한다.</p>
 <aside class="note tip"><strong>W7 연결</strong><p><b class="k">자기충족적 예언</b>은 기제를 설명하고, W13은 이를 대상으로 한 실험·관찰 증거와 <b class="k">재현성</b> 문제를 함께 다룬다. ‘<b class="k">교사의 기대</b>가 성적을 반드시 높인다’로 일반화하지 않는다.</p></aside>
+<h3 class="qh">이 단원 문제 <small>학생 출제 문제가 없는 단원이라 모의문제와 강의안 연습문제로 점검합니다</small></h3>
+<article class="q" id="p10" data-id="p10">
+<header><span class="num">연습 P10</span><h4>교사 기대 연구 두 가지</h4><span class="tag">W13</span><span class="tag">강의안 연습</span></header>
+<div class="prompt"><p>Rosenthal &amp; Jacobson(1968)과 Rist(1970)의 연구를 연구 방법과 발견을 기준으로 비교하시오. 이어 두 연구만으로 ‘교사가 기대하면 성적은 반드시 오른다’고 결론 내릴 수 없는 이유를 쓰시오.</p></div>
+<textarea rows="2" placeholder="내 답을 먼저 써 보세요" aria-label="연습 P10 내 답"></textarea>
+<details><summary>해설 보기</summary><div class="ans"><p>Rosenthal &amp; Jacobson은 <b>실험연구</b>로, <b class="k">교사의 기대</b>만으로 성적이 오를 수 있다는 <b class="k">자기충족적 예언</b>을 제시했고 그 효과는 사회경제적 지위가 낮은 학생에게 더 뚜렷했다. Rist는 <b>관찰연구</b>로, 교사가 학생을 구분하는 방식이 사회계층과 연결되며 기대가 계층 단서로 형성되어 격차를 <b class="k">재생산</b>하는 경로를 보여 주었다.</p><p>Rosenthal &amp; Jacobson의 결과에는 <b>재현성 비판</b>이 있다. Rist가 보여 주듯 기대는 낮게 형성될 수도 있어 격차를 키우는 방향으로 작동할 수 있으므로, 기대가 성적을 반드시 높인다고 일반화할 수 없다.</p><p class="meta"><span>채점</span>두 연구의 방법 각 1, 발견 각 1, <b class="k">재현성</b> 비판 또는 낮은 기대의 경로 1.</p><p class="meta"><span>근거</span>W13 p.20–23. W7 p.25–27의 자기충족적 예언과 연결된다.</p></div></details>
+<div class="mark"><button type="button" data-v="ok">맞혔다</button><button type="button" data-v="re">다시 볼 문제</button></div>
+</article>
+<article class="q" id="p11" data-id="p11">
+<header><span class="num">연습 P11</span><h4>학교가 바꿀 수 있는 것</h4><span class="tag">W13</span><span class="tag">강의안 연습</span></header>
+<div class="prompt"><p>학교 효과성 연구가 학교요인에 집중하는 이유를 쓰시오. 이어 교육여건 연구와 학교문화 연구의 결과를 하나씩 근거로 들어 ‘시설과 예산만 늘리면 성취 격차가 줄어든다’는 주장을 평가하시오.</p></div>
+<textarea rows="2" placeholder="내 답을 먼저 써 보세요" aria-label="연습 P11 내 답"></textarea>
+<details><summary>해설 보기</summary><div class="ans"><p>지능 같은 개인요인은 학교가 통제하기 어려우므로, <b class="k">학교 효과성</b> 연구는 학교가 개입할 수 있는 요인에 집중해 <b class="k">학업성취</b> 향상 방안을 찾는다. 교육여건 격차 해소는 현실적 과제지만, 여건과 성취의 관계를 다수 연구(Simons 1975, Hanushek 1997)는 지지하지 않았고, Coleman(1966)도 학교 교육조건의 차이가 성취 차이를 만든다고 할 수 없다는 결과로 논쟁을 일으켰다.</p><p>반면 Brookover 등(1979)은 학생·교사·교장 풍토로 이루어진 <b>학교풍토</b>가 성취에 뚜렷한 영향을 준다고 보았고, 학업적 성공에 대한 <b class="k">교사의 기대</b>, 학생의 학습능력에 대한 교사의 평가, 교사의 평가와 기대에 대한 학생의 인식, 학생의 무력감 등이 그 내용이다. 따라서 시설과 예산만으로는 부족하고 학교풍토와 교사의 기대를 함께 바꿔야 한다.</p><p class="meta"><span>채점</span>학교요인 집중의 이유 1, 교육여건 연구 1, 학교문화 연구 1, 종합 평가 1.</p><p class="meta"><span>근거</span>W13 p.13–23.</p></div></details>
+<div class="mark"><button type="button" data-v="ok">맞혔다</button><button type="button" data-v="re">다시 볼 문제</button></div>
+</article>
+<article class="q" id="p12" data-id="p12">
+<header><span class="num">연습 P12</span><h4>AI 시대의 학업성취와 격차</h4><span class="tag">W13</span><span class="tag">강의안 연습</span></header>
+<div class="prompt"><p>여러 AI가 대학수학능력시험 수학에서 만점권 성과를 냈다는 사례를 바탕으로, AI 시대에 무엇을 학업성취로 볼지 평가 방안 하나를 제시하시오. 이어 학업성취 격차가 줄어들 가능성과 커질 가능성을 각각 하나씩 쓰시오.</p></div>
+<textarea rows="2" placeholder="내 답을 먼저 써 보세요" aria-label="연습 P12 내 답"></textarea>
+<details><summary>해설 보기</summary><div class="ans"><p>개인의 <b>독립 해결력</b>과 AI 보조 상황에서의 <b>검토·활용 역량</b>을 구별해 평가한다. 예를 들어 먼저 독립 풀이를 쓰게 한 뒤 AI 답안을 받아 오류를 고치고, 자신이 선택한 해결 과정을 구술하게 한다.</p><p>저비용 개별 피드백은 격차를 줄일 수 있다. 반면 유료 접근, 기기, 교사 지원, 검증 문해력의 차이는 격차를 키울 수 있으므로 접근 보장과 활용 교육을 함께 설계한다.</p><p>강의안과 연결하면, PISA 2025 컴퓨팅 문제해결력이 계획·점검·조정 같은 자기조절까지 관찰한다는 점(p.8), 학교에 ‘<b class="k">정의적</b> 영역’ 교육 기대가 커진다는 점(p.2), 격차가 가정배경의 네 자본과 지역에 따라 생긴다는 점(p.24)을 근거로 쓸 수 있다.</p><p class="meta"><span>채점</span>평가 대상의 구분 1, 구체적 평가 방안 1, 격차 축소 가능성 1, 격차 확대 가능성 1.</p><p class="meta"><span>근거</span>W13 p.2, 8, 24, 25–27의 토의 질문. 정답이 정해진 문항이 아니라 이 학습지의 응용 답안 예시다.</p></div></details>
+<div class="mark"><button type="button" data-v="ok">맞혔다</button><button type="button" data-v="re">다시 볼 문제</button></div>
+</article>
 <p class="mref">모의시험에서 다시 점검 <a href="#m8">M8</a></p>
 </section>
 <section class="unit" id="all"><p class="kicker">통합 · 한 학기 전체</p><h2>한 학기를 묶는 문제</h2>
@@ -718,17 +827,18 @@ const syncEl=document.getElementById('sync');
 const say=t=>{syncEl.textContent=t};
 window.addEventListener('error',e=>{try{say('페이지 오류: '+(e.message||e)+' (이 문장을 캡처해서 알려 주세요)')}catch(_){}});
 function paint(){
-  let ok=0,re=0;const list=[];
+  let ok=0,re=0;const list=[],seen=new Set();
   for(const c of cards){const id=c.dataset.id,s=val(st.s,id);c.dataset.s=s;
+    const first=!seen.has(id);seen.add(id);
     const g=document.querySelector('[data-g="'+id+'"]');if(g)g.className=s;
-    if(s==='ok')ok++;if(s==='re'){re++;list.push(id)}
+    if(first){if(s==='ok')ok++;if(s==='re'){re++;list.push(c)}}
     const t=c.querySelector('textarea');
     if(document.activeElement!==t&&t.value!==val(st.a,id)){t.value=val(st.a,id);grow(t)}}
-  document.getElementById('prog').textContent='맞힘 '+ok+' · 다시 '+re+' / '+cards.length;
+  document.getElementById('prog').textContent='맞힘 '+ok+' · 다시 '+re+' / '+seen.size;
   const rl=document.getElementById('relist');rl.textContent='';
   if(!list.length){rl.textContent='아직 표시한 문제가 없습니다.';return}
-  for(const id of list){const a=document.createElement('a');a.href='#'+id;
-    a.textContent=(id[0]==='q'?'문제 ':'모의 M')+id.slice(1);rl.append(a,' ')}
+  for(const c of list){const a=document.createElement('a');a.href='#'+c.id;
+    a.textContent=c.querySelector('.num').textContent;rl.append(a,' ')}
 }
 const API='https://ikyccdgoeridmnorfqqi.supabase.co/rest/v1/rpc/',KEY='sb_publishable_CXntquOr6-nMnJnpPd4Dhg_8SGucK3d';
 let who=null,busy=false,again=false,timer=null;
