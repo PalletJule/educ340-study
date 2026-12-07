@@ -63,6 +63,7 @@ table.stack td:first-child{font-weight:700;width:7.5em}
 .q h4{margin:0;font-size:17.5px;flex:1 1 12em}
 .num{font-weight:700;color:var(--blue);font-size:15px;white-space:nowrap}
 .tag{font-size:13px;color:var(--sub);border:1px solid var(--line);border-radius:6px;padding:0 6px;white-space:nowrap}
+.tag.src{font-weight:700}.tag.st{color:var(--ok);border-color:var(--ok)}.tag.ai{color:var(--blue);border-color:var(--blue)}
 .prompt p{margin-bottom:8px}
 .opts{list-style:none;padding:0;margin:4px 0 10px}
 .opts li{padding:3px 0 3px 12px;border-left:3px solid var(--line);margin:4px 0}
@@ -111,7 +112,7 @@ table.stack td:not(:first-child)::before{content:attr(data-l);display:block;font
 [hidden]{display:none!important}.acct button{min-height:36px;padding:4px 12px;font-size:14px;margin-left:6px}.acct b{background:none}.gate{position:fixed;inset:0;z-index:50;background:var(--bg);display:flex;justify-content:center;overflow-y:auto}.gbox{width:min(100%,440px);min-height:100dvh;display:flex;flex-direction:column;padding:16px 24px max(20px,env(safe-area-inset-bottom))}.gtop{display:flex;align-items:center;gap:8px;min-height:44px}.gbrand{font-size:14px;color:var(--sub)}.gicon{border:0;background:none;font-size:24px;min-width:44px;padding:0}.gq{font-size:26px;line-height:1.38;margin:36px 0 8px;letter-spacing:-.01em}.gs{color:var(--sub);font-size:16px;line-height:1.6;margin:0 0 28px}.gin{width:100%;font-size:24px;font-weight:600;line-height:1.4;font-family:inherit;color:var(--ink);background:none;border:0;border-bottom:2px solid var(--line);padding:10px 0;border-radius:0}.gin:focus{outline:none;border-bottom-color:#3182f6}.dots{display:flex;gap:18px;justify-content:center;margin:28px 0 10px}.dots i{width:16px;height:16px;border-radius:50%;background:var(--line);transition:background .12s}.dots i.on{background:var(--ink)}.dots.shake{animation:sh .35s}@keyframes sh{20%,60%{transform:translateX(-8px)}40%,80%{transform:translateX(8px)}}.gerr{min-height:1.6em;text-align:center;color:#f04452;font-size:15px;margin:0 0 8px}.pad{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:auto}.pad button{border:0;background:none;font-size:28px;font-weight:600;line-height:1;font-family:inherit;color:var(--ink);min-height:64px;border-radius:14px}.pad button:active{background:var(--soft)}.gbottom{margin-top:auto;padding-top:16px;display:grid;gap:6px}#g2:not([hidden])~.gbottom{margin-top:12px}#g2{display:flex;flex-direction:column;flex:1}#g2[hidden]{display:none}.cta{width:100%;min-height:56px;border:0;border-radius:16px;background:#3182f6;color:#fff;font-size:17px;font-weight:700}.cta:disabled{opacity:.35}.ghost{border:0;background:none;color:var(--sub);font-size:15px}.gping{margin:0;text-align:center;font-size:12.5px;color:var(--sub);overflow-wrap:anywhere}.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);background:#191f28;color:#fff;padding:12px 18px;border-radius:14px;font-size:15px;opacity:0;pointer-events:none;transition:.25s;z-index:60;max-width:calc(100% - 32px)}.toast.show{opacity:1;transform:translate(-50%,0)}@media(prefers-reduced-motion:reduce){.dots.shake{animation:none}.toast,.dots i{transition:none}}
 </style></head><body>
 <div id="gate" class="gate" role="dialog" aria-modal="true" aria-labelledby="gq1" hidden><div class="gbox">
-<div class="gtop"><button type="button" id="gback" class="gicon" aria-label="뒤로" hidden>←</button><span class="gbrand">교육사회학 기말 학습지 · v1.6</span></div>
+<div class="gtop"><button type="button" id="gback" class="gicon" aria-label="뒤로" hidden>←</button><span class="gbrand">교육사회학 기말 학습지 · v1.7</span></div>
 <section id="g1"><h2 class="gq" id="gq1">이름을 알려주세요</h2><p class="gs">다른 기기에서 이어 볼 때 쓰는 이름이에요.<br>실명 대신 별명도 괜찮아요.</p>
 <input id="nm" class="gin" maxlength="30" autocomplete="username" placeholder="이름 또는 별명" aria-label="이름 또는 별명"></section>
 <section id="g2" hidden><h2 class="gq" id="g2q">PIN 4자리를 입력해주세요</h2><p class="gs" id="g2s"></p>
@@ -142,6 +143,7 @@ table.stack td:not(:first-child)::before{content:attr(data-l);display:block;font
 <p>W7 p.25–27은 W7 강의안 PDF의 25~27번째 쪽을 뜻한다. 그래프 수치와 제도 사례는 강의안에 제시된 시점과 기준을 따른다.</p><p>학습지의 답안과 채점 요소는 수업 자료에 근거한 연습용이다.</p>
 <h3>문제 지도 <small>학생 문제 38개 · 모의 8개 · 강의안 객관식 연습 36개</small></h3>
 <div class="grid" id="grid"><a href="#q01" data-g="q01">01</a><a href="#q02" data-g="q02">02</a><a href="#q03" data-g="q03">03</a><a href="#q04" data-g="q04">04</a><a href="#q05" data-g="q05">05</a><a href="#q06" data-g="q06">06</a><a href="#q07" data-g="q07">07</a><a href="#q08" data-g="q08">08</a><a href="#q09" data-g="q09">09</a><a href="#q10" data-g="q10">10</a><a href="#q11" data-g="q11">11</a><a href="#q12" data-g="q12">12</a><a href="#q13" data-g="q13">13</a><a href="#q14" data-g="q14">14</a><a href="#q15" data-g="q15">15</a><a href="#q16" data-g="q16">16</a><a href="#q17" data-g="q17">17</a><a href="#q18" data-g="q18">18</a><a href="#q19" data-g="q19">19</a><a href="#q20" data-g="q20">20</a><a href="#q21" data-g="q21">21</a><a href="#q22" data-g="q22">22</a><a href="#q23" data-g="q23">23</a><a href="#q24" data-g="q24">24</a><a href="#q25" data-g="q25">25</a><a href="#q26" data-g="q26">26</a><a href="#q27" data-g="q27">27</a><a href="#q28" data-g="q28">28</a><a href="#q29" data-g="q29">29</a><a href="#q30" data-g="q30">30</a><a href="#q31" data-g="q31">31</a><a href="#q32" data-g="q32">32</a><a href="#q33" data-g="q33">33</a><a href="#q34" data-g="q34">34</a><a href="#q35" data-g="q35">35</a><a href="#q36" data-g="q36">36</a><a href="#q37" data-g="q37">37</a><a href="#q38" data-g="q38">38</a><a href="#m1" data-g="m1">M1</a><a href="#m2" data-g="m2">M2</a><a href="#m3" data-g="m3">M3</a><a href="#m4" data-g="m4">M4</a><a href="#m5" data-g="m5">M5</a><a href="#m6" data-g="m6">M6</a><a href="#m7" data-g="m7">M7</a><a href="#m8" data-g="m8">M8</a><a href="#c1" data-g="c1">C1</a><a href="#c2" data-g="c2">C2</a><a href="#c3" data-g="c3">C3</a><a href="#c4" data-g="c4">C4</a><a href="#c5" data-g="c5">C5</a><a href="#c6" data-g="c6">C6</a><a href="#c7" data-g="c7">C7</a><a href="#c8" data-g="c8">C8</a><a href="#c9" data-g="c9">C9</a><a href="#c10" data-g="c10">C10</a><a href="#c11" data-g="c11">C11</a><a href="#c12" data-g="c12">C12</a><a href="#c13" data-g="c13">C13</a><a href="#c14" data-g="c14">C14</a><a href="#c15" data-g="c15">C15</a><a href="#c16" data-g="c16">C16</a><a href="#c17" data-g="c17">C17</a><a href="#c18" data-g="c18">C18</a><a href="#c19" data-g="c19">C19</a><a href="#c20" data-g="c20">C20</a><a href="#c21" data-g="c21">C21</a><a href="#c22" data-g="c22">C22</a><a href="#c23" data-g="c23">C23</a><a href="#c24" data-g="c24">C24</a><a href="#c25" data-g="c25">C25</a><a href="#c26" data-g="c26">C26</a><a href="#c27" data-g="c27">C27</a><a href="#c28" data-g="c28">C28</a><a href="#c29" data-g="c29">C29</a><a href="#c30" data-g="c30">C30</a><a href="#c31" data-g="c31">C31</a><a href="#c32" data-g="c32">C32</a><a href="#c33" data-g="c33">C33</a><a href="#c34" data-g="c34">C34</a><a href="#c35" data-g="c35">C35</a><a href="#c36" data-g="c36">C36</a></div>
+<p class="legend"><span class="tag src st">학생출제</span> 수강생이 LMS에 낸 문제 38개(해설은 AI 작성) · <span class="tag src ai">AI출제</span> AI가 만든 모의 M1~M8과 연습 C1~C36</p>
 <p class="legend">초록은 맞힌 문제, 주황은 다시 볼 문제입니다.</p>
 <div class="acct"><p class="legend" id="loggedin" hidden><b id="whoami"></b> 이름으로 보는 중 <button type="button" id="out">로그아웃</button></p>
 <p class="legend" id="loggedout">로그인하지 않았어요 <button type="button" id="loginbtn">이름과 PIN으로 로그인</button></p>
@@ -161,10 +163,10 @@ table.stack td:not(:first-child)::before{content:attr(data-l);display:block;font
 <aside class="note check"><strong>스스로 확인</strong><p>학교의 출석 규정을 <b class="k">사회적 사실</b>의 예로 설명하고, 초기와 현대 교육사회학이라면 각각 어떤 연구 질문을 던질지 한 문장씩 써 본다. 학생 <a href="#q26">26</a>번.</p></aside>
 <h3 class="qh">이 단원 문제 <small>1개 · 답을 써 본 뒤 해설을 여세요</small></h3>
 <article class="q" id="q26" data-id="q26">
-<header><span class="num">문제 26</span><h4>사회적 사실과 초기·현대 교육사회학</h4><span class="tag">W2</span></header>
+<header><span class="num">문제 26</span><h4>사회적 사실과 초기·현대 교육사회학</h4><span class="tag">W2</span><span class="tag src st">학생출제</span></header>
 <div class="prompt"><p>가상 SNS에서 Durkheim은 교육을 개인의 밖에서 강하게 작용하는 ㉠으로 본다. ㉠을 쓰고, 현대 Sociology of Education이 초기 Educational Sociology와 어떻게 다른지 두 문장 이내로 서술하시오.</p></div>
 <textarea rows="2" placeholder="내 답을 먼저 써 보세요" aria-label="문제 26 내 답"></textarea>
-<details><summary>해설 보기</summary><div class="ans"><p>㉠ <b>사회적 사실</b>. 초기 교육사회학은 사회학 지식을 교육 실천의 문제 해결에 적용하는 <b class="k">실천 지향</b>적 학문이었다.</p><p>현대 교육사회학은 교육현상과 교육-사회의 관계 자체를 사회학적 이론과 방법으로 탐구하는 <b class="k">이론 지향</b>적 학문이다.</p><p class="meta"><span>채점</span>뒤르켐의 외재성과 <b class="k">영향력</b>, 초기와 현대의 연구 목적 차이를 분명히 한다. 제시문의 Dewey는 ‘<b class="k">경험을 통한 학습</b>’이 단서다.</p><p class="meta"><span>근거</span>W2 p.4–8.</p></div></details>
+<details><summary>해설 보기 · AI 작성</summary><div class="ans"><p>㉠ <b>사회적 사실</b>. 초기 교육사회학은 사회학 지식을 교육 실천의 문제 해결에 적용하는 <b class="k">실천 지향</b>적 학문이었다.</p><p>현대 교육사회학은 교육현상과 교육-사회의 관계 자체를 사회학적 이론과 방법으로 탐구하는 <b class="k">이론 지향</b>적 학문이다.</p><p class="meta"><span>채점</span>뒤르켐의 외재성과 <b class="k">영향력</b>, 초기와 현대의 연구 목적 차이를 분명히 한다. 제시문의 Dewey는 ‘<b class="k">경험을 통한 학습</b>’이 단서다.</p><p class="meta"><span>근거</span>W2 p.4–8.</p></div></details>
 <div class="mark"><button type="button" data-v="ok">맞혔다</button><button type="button" data-v="re">다시 볼 문제</button></div>
 </article>
 <p class="mref">모의시험에서 다시 점검 <a href="#m1">M1</a></p>
@@ -179,16 +181,16 @@ table.stack td:not(:first-child)::before{content:attr(data-l);display:block;font
 <div class="tw"><table class="pairs"><thead><tr><th>구분</th><th>강의안에 나온 관계</th></tr></thead><tbody><tr><td data-l="구분">사회교육·평생교육</td><td data-l="강의안에 나온 관계">사회교육법이 평생교육법으로 전부개정. 강의안은 헌법 제31조 ⑤ 국가의 평생교육 진흥 의무, ⑥ 교육제도 등의 법률 규정을 제시한다. 평생교육법 제2조의 법적 정의는 학교 정규교육과정 외 조직적 교육활동이다.</td></tr><tr><td data-l="구분">성인교육·평생학습</td><td data-l="강의안에 나온 관계">Rubenson은 영미권 일부에서 평생학습이 성인교육의 의미로 좁혀 쓰인다고 지적. 성인은 생물학적 연령·사회적 역할·심리적 인식으로 정의할 수 있다.</td></tr><tr><td data-l="구분">고등교육·평생학습</td><td data-l="강의안에 나온 관계">한숭희·이은정은 지식경제 속 대학 보편화와 성인계속교육을 함께 본다. 청년 초기교육의 과잉 공급과 성인의 계속교육 수요가 공존할 수 있어 두 체제의 연결을 제안한다.</td></tr></tbody></table></div>
 <p>토의에서 1974년생 ‘뻔후’ 장단점, 계약학과와 Ayala-Hurtado의 ‘<b class="k">기대 경계성</b>’을 다뤘다. 기대 경계성은 대졸자가 학위 이후에 기대한 미래와 불확실한 현재 사이에 머무는 경험을 생각해 보는 개념이다.</p>
 <aside class="note tip"><strong>4주차와 8주차</strong><p>로컬 폴더에서 별도 강의안을 찾지 못했다. 강의계획서에는 4주차 중간과제 1, 8주차 중간과제 2 제출이 표시되어 있다.</p><p>W3와 W5의 ‘Learning Journey’ 연결 범위는 W5 p.16을 참고한다.</p></aside>
-<h3 class="qh">이 단원 문제 <small>학생 출제 문제가 없는 단원이라 강의안으로 만든 연습문제와 모의문제입니다. 연습문제는 보기를 누르면 바로 채점됩니다</small></h3>
+<h3 class="qh">이 단원 문제 <small>학생 출제 문제가 없는 단원이라 AI가 강의안으로 만든 연습문제와 모의문제입니다. 연습문제는 보기를 누르면 바로 채점됩니다</small></h3>
 <article class="q" id="um2" data-id="m2">
-<header><span class="num">모의 M2</span><h4>학습의 시간과 공간</h4><span class="tag">W3</span><span class="tag">5점</span></header>
+<header><span class="num">모의 M2</span><h4>학습의 시간과 공간</h4><span class="tag">W3</span><span class="tag">5점</span><span class="tag src ai">AI출제</span></header>
 <div class="prompt"><p>회사가 대학과 협력해 재직자 야간 과정을 운영한다. lifelong과 lifewide를 각각 적용하고, 이 제도에 대한 평생교육 담론의 상반된 평가를 하나씩 쓰시오.</p></div>
 <textarea rows="2" placeholder="내 답을 먼저 써 보세요" aria-label="모의 M2 내 답"></textarea>
 <details><summary>해설 보기</summary><div class="ans"><p>야간 과정은 교육이 청소년기를 넘어 성인기까지 이어진다는 점에서 <b class="k">lifelong</b>이다. 대학·일터·일상 등 교육이 이루어지는 공간과 활동을 연결한다는 점에서 <b class="k">lifewide</b>다.</p><p>개인이 필요한 배움에 접근할 수 있게 돕는 제도일 수 있고, 회사가 원하는 역량을 근로자가 자신의 시간과 비용으로 스스로 갖추도록 요구하는 방식이 될 수도 있다.</p><p class="meta"><span>채점</span>시간 1, 공간 1, 학습 자율화 1, 국가·기업의 요구나 개인 책임 1, 사례 연결 1.</p><p class="meta"><span>근거</span>W3 p.3–10, 16.</p></div></details>
 <div class="mark"><button type="button" data-v="ok">맞혔다</button><button type="button" data-v="re">다시 볼 문제</button></div>
 </article>
 <article class="q mc" id="c1" data-id="c1" data-ans="4">
-<header><span class="num">연습 C1</span><h4>학습사회의 정의</h4><span class="tag">W3</span><span class="tag">객관식</span></header>
+<header><span class="num">연습 C1</span><h4>학습사회의 정의</h4><span class="tag">W3</span><span class="tag">객관식</span><span class="tag src ai">AI출제</span></header>
 <div class="prompt"><p>학습사회를 정의한 사람과 그 강조점을 잘못 연결한 것은?</p></div>
 <div class="choices" role="group" aria-label="연습 C1 보기"><button type="button" class="ch" data-c="1" aria-pressed="false">① Hutchins(1968) – 배움과 자아실현, 인간다워지는 것 자체가 목표가 되는 사회</button><button type="button" class="ch" data-c="2" aria-pressed="false">② 조대연(2021) – 시간과 공간의 초월성, 모두를 위한 평등에 기초한 대중성, 통합성</button><button type="button" class="ch" data-c="3" aria-pressed="false">③ 곽삼근(2013) – 학습이 삶의 중심이 되는 ‘학습의 일상화’</button><button type="button" class="ch" data-c="4" aria-pressed="false">④ 한숭희(2002) – 학교교육의 효율적 확대를 통한 국가 발전</button></div>
 <p class="verdict" aria-live="polite"></p>
@@ -196,7 +198,7 @@ table.stack td:not(:first-child)::before{content:attr(data-l);display:block;font
 <div class="mark"><button type="button" data-v="ok">맞혔다</button><button type="button" data-v="re">다시 볼 문제</button></div>
 </article>
 <article class="q mc" id="c2" data-id="c2" data-ans="3">
-<header><span class="num">연습 C2</span><h4>평생교육 담론의 두 평가</h4><span class="tag">W3</span><span class="tag">객관식</span></header>
+<header><span class="num">연습 C2</span><h4>평생교육 담론의 두 평가</h4><span class="tag">W3</span><span class="tag">객관식</span><span class="tag src ai">AI출제</span></header>
 <div class="prompt"><p>평생교육 담론을 <b>비판적으로</b> 평가한 진술은?</p></div>
 <div class="choices" role="group" aria-label="연습 C2 보기"><button type="button" class="ch" data-c="1" aria-pressed="false">① 교육에 대한 국가통제를 줄이고 자율적 교육을 확대한다.</button><button type="button" class="ch" data-c="2" aria-pressed="false">② 민주적 공동체가 각 개인의 주체적 학습활동을 보장하고 지원한다.</button><button type="button" class="ch" data-c="3" aria-pressed="false">③ 국가와 기업이 원하는 내용을 국민이 스스로 평생 학습하도록 요구한다.</button><button type="button" class="ch" data-c="4" aria-pressed="false">④ 원하는 것을 언제, 어디서나 학습할 수 있는 사회를 만든다.</button></div>
 <p class="verdict" aria-live="polite"></p>
@@ -204,7 +206,7 @@ table.stack td:not(:first-child)::before{content:attr(data-l);display:block;font
 <div class="mark"><button type="button" data-v="ok">맞혔다</button><button type="button" data-v="re">다시 볼 문제</button></div>
 </article>
 <article class="q mc" id="c3" data-id="c3" data-ans="2">
-<header><span class="num">연습 C3</span><h4>제2세대 학교 비판론</h4><span class="tag">W3</span><span class="tag">객관식</span></header>
+<header><span class="num">연습 C3</span><h4>제2세대 학교 비판론</h4><span class="tag">W3</span><span class="tag">객관식</span><span class="tag src ai">AI출제</span></header>
 <div class="prompt"><p>한숭희(2002)가 1970년대 평생교육 담론을 ‘제2세대 학교 비판론’이라고 부른 까닭으로 가장 알맞은 것은?</p></div>
 <div class="choices" role="group" aria-label="연습 C3 보기"><button type="button" class="ch" data-c="1" aria-pressed="false">① 학교 시설과 교원을 늘려 취학률을 높이려 했기 때문이다.</button><button type="button" class="ch" data-c="2" aria-pressed="false">② 학교교육학이 배태한 ‘구조적으로 닫힌 교육담론’을 해체하고 교육담론의 비판적 자생력을 복원하려 했기 때문이다.</button><button type="button" class="ch" data-c="3" aria-pressed="false">③ 성인교육을 모두 학교교육으로 흡수하려 했기 때문이다.</button><button type="button" class="ch" data-c="4" aria-pressed="false">④ 사회교육을 평생교육의 다른 이름으로 유지하려 했기 때문이다.</button></div>
 <p class="verdict" aria-live="polite"></p>
@@ -212,7 +214,7 @@ table.stack td:not(:first-child)::before{content:attr(data-l);display:block;font
 <div class="mark"><button type="button" data-v="ok">맞혔다</button><button type="button" data-v="re">다시 볼 문제</button></div>
 </article>
 <article class="q mc" id="c34" data-id="c34" data-ans="4">
-<header><span class="num">연습 C34</span><h4>평생교육의 전개</h4><span class="tag">W3</span><span class="tag">객관식</span></header>
+<header><span class="num">연습 C34</span><h4>평생교육의 전개</h4><span class="tag">W3</span><span class="tag">객관식</span><span class="tag src ai">AI출제</span></header>
 <div class="prompt"><p>평생교육의 전개에서 사람·보고서와 기관을 잘못 연결한 것은?</p></div>
 <div class="choices" role="group" aria-label="연습 C34 보기"><button type="button" class="ch" data-c="1" aria-pressed="false">① Lengrand(1965) – UNESCO, ‘l’éducation permanente’</button><button type="button" class="ch" data-c="2" aria-pressed="false">② Faure(1972) – UNESCO, ‘Learning to Be’</button><button type="button" class="ch" data-c="3" aria-pressed="false">③ Delors(1996) – UNESCO, ‘Learning: The Treasure Within’</button><button type="button" class="ch" data-c="4" aria-pressed="false">④ ‘Recurrent Education(순환교육)’ – EU</button></div>
 <p class="verdict" aria-live="polite"></p>
@@ -220,7 +222,7 @@ table.stack td:not(:first-child)::before{content:attr(data-l);display:block;font
 <div class="mark"><button type="button" data-v="ok">맞혔다</button><button type="button" data-v="re">다시 볼 문제</button></div>
 </article>
 <article class="q mc" id="c4" data-id="c4" data-ans="3">
-<header><span class="num">연습 C4</span><h4>평생교육의 시간축과 공간축</h4><span class="tag">W3</span><span class="tag">객관식</span></header>
+<header><span class="num">연습 C4</span><h4>평생교육의 시간축과 공간축</h4><span class="tag">W3</span><span class="tag">객관식</span><span class="tag src ai">AI출제</span></header>
 <div class="prompt"><p>평생교육의 성격에 대한 설명으로 옳은 것은?</p></div>
 <div class="choices" role="group" aria-label="연습 C4 보기"><button type="button" class="ch" data-c="1" aria-pressed="false">① lifelong은 삶의 구석구석을 포괄하는 횡적 영역이다.</button><button type="button" class="ch" data-c="2" aria-pressed="false">② lifewide는 탄생부터 사망까지 이어지는 종적 과정이다.</button><button type="button" class="ch" data-c="3" aria-pressed="false">③ 평생교육은 형식교육뿐 아니라 비형식교육과 무형식교육까지 교육의 영역 안에 엮어 넣는다.</button><button type="button" class="ch" data-c="4" aria-pressed="false">④ 평생교육은 형식교육(학교교육)만을 평생에 걸쳐 연장한 것이다.</button></div>
 <p class="verdict" aria-live="polite"></p>
@@ -228,7 +230,7 @@ table.stack td:not(:first-child)::before{content:attr(data-l);display:block;font
 <div class="mark"><button type="button" data-v="ok">맞혔다</button><button type="button" data-v="re">다시 볼 문제</button></div>
 </article>
 <article class="q mc" id="c33" data-id="c33" data-ans="3">
-<header><span class="num">연습 C33</span><h4>물리적 확대와 화학적 확대</h4><span class="tag">W3</span><span class="tag">객관식</span></header>
+<header><span class="num">연습 C33</span><h4>물리적 확대와 화학적 확대</h4><span class="tag">W3</span><span class="tag">객관식</span><span class="tag src ai">AI출제</span></header>
 <div class="prompt"><p>평생교육의 ‘화학적 확대’에 가장 가까운 설명은? (강의안에는 용어만 나오므로 이 학습지의 정리를 기준으로 한다.)</p></div>
 <div class="choices" role="group" aria-label="연습 C33 보기"><button type="button" class="ch" data-c="1" aria-pressed="false">① 성인 대상 강좌의 수를 늘린다.</button><button type="button" class="ch" data-c="2" aria-pressed="false">② 교육 장소를 주민센터·도서관까지 넓힌다.</button><button type="button" class="ch" data-c="3" aria-pressed="false">③ 분절되어 있던 교육 부문들이 서로 연계되면서 교육을 이해하는 틀 자체가 바뀐다.</button><button type="button" class="ch" data-c="4" aria-pressed="false">④ 교육 시기를 노년기까지 연장한다.</button></div>
 <p class="verdict" aria-live="polite"></p>
@@ -236,7 +238,7 @@ table.stack td:not(:first-child)::before{content:attr(data-l);display:block;font
 <div class="mark"><button type="button" data-v="ok">맞혔다</button><button type="button" data-v="re">다시 볼 문제</button></div>
 </article>
 <article class="q mc" id="c5" data-id="c5" data-ans="4">
-<header><span class="num">연습 C5</span><h4>법·성인교육·고등교육과 평생교육</h4><span class="tag">W3</span><span class="tag">객관식</span></header>
+<header><span class="num">연습 C5</span><h4>법·성인교육·고등교육과 평생교육</h4><span class="tag">W3</span><span class="tag">객관식</span><span class="tag src ai">AI출제</span></header>
 <div class="prompt"><p>W3 강의안의 내용으로 옳지 <b>않은</b> 것은?</p></div>
 <div class="choices" role="group" aria-label="연습 C5 보기"><button type="button" class="ch" data-c="1" aria-pressed="false">① 사회교육법은 평생교육법으로 전부개정되었다.</button><button type="button" class="ch" data-c="2" aria-pressed="false">② 평생교육법 제2조의 평생교육은 학교의 정규교육과정을 제외한 모든 형태의 조직적인 교육활동이다.</button><button type="button" class="ch" data-c="3" aria-pressed="false">③ Rubenson(2011)은 영미권 성인교육계에서 평생학습이 성인학습과 같은 뜻으로 좁게 쓰인다고 지적했다.</button><button type="button" class="ch" data-c="4" aria-pressed="false">④ 한숭희·이은정(2016)은 대학을 청년층 초기교육 기관으로만 유지해야 한다고 주장했다.</button></div>
 <p class="verdict" aria-live="polite"></p>
@@ -257,31 +259,31 @@ table.stack td:not(:first-child)::before{content:attr(data-l);display:block;font
 <aside class="note check"><strong>스스로 확인</strong><p>‘교생실습’이 특수 사회화인 까닭과 ‘같은 시험을 본다’는 사실만으로 선발 공정성을 보장하기 힘든 까닭을 각각 설명한다. 학생 <a href="#q12">12</a>·<a href="#q17">17</a>·<a href="#q25">25</a>·<a href="#q27">27</a>번.</p><p>토의와 Learning Journey는 p.15–16.</p></aside>
 <h3 class="qh">이 단원 문제 <small>4개 · 답을 써 본 뒤 해설을 여세요</small></h3>
 <article class="q" id="q12" data-id="q12">
-<header><span class="num">문제 12</span><h4>기능적 교육관의 한계</h4><span class="tag">W5</span></header>
+<header><span class="num">문제 12</span><h4>기능적 교육관의 한계</h4><span class="tag">W5</span><span class="tag src st">학생출제</span></header>
 <div class="prompt"><p>기능적 교육관의 한계를 두 가지 이상 쓰시오.</p></div>
 <textarea rows="2" placeholder="내 답을 먼저 써 보세요" aria-label="문제 12 내 답"></textarea>
-<details><summary>해설 보기</summary><div class="ans"><ol class="nums"><li><span class="n">①</span><div>가르치는 내용이 모든 사회 구성원의 <b class="k">공통된 필요</b>에 의해 정해진다고 가정한다.</div></li><li><span class="n">②</span><div>교사의 <b class="k">교수 의도</b>와 학생이 실제로 배우는 것이 같다고 가정한다.</div></li><li><span class="n">③</span><div><b class="k">업적에 따른 선발</b>이 공정하다고 볼 때 배경·교육과정·결과의 불평등을 충분히 설명하기 어렵다.</div></li></ol><p class="meta"><span>채점</span>수업에서 구별한 일반 기능이론의 한계와 기능적 교육관의 세 한계를 구분한다.</p><p class="meta"><span>근거</span>W5 p.14.</p></div></details>
+<details><summary>해설 보기 · AI 작성</summary><div class="ans"><ol class="nums"><li><span class="n">①</span><div>가르치는 내용이 모든 사회 구성원의 <b class="k">공통된 필요</b>에 의해 정해진다고 가정한다.</div></li><li><span class="n">②</span><div>교사의 <b class="k">교수 의도</b>와 학생이 실제로 배우는 것이 같다고 가정한다.</div></li><li><span class="n">③</span><div><b class="k">업적에 따른 선발</b>이 공정하다고 볼 때 배경·교육과정·결과의 불평등을 충분히 설명하기 어렵다.</div></li></ol><p class="meta"><span>채점</span>수업에서 구별한 일반 기능이론의 한계와 기능적 교육관의 세 한계를 구분한다.</p><p class="meta"><span>근거</span>W5 p.14.</p></div></details>
 <div class="mark"><button type="button" data-v="ok">맞혔다</button><button type="button" data-v="re">다시 볼 문제</button></div>
 </article>
 <article class="q" id="q17" data-id="q17">
-<header><span class="num">문제 17</span><h4>Durkheim과 Parsons</h4><span class="tag">W5</span></header>
+<header><span class="num">문제 17</span><h4>Durkheim과 Parsons</h4><span class="tag">W5</span><span class="tag src st">학생출제</span></header>
 <div class="prompt"><p>기능주의 대표 학자 Durkheim과 Parsons의 관점에서 각각 교육을 설명하시오.</p></div>
 <textarea rows="2" placeholder="내 답을 먼저 써 보세요" aria-label="문제 17 내 답"></textarea>
-<details><summary>해설 보기</summary><div class="ans"><p><b>Durkheim</b>은 교육을 어린 세대를 사회생활에 준비시키는 <b class="k">사회화</b>로 본다. <b class="k">보편적 사회화</b>로 <b class="k">집합의식</b>, <b class="k">특수 사회화</b>로 직업·집단의 규범과 지식을 익힌다.</p><p><b>Parsons</b>는 학급을 사회체계로 보고 학교의 <b class="k">사회화</b>와 <b class="k">사회적 선발</b>을 기본 기능으로 제시했다. 인력을 길러 성취·능력에 따라 배치하는 과정이 사회 효율성을 높인다고 본다.</p><p class="meta"><span>채점</span>Parsons에도 <b class="k">사회화</b>가 있고, 그가 특히 강조한 기능이 <b class="k">사회적 선발</b>과 배치다.</p><p class="meta"><span>근거</span>W5 p.8–12.</p></div></details>
+<details><summary>해설 보기 · AI 작성</summary><div class="ans"><p><b>Durkheim</b>은 교육을 어린 세대를 사회생활에 준비시키는 <b class="k">사회화</b>로 본다. <b class="k">보편적 사회화</b>로 <b class="k">집합의식</b>, <b class="k">특수 사회화</b>로 직업·집단의 규범과 지식을 익힌다.</p><p><b>Parsons</b>는 학급을 사회체계로 보고 학교의 <b class="k">사회화</b>와 <b class="k">사회적 선발</b>을 기본 기능으로 제시했다. 인력을 길러 성취·능력에 따라 배치하는 과정이 사회 효율성을 높인다고 본다.</p><p class="meta"><span>채점</span>Parsons에도 <b class="k">사회화</b>가 있고, 그가 특히 강조한 기능이 <b class="k">사회적 선발</b>과 배치다.</p><p class="meta"><span>근거</span>W5 p.8–12.</p></div></details>
 <div class="mark"><button type="button" data-v="ok">맞혔다</button><button type="button" data-v="re">다시 볼 문제</button></div>
 </article>
 <article class="q" id="q25" data-id="q25">
-<header><span class="num">문제 25</span><h4>경험에 기능주의 교육관 적용</h4><span class="tag">W5</span></header>
+<header><span class="num">문제 25</span><h4>경험에 기능주의 교육관 적용</h4><span class="tag">W5</span><span class="tag src st">학생출제</span></header>
 <div class="prompt"><p>기능주의 교육관과 관련된 자신의 경험과 그 관점의 한계를 5줄 이내로 서술하시오.</p></div>
 <textarea rows="2" placeholder="내 답을 먼저 써 보세요" aria-label="문제 25 내 답"></textarea>
-<details><summary>해설 보기</summary><div class="ans"><p>예시 답안 · 고교에서 같은 시험을 본 뒤 성취에 따라 진학 지도가 달라졌다. 기능주의는 공통 평가가 능력에 따른 <b class="k">선발·배치</b>를 돕는다고 설명한다.</p><p>그러나 시험 준비에 필요한 자료와 지도에 접근할 기회가 학생마다 달랐다면, 성취 차이를 <b class="k">개인 능력</b>만으로 해석하기 어렵다.</p><p class="meta"><span>채점</span>실제 경험 한 장면, 기능주의의 설명 한 가지, 경험에서 드러난 한계 한 가지를 쓴다.</p><p class="meta"><span>근거</span>W5 p.7, 11–14.</p></div></details>
+<details><summary>해설 보기 · AI 작성</summary><div class="ans"><p>예시 답안 · 고교에서 같은 시험을 본 뒤 성취에 따라 진학 지도가 달라졌다. 기능주의는 공통 평가가 능력에 따른 <b class="k">선발·배치</b>를 돕는다고 설명한다.</p><p>그러나 시험 준비에 필요한 자료와 지도에 접근할 기회가 학생마다 달랐다면, 성취 차이를 <b class="k">개인 능력</b>만으로 해석하기 어렵다.</p><p class="meta"><span>채점</span>실제 경험 한 장면, 기능주의의 설명 한 가지, 경험에서 드러난 한계 한 가지를 쓴다.</p><p class="meta"><span>근거</span>W5 p.7, 11–14.</p></div></details>
 <div class="mark"><button type="button" data-v="ok">맞혔다</button><button type="button" data-v="re">다시 볼 문제</button></div>
 </article>
 <article class="q" id="q27" data-id="q27">
-<header><span class="num">문제 27</span><h4>뒤르켐의 보편적·특수 사회화</h4><span class="tag">W5</span></header>
+<header><span class="num">문제 27</span><h4>뒤르켐의 보편적·특수 사회화</h4><span class="tag">W5</span><span class="tag src st">학생출제</span></header>
 <div class="prompt"><p>보편적 사회화와 특수 사회화를 각각 설명하고 적절한 예를 하나씩 드시오.</p></div>
 <textarea rows="2" placeholder="내 답을 먼저 써 보세요" aria-label="문제 27 내 답"></textarea>
-<details><summary>해설 보기</summary><div class="ans"><p><b>보편적 사회화</b>는 사회의 공통 감성과 신념인 <b class="k">집합의식</b>을 새 세대에 내면화하는 과정이다. 예를 들어 초등 도덕 수업에서 공공질서와 타인 존중을 배운다.</p><p><b>특수 사회화</b>는 분업화된 특정 직업·집단의 생활에 필요한 규범과 전문지식을 배우는 과정이다. 예비교사는 교육실습에서 수업 지도와 교직 윤리를 익힌다.</p><p class="meta"><span>근거</span>W5 p.8–10, 15.</p></div></details>
+<details><summary>해설 보기 · AI 작성</summary><div class="ans"><p><b>보편적 사회화</b>는 사회의 공통 감성과 신념인 <b class="k">집합의식</b>을 새 세대에 내면화하는 과정이다. 예를 들어 초등 도덕 수업에서 공공질서와 타인 존중을 배운다.</p><p><b>특수 사회화</b>는 분업화된 특정 직업·집단의 생활에 필요한 규범과 전문지식을 배우는 과정이다. 예비교사는 교육실습에서 수업 지도와 교직 윤리를 익힌다.</p><p class="meta"><span>근거</span>W5 p.8–10, 15.</p></div></details>
 <div class="mark"><button type="button" data-v="ok">맞혔다</button><button type="button" data-v="re">다시 볼 문제</button></div>
 </article>
 </section><section class="unit" id="w6"><p class="kicker">W6 · EDUC340_W6.pdf · p.1–15</p><h2>갈등론적 교육이론</h2>
@@ -292,17 +294,17 @@ table.stack td:not(:first-child)::before{content:attr(data-l);display:block;font
 <aside class="note tip"><strong>구별하기</strong><p><b class="k">상응이론</b>은 학교-일터 구조의 대응, 국가장치론은 지배 이데올로기의 전파, 저항이론은 학생의 행위와 그 역설적 결과에 초점을 둔다. 학교 내부 교과와 민주화는 Apple, 국가 간 <b class="k">문화적 종속</b>은 Carnoy다.</p></aside>
 <h3 class="qh">이 단원 문제 <small>2개 · 답을 써 본 뒤 해설을 여세요</small></h3>
 <article class="q" id="q04" data-id="q04">
-<header><span class="num">문제 04</span><h4>학교와 경제적 생산체제의 상응</h4><span class="tag">W6</span></header>
+<header><span class="num">문제 04</span><h4>학교와 경제적 생산체제의 상응</h4><span class="tag">W6</span><span class="tag src st">학생출제</span></header>
 <div class="prompt"><p>학교교육이 경제적 생산체제와 상응하고 불평등한 계층구조를 정당화·지속시킨다는 이론의 명칭은?</p></div>
 <textarea rows="2" placeholder="내 답을 먼저 써 보세요" aria-label="문제 04 내 답"></textarea>
-<details><summary>해설 보기</summary><div class="ans"><p><b>Bowles와 Gintis의 재생산이론(상응이론)</b>. 학교가 직업세계의 사회관계에 맞는 태도와 가치관을 길러 기존 <b class="k">계층 관계</b>를 지속시킨다고 본다.</p><p class="meta"><span>채점</span>‘갈등론’만 적으면 범주가 넓다. ‘학교–생산체제 상응’이 이론을 특정한다.</p><p class="meta"><span>근거</span>W6 p.12, W9 p.18.</p></div></details>
+<details><summary>해설 보기 · AI 작성</summary><div class="ans"><p><b>Bowles와 Gintis의 재생산이론(상응이론)</b>. 학교가 직업세계의 사회관계에 맞는 태도와 가치관을 길러 기존 <b class="k">계층 관계</b>를 지속시킨다고 본다.</p><p class="meta"><span>채점</span>‘갈등론’만 적으면 범주가 넓다. ‘학교–생산체제 상응’이 이론을 특정한다.</p><p class="meta"><span>근거</span>W6 p.12, W9 p.18.</p></div></details>
 <div class="mark"><button type="button" data-v="ok">맞혔다</button><button type="button" data-v="re">다시 볼 문제</button></div>
 </article>
 <article class="q" id="q15" data-id="q15">
-<header><span class="num">문제 15</span><h4>기능론·갈등론의 옳은 설명</h4><span class="tag">W6</span></header>
+<header><span class="num">문제 15</span><h4>기능론·갈등론의 옳은 설명</h4><span class="tag">W6</span><span class="tag src st">학생출제</span></header>
 <div class="prompt"><p>옳은 설명을 고르시오.</p><ul class="opts"><li>ㄱ 기능론은 요소의 상호의존과 가치 합의를 강조한다.</li><li>ㄴ 갈등론은 학교가 보편적 사회화로 불평등을 재생산한다고 본다.</li><li>ㄷ 마르크스는 혁명 후 공산주의 사회에도 같은 갈등 설명이 적용된다고 보았다.</li></ul></div>
 <textarea rows="2" placeholder="내 답을 먼저 써 보세요" aria-label="문제 15 내 답"></textarea>
-<details><summary>해설 보기</summary><div class="ans"><p><b>ㄱ만 옳다.</b> ㄴ은 W6 강의안의 <b>차별적 사회화</b>가 바른 표현이다. ㄷ은 강의안에서 혁명 전 자본주의 사회에 갈등 설명을 적용하고, 혁명 후에는 모순이 해결되었다는 가정 아래 기능이론을 적용한다고 대비한다.</p><p class="meta"><span>근거</span>W6 p.4, 7, 16.</p></div></details>
+<details><summary>해설 보기 · AI 작성</summary><div class="ans"><p><b>ㄱ만 옳다.</b> ㄴ은 W6 강의안의 <b>차별적 사회화</b>가 바른 표현이다. ㄷ은 강의안에서 혁명 전 자본주의 사회에 갈등 설명을 적용하고, 혁명 후에는 모순이 해결되었다는 가정 아래 기능이론을 적용한다고 대비한다.</p><p class="meta"><span>근거</span>W6 p.4, 7, 16.</p></div></details>
 <div class="mark"><button type="button" data-v="ok">맞혔다</button><button type="button" data-v="re">다시 볼 문제</button></div>
 </article>
 </section><section class="unit" id="w56"><p class="kicker">W5–6 · EDUC340_W5.pdf p.5–14 · EDUC340_W6.pdf p.4, 16–18</p><h2>기능론과 갈등론 비교</h2>
@@ -328,66 +330,66 @@ table.stack td:not(:first-child)::before{content:attr(data-l);display:block;font
 <aside class="note tip"><strong>정리</strong><p>학생 <a href="#q01">01</a>·<a href="#q10">10</a>·<a href="#q19">19</a>·<a href="#q24">24</a>·<a href="#q33">33</a>·<a href="#q37">37</a>번을 연달아 풀어 본다. 비슷한 질문이어도 요구하는 답안이 비교 기준, 공통점, 자기 입장, 사례 반론으로 다르다.</p></aside>
 <h3 class="qh">이 단원 문제 <small>9개 · 답을 써 본 뒤 해설을 여세요</small></h3>
 <article class="q" id="q01" data-id="q01">
-<header><span class="num">문제 01</span><h4>기능론·갈등론 비교</h4><span class="tag">W6</span></header>
+<header><span class="num">문제 01</span><h4>기능론·갈등론 비교</h4><span class="tag">W6</span><span class="tag src st">학생출제</span></header>
 <div class="prompt"><p>학교교육을 바라보는 기능론과 갈등론의 차이를 3가지 이상 서술하시오.</p></div>
 <textarea rows="2" placeholder="내 답을 먼저 써 보세요" aria-label="문제 01 내 답"></textarea>
-<details><summary>해설 보기</summary><div class="ans"><p>첫째, 기능론은 학교가 <b class="k">공통 규범</b>을 가르쳐 사회 <b class="k">결속</b>을 높인다고 보며, 갈등론은 학교의 <b class="k">차별적 사회화</b>가 불평등을 <b class="k">재생산</b>한다고 본다. 둘째, 기능론에서 교육은 <b class="k">능력·적성</b>에 따라 <b class="k">인력을 양성</b>하고 배치하며, 갈등론에서 교육은 자본주의 노동관계에 맞는 <b class="k">가치·태도</b>를 주입한다.</p><p>셋째, 기능론에서 선발은 능력에 따른 이동을 돕고, 갈등론에서 선발은 <b class="k">출신배경</b>의 영향을 매개하여 계층 불평등을 <b class="k">정당화</b>한다.</p><p class="meta"><span>채점</span><b class="k">사회화</b>, <b class="k">인력 양성</b>, <b class="k">사회이동</b>처럼 비교 기준별로 두 관점을 짝지어 3쌍 쓴다.</p><p class="meta"><span>근거</span>W6 p.16.</p></div></details>
+<details><summary>해설 보기 · AI 작성</summary><div class="ans"><p>첫째, 기능론은 학교가 <b class="k">공통 규범</b>을 가르쳐 사회 <b class="k">결속</b>을 높인다고 보며, 갈등론은 학교의 <b class="k">차별적 사회화</b>가 불평등을 <b class="k">재생산</b>한다고 본다. 둘째, 기능론에서 교육은 <b class="k">능력·적성</b>에 따라 <b class="k">인력을 양성</b>하고 배치하며, 갈등론에서 교육은 자본주의 노동관계에 맞는 <b class="k">가치·태도</b>를 주입한다.</p><p>셋째, 기능론에서 선발은 능력에 따른 이동을 돕고, 갈등론에서 선발은 <b class="k">출신배경</b>의 영향을 매개하여 계층 불평등을 <b class="k">정당화</b>한다.</p><p class="meta"><span>채점</span><b class="k">사회화</b>, <b class="k">인력 양성</b>, <b class="k">사회이동</b>처럼 비교 기준별로 두 관점을 짝지어 3쌍 쓴다.</p><p class="meta"><span>근거</span>W6 p.16.</p></div></details>
 <div class="mark"><button type="button" data-v="ok">맞혔다</button><button type="button" data-v="re">다시 볼 문제</button></div>
 </article>
 <article class="q" id="q06" data-id="q06">
-<header><span class="num">문제 06</span><h4>AI 제작 문항의 이론 검토</h4><span class="tag">W6</span></header>
+<header><span class="num">문제 06</span><h4>AI 제작 문항의 이론 검토</h4><span class="tag">W6</span><span class="tag src st">학생출제</span></header>
 <div class="prompt"><p>최근 노동 시장에서 실질적인 직무 수행 능력보다 학력 간판을 중시하는 현상이 심화되고 있다. 이러한 현상과 학교의 선발 기능에 대한 기능론과 갈등론의 관점을 바르게 분석한 것은?</p><ul class="opts"><li>A. 기능론은 고학력 선호를 지배집단의 문화적 자본 독점 수단으로 해석한다.</li><li>B. 기능론은 학력 상승이 직무 역량과 무관한 지위 경쟁의 결과라고 본다.</li><li>C. 갈등론은 공정해 보이는 선발 제도가 기존 계층 불평등을 정당화한다고 본다.</li><li>D. 갈등론은 학교의 차등적 보상이 사회 전체의 효율적 인력 배치를 이끈다고 본다.</li></ul><p class="sub"><b>LMS 서술형 질문</b> 위 문항이 기능론과 갈등론의 주요 내용을 반영하고 있는지 밝히고 그 이유를 서술하시오.</p></div>
 <textarea rows="2" placeholder="내 답을 먼저 써 보세요" aria-label="문제 06 내 답"></textarea>
-<details><summary>해설 보기</summary><div class="ans"><p><b>정답 C.</b> 갈등론에 따르면 학교의 선발은 성취를 공정하게 평가하는 것처럼 보이면서, <b class="k">가정 배경</b>에 따른 교육 기회와 성취의 차이를 개인의 능력 차이로 돌려 기존 계층 불평등을 <b class="k">정당화</b>할 수 있다.</p><p><b>A</b>의 <b class="k">지배집단</b>과 <b class="k">문화자본</b>은 갈등·<b class="k">재생산</b>의 설명에 가깝다. <b>B</b>의 학력 상승은 직무에 실제로 필요한 <b class="k">숙련</b>의 증가와 별개로 학력의 <b class="k">상대적 가치</b>가 경쟁을 부추긴다는 <b>지위경쟁이론</b>의 설명이다.</p><p><b>D</b>의 차등 보상과 효율적 인력 배치는 <b>기능론</b>에 해당한다.</p><p class="meta"><span>채점</span>이 문항은 두 관점을 구별하는 데 적절하다. 서술형 답안에서는 C가 갈등론의 <b class="k">정당화</b> 논리를 보여 준다는 점과, 기능론은 <b class="k">능력·적성</b>에 따른 <b class="k">선발·배치</b>를 통해 <b class="k">사회적 효율</b>을 높인다고 본다는 점을 직접 대비한다.</p><p class="meta"><span>근거</span>W5 p.6–7, 11–12, W6 p.12, 16, W9 p.17, 19, W11 p.15.</p></div></details>
+<details><summary>해설 보기 · AI 작성</summary><div class="ans"><p><b>정답 C.</b> 갈등론에 따르면 학교의 선발은 성취를 공정하게 평가하는 것처럼 보이면서, <b class="k">가정 배경</b>에 따른 교육 기회와 성취의 차이를 개인의 능력 차이로 돌려 기존 계층 불평등을 <b class="k">정당화</b>할 수 있다.</p><p><b>A</b>의 <b class="k">지배집단</b>과 <b class="k">문화자본</b>은 갈등·<b class="k">재생산</b>의 설명에 가깝다. <b>B</b>의 학력 상승은 직무에 실제로 필요한 <b class="k">숙련</b>의 증가와 별개로 학력의 <b class="k">상대적 가치</b>가 경쟁을 부추긴다는 <b>지위경쟁이론</b>의 설명이다.</p><p><b>D</b>의 차등 보상과 효율적 인력 배치는 <b>기능론</b>에 해당한다.</p><p class="meta"><span>채점</span>이 문항은 두 관점을 구별하는 데 적절하다. 서술형 답안에서는 C가 갈등론의 <b class="k">정당화</b> 논리를 보여 준다는 점과, 기능론은 <b class="k">능력·적성</b>에 따른 <b class="k">선발·배치</b>를 통해 <b class="k">사회적 효율</b>을 높인다고 본다는 점을 직접 대비한다.</p><p class="meta"><span>근거</span>W5 p.6–7, 11–12, W6 p.12, 16, W9 p.17, 19, W11 p.15.</p></div></details>
 <div class="mark"><button type="button" data-v="ok">맞혔다</button><button type="button" data-v="re">다시 볼 문제</button></div>
 </article>
 <article class="q" id="q07" data-id="q07">
-<header><span class="num">문제 07</span><h4>음악 수행평가에 갈등론 적용</h4><span class="tag">W6</span></header>
+<header><span class="num">문제 07</span><h4>음악 수행평가에 갈등론 적용</h4><span class="tag">W6</span><span class="tag src st">학생출제</span></header>
 <div class="prompt"><p>갈등론적 교육이론의 관점에서 음악 수행평가를 5줄 이내로 논하시오.</p></div>
 <textarea rows="2" placeholder="내 답을 먼저 써 보세요" aria-label="문제 07 내 답"></textarea>
-<details><summary>해설 보기</summary><div class="ans"><p>악기 소유나 레슨 경험이 학생의 <b class="k">가정 배경</b>에 따라 다르다고 하자. 그러한 경험을 전제로 하는 연주 수행평가는 가정의 자원 차이를 점수 차이로 바꿀 수 있다.</p><p>학교가 그 점수를 개인 재능이나 노력의 결과로만 인정하면, <b class="k">배경 효과</b>를 가린 채 기존 불평등을 <b class="k">정당화</b>할 수 있다.</p><p class="meta"><span>채점</span>① <b class="k">가정 자원</b> ② 평가 기준 ③ 점수·기회의 격차를 연결한다. 계층별 음악 취향은 제시된 증거 없이 일반화하지 않는다.</p><p class="meta"><span>근거</span>W6 p.12, 16, W11 p.15.</p></div></details>
+<details><summary>해설 보기 · AI 작성</summary><div class="ans"><p>악기 소유나 레슨 경험이 학생의 <b class="k">가정 배경</b>에 따라 다르다고 하자. 그러한 경험을 전제로 하는 연주 수행평가는 가정의 자원 차이를 점수 차이로 바꿀 수 있다.</p><p>학교가 그 점수를 개인 재능이나 노력의 결과로만 인정하면, <b class="k">배경 효과</b>를 가린 채 기존 불평등을 <b class="k">정당화</b>할 수 있다.</p><p class="meta"><span>채점</span>① <b class="k">가정 자원</b> ② 평가 기준 ③ 점수·기회의 격차를 연결한다. 계층별 음악 취향은 제시된 증거 없이 일반화하지 않는다.</p><p class="meta"><span>근거</span>W6 p.12, 16, W11 p.15.</p></div></details>
 <div class="mark"><button type="button" data-v="ok">맞혔다</button><button type="button" data-v="re">다시 볼 문제</button></div>
 </article>
 <article class="q" id="q10" data-id="q10">
-<header><span class="num">문제 10</span><h4>기능주의와 갈등론의 공통점·비판</h4><span class="tag">W6</span></header>
+<header><span class="num">문제 10</span><h4>기능주의와 갈등론의 공통점·비판</h4><span class="tag">W6</span><span class="tag src st">학생출제</span></header>
 <div class="prompt"><p>기능주의와 갈등론적 교육이론의 공통점을 간략히 설명하고, 제기될 수 있는 비판을 한 가지 서술하시오.</p></div>
 <textarea rows="2" placeholder="내 답을 먼저 써 보세요" aria-label="문제 10 내 답"></textarea>
-<details><summary>해설 보기</summary><div class="ans"><p>두 이론은 교육을 사회구조와 관련지어 보는 <b class="k">거시적</b> 접근이며 교육이 그 사회의 질서를 <b class="k">재생산</b>하는 기능에 주목한다. 기능론은 <b class="k">합의</b>·통합을, 갈등론은 지배와 불평등의 지속을 강조한다.</p><p>구조에 집중하면 학생의 능동적 선택, 교사와 학생의 의미 협상 같은 교실 내부 과정을 설명하기 어렵다.</p><p class="meta"><span>채점</span>‘거시’와 ‘<b class="k">재생산</b>’을 함께 쓴다. 공통점이라고 두 이론의 재생산 대상을 같게 적을 필요는 없다.</p><p class="meta"><span>근거</span>W6 p.16–17, W7 p.3, 21–22.</p></div></details>
+<details><summary>해설 보기 · AI 작성</summary><div class="ans"><p>두 이론은 교육을 사회구조와 관련지어 보는 <b class="k">거시적</b> 접근이며 교육이 그 사회의 질서를 <b class="k">재생산</b>하는 기능에 주목한다. 기능론은 <b class="k">합의</b>·통합을, 갈등론은 지배와 불평등의 지속을 강조한다.</p><p>구조에 집중하면 학생의 능동적 선택, 교사와 학생의 의미 협상 같은 교실 내부 과정을 설명하기 어렵다.</p><p class="meta"><span>채점</span>‘거시’와 ‘<b class="k">재생산</b>’을 함께 쓴다. 공통점이라고 두 이론의 재생산 대상을 같게 적을 필요는 없다.</p><p class="meta"><span>근거</span>W6 p.16–17, W7 p.3, 21–22.</p></div></details>
 <div class="mark"><button type="button" data-v="ok">맞혔다</button><button type="button" data-v="re">다시 볼 문제</button></div>
 </article>
 <article class="q" id="q19" data-id="q19">
-<header><span class="num">문제 19</span><h4>기본 가정과 지지하는 관점</h4><span class="tag">W6</span></header>
+<header><span class="num">문제 19</span><h4>기본 가정과 지지하는 관점</h4><span class="tag">W6</span><span class="tag src st">학생출제</span></header>
 <div class="prompt"><p>(1) 기능론과 갈등론의 기본 가정 및 학교교육에 대한 설명을 쓰시오. (2) 어느 이론에 더 공감하는지 근거를 들어 쓰시오.</p></div>
 <textarea rows="2" placeholder="내 답을 먼저 써 보세요" aria-label="문제 19 내 답"></textarea>
-<details><summary>해설 보기</summary><div class="ans"><p>(1) 기능론은 사회가 <b class="k">합의</b>와 <b class="k">상호의존</b>으로 안정된다고 보고, 학교가 <b class="k">공통 규범</b>을 가르치고 인력을 <b class="k">선발·배치</b>한다고 본다. 갈등론은 사회에 자원 경쟁과 권력의 <b class="k">강제</b>가 본질적이라고 보고, 학교가 배경 차이를 교육성과 차이로 매개해 불평등을 <b class="k">재생산</b>한다고 본다.</p><p>(2) 같은 시험을 치르더라도 수험 자료나 도움에 접근할 기회가 다를 수 있는 사례에는 갈등론이 더 설득력 있다. 출발점의 차이가 점수와 진학 기회로 전환되는 경로를 설명하기 때문이다.</p><p class="meta"><span>채점</span>게시 답글의 예시 배점은 기본 가정 4, 교육관 4, 의견과 근거 2였다. 어느 쪽을 지지해도 구체적 기제를 연결한다.</p><p class="meta"><span>근거</span>W6 p.4, 16, 18.</p></div></details>
+<details><summary>해설 보기 · AI 작성</summary><div class="ans"><p>(1) 기능론은 사회가 <b class="k">합의</b>와 <b class="k">상호의존</b>으로 안정된다고 보고, 학교가 <b class="k">공통 규범</b>을 가르치고 인력을 <b class="k">선발·배치</b>한다고 본다. 갈등론은 사회에 자원 경쟁과 권력의 <b class="k">강제</b>가 본질적이라고 보고, 학교가 배경 차이를 교육성과 차이로 매개해 불평등을 <b class="k">재생산</b>한다고 본다.</p><p>(2) 같은 시험을 치르더라도 수험 자료나 도움에 접근할 기회가 다를 수 있는 사례에는 갈등론이 더 설득력 있다. 출발점의 차이가 점수와 진학 기회로 전환되는 경로를 설명하기 때문이다.</p><p class="meta"><span>채점</span>게시 답글의 예시 배점은 기본 가정 4, 교육관 4, 의견과 근거 2였다. 어느 쪽을 지지해도 구체적 기제를 연결한다.</p><p class="meta"><span>근거</span>W6 p.4, 16, 18.</p></div></details>
 <div class="mark"><button type="button" data-v="ok">맞혔다</button><button type="button" data-v="re">다시 볼 문제</button></div>
 </article>
 <article class="q" id="q24" data-id="q24">
-<header><span class="num">문제 24</span><h4>세 관점으로 학교교육 비교</h4><span class="tag">W5–7</span></header>
+<header><span class="num">문제 24</span><h4>세 관점으로 학교교육 비교</h4><span class="tag">W5–7</span><span class="tag src st">학생출제</span></header>
 <div class="prompt"><p>기능주의·갈등주의·해석적 관점이 학교교육의 본질과 기능을 어떻게 보는지 핵심 논리를 비교하시오.</p></div>
 <textarea rows="2" placeholder="내 답을 먼저 써 보세요" aria-label="문제 24 내 답"></textarea>
-<details><summary>해설 보기</summary><div class="ans"><p>기능주의는 학교를 <b class="k">공통 규범</b>을 전수하고 능력에 따라 인력을 배치하는 체제 통합 기제로 본다. 갈등주의는 <b class="k">차별적 사회화</b>와 선발을 통해 <b class="k">지배집단</b> 문화와 계급구조를 <b class="k">재생산</b>하는 제도로 본다.</p><p>해석적 접근은 교사·학생이 상호작용을 통해 규칙과 학생의 정체성에 의미를 부여하는 공간으로 본다.</p><p class="meta"><span>채점</span>거시 관점 둘과 미시 관점 하나를 구별한다. 같은 시험·수행평가 사례를 세 가지로 일관되게 풀이할 수도 있다.</p><p class="meta"><span>근거</span>W5 p.8–12, W6 p.16–17, W7 p.3, 11–22.</p></div></details>
+<details><summary>해설 보기 · AI 작성</summary><div class="ans"><p>기능주의는 학교를 <b class="k">공통 규범</b>을 전수하고 능력에 따라 인력을 배치하는 체제 통합 기제로 본다. 갈등주의는 <b class="k">차별적 사회화</b>와 선발을 통해 <b class="k">지배집단</b> 문화와 계급구조를 <b class="k">재생산</b>하는 제도로 본다.</p><p>해석적 접근은 교사·학생이 상호작용을 통해 규칙과 학생의 정체성에 의미를 부여하는 공간으로 본다.</p><p class="meta"><span>채점</span>거시 관점 둘과 미시 관점 하나를 구별한다. 같은 시험·수행평가 사례를 세 가지로 일관되게 풀이할 수도 있다.</p><p class="meta"><span>근거</span>W5 p.8–12, W6 p.16–17, W7 p.3, 11–22.</p></div></details>
 <div class="mark"><button type="button" data-v="ok">맞혔다</button><button type="button" data-v="re">다시 볼 문제</button></div>
 </article>
 <article class="q" id="q29" data-id="q29">
-<header><span class="num">문제 29</span><h4>두 교육관의 차이와 자신의 지지</h4><span class="tag">W6</span></header>
+<header><span class="num">문제 29</span><h4>두 교육관의 차이와 자신의 지지</h4><span class="tag">W6</span><span class="tag src st">학생출제</span></header>
 <div class="prompt"><p>기능론과 갈등론의 교육관 차이 하나와 지지하는 관점을 3~4줄로 쓰시오.</p></div>
 <textarea rows="2" placeholder="내 답을 먼저 써 보세요" aria-label="문제 29 내 답"></textarea>
-<details><summary>해설 보기</summary><div class="ans"><p>기능론은 학교가 <b class="k">능력과 적성</b>에 따라 인력을 배치한다고 보며, 갈등론은 학교가 배경에 따라 다른 기회를 주어 기존 계급을 <b class="k">재생산</b>한다고 본다. 나는 공통 평가와 <b class="k">진로지도</b>가 학생의 능력을 찾아내는 기능을 설명할 때 기능론이 설득력 있다고 본다.</p><p>이 설명이 타당하려면 누가 <b class="k">진로지도</b>와 학습 지원을 받을 수 있는지도 살펴야 한다.</p><p class="meta"><span>채점</span>두 관점이 어떻게 다른지에 이어 자신의 지지 입장과 이유를 분명하게 쓴다. 복붙 학생 답글에서 지지 입장이 빠져 이를 추가했다.</p><p class="meta"><span>근거</span>W6 p.16, 18.</p></div></details>
+<details><summary>해설 보기 · AI 작성</summary><div class="ans"><p>기능론은 학교가 <b class="k">능력과 적성</b>에 따라 인력을 배치한다고 보며, 갈등론은 학교가 배경에 따라 다른 기회를 주어 기존 계급을 <b class="k">재생산</b>한다고 본다. 나는 공통 평가와 <b class="k">진로지도</b>가 학생의 능력을 찾아내는 기능을 설명할 때 기능론이 설득력 있다고 본다.</p><p>이 설명이 타당하려면 누가 <b class="k">진로지도</b>와 학습 지원을 받을 수 있는지도 살펴야 한다.</p><p class="meta"><span>채점</span>두 관점이 어떻게 다른지에 이어 자신의 지지 입장과 이유를 분명하게 쓴다. 복붙 학생 답글에서 지지 입장이 빠져 이를 추가했다.</p><p class="meta"><span>근거</span>W6 p.16, 18.</p></div></details>
 <div class="mark"><button type="button" data-v="ok">맞혔다</button><button type="button" data-v="re">다시 볼 문제</button></div>
 </article>
 <article class="q" id="q33" data-id="q33">
-<header><span class="num">문제 33</span><h4>사회관의 차이와 대학 서열화</h4><span class="tag">W5–6</span></header>
+<header><span class="num">문제 33</span><h4>사회관의 차이와 대학 서열화</h4><span class="tag">W5–6</span><span class="tag src st">학생출제</span></header>
 <div class="prompt"><p>(i) 기능론과 갈등론의 기본 가정 차이 두 가지를 쓰시오. (ii) 대학 서열화를 두 이론 중 하나의 관점에서 설명하시오.</p></div>
 <textarea rows="2" placeholder="내 답을 먼저 써 보세요" aria-label="문제 33 내 답"></textarea>
-<details><summary>해설 보기</summary><div class="ans"><p>(i) 기능론은 가치 <b class="k">합의</b>와 <b class="k">상호의존</b>을 중심에 두고 갈등을 일시적 현상으로 본다. 갈등론은 집단의 경쟁·<b class="k">강제</b>와 갈등을 본질적 현상으로 본다.</p><p>(ii) 갈등론에서 가정의 <b class="k">학습자원</b>과 정보 차이가 상위권 대학 진입 기회에 반영되고, 상위 대학의 <b class="k">학벌</b>이 좋은 직장의 <b class="k">진입조건</b>으로 작동하면 기존 <b class="k">계층구조</b>가 <b class="k">재생산</b>된다.</p><p class="meta"><span>채점</span>(i)는 같은 두 기준에서 양쪽을 대비한다. 예컨대 <b class="k">합의</b> 대 <b class="k">강제</b>, <b class="k">일시적 병리</b> 대 <b class="k">본질적 갈등</b>.</p><p class="meta"><span>근거</span>W5 p.5–7, W6 p.4, 16, W11 p.7–16.</p></div></details>
+<details><summary>해설 보기 · AI 작성</summary><div class="ans"><p>(i) 기능론은 가치 <b class="k">합의</b>와 <b class="k">상호의존</b>을 중심에 두고 갈등을 일시적 현상으로 본다. 갈등론은 집단의 경쟁·<b class="k">강제</b>와 갈등을 본질적 현상으로 본다.</p><p>(ii) 갈등론에서 가정의 <b class="k">학습자원</b>과 정보 차이가 상위권 대학 진입 기회에 반영되고, 상위 대학의 <b class="k">학벌</b>이 좋은 직장의 <b class="k">진입조건</b>으로 작동하면 기존 <b class="k">계층구조</b>가 <b class="k">재생산</b>된다.</p><p class="meta"><span>채점</span>(i)는 같은 두 기준에서 양쪽을 대비한다. 예컨대 <b class="k">합의</b> 대 <b class="k">강제</b>, <b class="k">일시적 병리</b> 대 <b class="k">본질적 갈등</b>.</p><p class="meta"><span>근거</span>W5 p.5–7, W6 p.4, 16, W11 p.7–16.</p></div></details>
 <div class="mark"><button type="button" data-v="ok">맞혔다</button><button type="button" data-v="re">다시 볼 문제</button></div>
 </article>
 <article class="q" id="q37" data-id="q37">
-<header><span class="num">문제 37</span><h4>기능론의 사회화·인력 양성에 대한 반론</h4><span class="tag">W6</span></header>
+<header><span class="num">문제 37</span><h4>기능론의 사회화·인력 양성에 대한 반론</h4><span class="tag">W6</span><span class="tag src st">학생출제</span></header>
 <div class="prompt"><p>학교가 보편적 사회화로 사회 결속을 높이고 능력·적성에 맞는 인력을 양성한다는 기능론에 갈등론의 입장에서 반론하시오.</p></div>
 <textarea rows="2" placeholder="내 답을 먼저 써 보세요" aria-label="문제 37 내 답"></textarea>
-<details><summary>해설 보기</summary><div class="ans"><p>학교가 모두에게 보편적으로 보이는 규범을 가르치더라도, 그 내용에 <b class="k">지배집단</b>의 이해관계가 반영되면 기존 질서를 <b class="k">정당화</b>할 수 있다. 또한 <b class="k">가정 자원</b>에 따라 다른 학습기회와 교육과정을 거친 학생을 능력에 따라 선발한 것처럼 배치하면, 기존 계층에 유리한 직업 분배가 <b class="k">재생산</b>된다.</p><p class="meta"><span>채점</span><b class="k">결속</b> 주장과 <b class="k">인력 양성</b> 주장에 각각 대응한다.</p><p class="meta"><span>근거</span>W6 p.12, 16.</p></div></details>
+<details><summary>해설 보기 · AI 작성</summary><div class="ans"><p>학교가 모두에게 보편적으로 보이는 규범을 가르치더라도, 그 내용에 <b class="k">지배집단</b>의 이해관계가 반영되면 기존 질서를 <b class="k">정당화</b>할 수 있다. 또한 <b class="k">가정 자원</b>에 따라 다른 학습기회와 교육과정을 거친 학생을 능력에 따라 선발한 것처럼 배치하면, 기존 계층에 유리한 직업 분배가 <b class="k">재생산</b>된다.</p><p class="meta"><span>채점</span><b class="k">결속</b> 주장과 <b class="k">인력 양성</b> 주장에 각각 대응한다.</p><p class="meta"><span>근거</span>W6 p.12, 16.</p></div></details>
 <div class="mark"><button type="button" data-v="ok">맞혔다</button><button type="button" data-v="re">다시 볼 문제</button></div>
 </article>
 <p class="mref">모의시험에서 다시 점검 <a href="#m3">M3</a></p>
@@ -404,24 +406,24 @@ table.stack td:not(:first-child)::before{content:attr(data-l);display:block;font
 <aside class="note tip"><strong>시험 표현</strong><p>‘두 가지 접근’이면 <b>미시적 접근과 거시적 접근</b>을 먼저 쓰고, 행위자의 <b class="k">주관적 의미</b> 이해와 사회적 맥락 속 설명을 덧붙인다. 학생 <a href="#q10">10</a>·<a href="#q11">11</a>·<a href="#q23">23</a>·<a href="#q32">32</a>번.</p></aside>
 <h3 class="qh">이 단원 문제 <small>3개 · 답을 써 본 뒤 해설을 여세요</small></h3>
 <article class="q" id="q11" data-id="q11">
-<header><span class="num">문제 11</span><h4>교사·학생의 전략</h4><span class="tag">W7</span></header>
+<header><span class="num">문제 11</span><h4>교사·학생의 전략</h4><span class="tag">W7</span><span class="tag src st">학생출제</span></header>
 <div class="prompt"><p>교사와 학생의 상호작용에 관한 설명 중 옳지 않은 것을 고르시오.</p><ol class="nums"><li><span class="n">①</span><div>양쪽이 전략을 세워 상호작용한다.</div></li><li><span class="n">②</span><div>완전한 자유의지로 전략을 세운다.</div></li><li><span class="n">③</span><div>대결과 갈등을 중심으로 보는 한계가 있다.</div></li><li><span class="n">④</span><div>‘친근하게 대하기’는 학생 전략이다.</div></li></ol></div>
 <textarea rows="2" placeholder="내 답을 먼저 써 보세요" aria-label="문제 11 내 답"></textarea>
-<details><summary>해설 보기</summary><div class="ans"><p><b>②</b>. 행위자의 의미와 선택을 존중하지만, 전략은 <b class="k">사회적·역사적 조건</b>과 구조의 제약 아래 세워진다. ①·④는 Woods의 전략 설명, ③은 해석적 상호작용 분석에 대한 비판에 해당한다.</p><p class="meta"><span>근거</span>W7 p.19–22.</p></div></details>
+<details><summary>해설 보기 · AI 작성</summary><div class="ans"><p><b>②</b>. 행위자의 의미와 선택을 존중하지만, 전략은 <b class="k">사회적·역사적 조건</b>과 구조의 제약 아래 세워진다. ①·④는 Woods의 전략 설명, ③은 해석적 상호작용 분석에 대한 비판에 해당한다.</p><p class="meta"><span>근거</span>W7 p.19–22.</p></div></details>
 <div class="mark"><button type="button" data-v="ok">맞혔다</button><button type="button" data-v="re">다시 볼 문제</button></div>
 </article>
 <article class="q" id="q23" data-id="q23">
-<header><span class="num">문제 23</span><h4>Weber의 통합 접근 두 가지</h4><span class="tag">W7</span></header>
+<header><span class="num">문제 23</span><h4>Weber의 통합 접근 두 가지</h4><span class="tag">W7</span><span class="tag src st">학생출제</span></header>
 <div class="prompt"><p>해석적 접근이 사회구조의 영향력을 충분히 고려하지 못하는 한계를 보완하는 Weber의 두 접근을 쓰시오.</p></div>
 <textarea rows="2" placeholder="내 답을 먼저 써 보세요" aria-label="문제 23 내 답"></textarea>
-<details><summary>해설 보기</summary><div class="ans"><p><b>미시적 접근과 거시적 접근</b>을 통합한다. 미시에서는 교사와 학생이 행위에 부여하는 의미를 해석하고, 거시에서는 그 전략이 형성된 <b class="k">사회적·역사적 조건</b>과 <b class="k">구조적 제약</b>을 설명한다.</p><p class="meta"><span>채점</span>학생 답글의 맥락 설명에 두 접근의 이름을 명시해서 보완한다.</p><p class="meta"><span>근거</span>W7 p.4, 21–22.</p></div></details>
+<details><summary>해설 보기 · AI 작성</summary><div class="ans"><p><b>미시적 접근과 거시적 접근</b>을 통합한다. 미시에서는 교사와 학생이 행위에 부여하는 의미를 해석하고, 거시에서는 그 전략이 형성된 <b class="k">사회적·역사적 조건</b>과 <b class="k">구조적 제약</b>을 설명한다.</p><p class="meta"><span>채점</span>학생 답글의 맥락 설명에 두 접근의 이름을 명시해서 보완한다.</p><p class="meta"><span>근거</span>W7 p.4, 21–22.</p></div></details>
 <div class="mark"><button type="button" data-v="ok">맞혔다</button><button type="button" data-v="re">다시 볼 문제</button></div>
 </article>
 <article class="q" id="q32" data-id="q32">
-<header><span class="num">문제 32</span><h4>해석적 접근의 기본 관점</h4><span class="tag">W7</span></header>
+<header><span class="num">문제 32</span><h4>해석적 접근의 기본 관점</h4><span class="tag">W7</span><span class="tag src st">학생출제</span></header>
 <div class="prompt"><p>가장 적절한 것을 고르시오.</p><ol class="nums"><li><span class="n">①</span><div>인간은 사회화의 산물이다.</div></li><li><span class="n">②</span><div>자연과학적 방법으로 사회를 연구한다.</div></li><li><span class="n">③</span><div>행위자가 부여하는 의미에 주목한다.</div></li><li><span class="n">④</span><div>사회구조가 인간 행동을 일방적으로 결정한다.</div></li></ol></div>
 <textarea rows="2" placeholder="내 답을 먼저 써 보세요" aria-label="문제 32 내 답"></textarea>
-<details><summary>해설 보기</summary><div class="ans"><p><b>③</b>. 해석적 접근은 <b class="k">생활세계</b>에서 행위자가 의미를 부여하고 이를 상호작용을 통해 형성하는 과정에 주목한다.</p><p>나머지는 강의안이 대비시킨 <b class="k">거시적</b> 구조 중심의 설명이다.</p><p class="meta"><span>근거</span>W7 p.2–4, 9.</p></div></details>
+<details><summary>해설 보기 · AI 작성</summary><div class="ans"><p><b>③</b>. 해석적 접근은 <b class="k">생활세계</b>에서 행위자가 의미를 부여하고 이를 상호작용을 통해 형성하는 과정에 주목한다.</p><p>나머지는 강의안이 대비시킨 <b class="k">거시적</b> 구조 중심의 설명이다.</p><p class="meta"><span>근거</span>W7 p.2–4, 9.</p></div></details>
 <div class="mark"><button type="button" data-v="ok">맞혔다</button><button type="button" data-v="re">다시 볼 문제</button></div>
 </article>
 </section><section class="unit" id="w7b"><p class="kicker">W7 · EDUC340_W7 (1).pdf · p.23–27</p><h2>유형화·낙인·자기충족적 예언</h2>
@@ -445,31 +447,31 @@ table.stack td:not(:first-child)::before{content:attr(data-l);display:block;font
 <aside class="note check"><strong>스스로 확인</strong><p>‘<b class="k">추측</b> <i class="ar">→</i> <b class="k">정교화</b> <i class="ar">→</i> <b class="k">안정화</b>’와 ‘기대 <i class="ar">→</i> 대우 <i class="ar">→</i> 학생 변화 <i class="ar">→</i> 기대 실현’을 각각 보지 않고 복기한다. 학생 <a href="#q08">08</a>·<a href="#q21">21</a>·<a href="#q35">35</a>·<a href="#q36">36</a>번.</p></aside>
 <h3 class="qh">이 단원 문제 <small>4개 · 답을 써 본 뒤 해설을 여세요</small></h3>
 <article class="q" id="q08" data-id="q08">
-<header><span class="num">문제 08</span><h4>교사가 학생을 문제아로 유형화하는 과정</h4><span class="tag">W7</span></header>
+<header><span class="num">문제 08</span><h4>교사가 학생을 문제아로 유형화하는 과정</h4><span class="tag">W7</span><span class="tag src st">학생출제</span></header>
 <div class="prompt"><p>교사가 특정 학생을 일탈을 일삼는 학생으로 인식하게 되는 과정을 사회적 유형화 이론으로 서술하시오.</p></div>
 <textarea rows="2" placeholder="내 답을 먼저 써 보세요" aria-label="문제 08 내 답"></textarea>
-<details><summary>해설 보기</summary><div class="ans"><p><b>추측</b> 단계에서 교사는 외모·규율 순응·또래 관계 등 단서로 잠정적 가설을 세운다. <b>정교화</b> 단계에서는 이후 행동을 관찰하며 가설을 확인하거나 수정한다.</p><p><b>안정화/고정화</b> 단계에서는 해당 유형을 안다고 확신해 이후 행동을 그 유형의 증거로 해석한다.</p><p class="meta"><span>채점</span>세 단계의 순서와 각각 하는 일을 정확히 쓰고, 한 행동에서 사람 전체의 유형으로 넘어가는 점을 설명한다.</p><p class="meta"><span>근거</span>W7 p.24, 27.</p></div></details>
+<details><summary>해설 보기 · AI 작성</summary><div class="ans"><p><b>추측</b> 단계에서 교사는 외모·규율 순응·또래 관계 등 단서로 잠정적 가설을 세운다. <b>정교화</b> 단계에서는 이후 행동을 관찰하며 가설을 확인하거나 수정한다.</p><p><b>안정화/고정화</b> 단계에서는 해당 유형을 안다고 확신해 이후 행동을 그 유형의 증거로 해석한다.</p><p class="meta"><span>채점</span>세 단계의 순서와 각각 하는 일을 정확히 쓰고, 한 행동에서 사람 전체의 유형으로 넘어가는 점을 설명한다.</p><p class="meta"><span>근거</span>W7 p.24, 27.</p></div></details>
 <div class="mark"><button type="button" data-v="ok">맞혔다</button><button type="button" data-v="re">다시 볼 문제</button></div>
 </article>
 <article class="q" id="q21" data-id="q21">
-<header><span class="num">문제 21</span><h4>유형화 3단계와 부정적 영향</h4><span class="tag">W7</span></header>
+<header><span class="num">문제 21</span><h4>유형화 3단계와 부정적 영향</h4><span class="tag">W7</span><span class="tag src st">학생출제</span></header>
 <div class="prompt"><p>사회적 유형화의 세 단계를 순서대로 쓰고, 낙인의 부정적 영향 두 가지를 쓰시오.</p></div>
 <textarea rows="2" placeholder="내 답을 먼저 써 보세요" aria-label="문제 21 내 답"></textarea>
-<details><summary>해설 보기</summary><div class="ans"><p><span class="flow"><span>추측</span><i>→</i><span>정교화</span><i>→</i><span>안정화/고정화</span></span>. 첫째, 학생은 부정적 기대를 내면화해 자신의 능력을 낮게 평가하고 참여를 피할 수 있다.</p><p>둘째, 교사가 발표나 도전 과제를 덜 제공하고 또래도 배제하면 교육기회가 줄거나 <b class="k">2차 일탈</b>로 이어질 수 있다.</p><p class="meta"><span>채점</span>단계명과 영향 두 가지를 모두 제시하고, ‘<b class="k">낙인</b> <i class="ar">→</i> 무엇이 달라짐 <i class="ar">→</i> 어떤 결과’로 쓴다.</p><p class="meta"><span>근거</span>W7 p.25–27.</p></div></details>
+<details><summary>해설 보기 · AI 작성</summary><div class="ans"><p><span class="flow"><span>추측</span><i>→</i><span>정교화</span><i>→</i><span>안정화/고정화</span></span>. 첫째, 학생은 부정적 기대를 내면화해 자신의 능력을 낮게 평가하고 참여를 피할 수 있다.</p><p>둘째, 교사가 발표나 도전 과제를 덜 제공하고 또래도 배제하면 교육기회가 줄거나 <b class="k">2차 일탈</b>로 이어질 수 있다.</p><p class="meta"><span>채점</span>단계명과 영향 두 가지를 모두 제시하고, ‘<b class="k">낙인</b> <i class="ar">→</i> 무엇이 달라짐 <i class="ar">→</i> 어떤 결과’로 쓴다.</p><p class="meta"><span>근거</span>W7 p.25–27.</p></div></details>
 <div class="mark"><button type="button" data-v="ok">맞혔다</button><button type="button" data-v="re">다시 볼 문제</button></div>
 </article>
 <article class="q" id="q35" data-id="q35">
-<header><span class="num">문제 35</span><h4>자기충족적 예언을 막는 교사 전략</h4><span class="tag">W7</span></header>
+<header><span class="num">문제 35</span><h4>자기충족적 예언을 막는 교사 전략</h4><span class="tag">W7</span><span class="tag src st">학생출제</span></header>
 <div class="prompt"><p>교사의 믿음과 기대가 학생 행동을 바꾼다는 제시문을 바탕으로, 교사로서 이를 막을 전략 한 가지를 구체적 상황과 함께 설명하시오.</p></div>
 <textarea rows="2" placeholder="내 답을 먼저 써 보세요" aria-label="문제 35 내 답"></textarea>
-<details><summary>해설 보기</summary><div class="ans"><p>발표에 한 번 어려움을 겪은 학생에게 교사가 ‘발표를 못한다’는 이유로 기회를 줄이면 회피가 굳어질 수 있다. 나는 발표자를 <b class="k">순번제</b>로 정하고 동일 <b class="k">루브릭</b>으로 여러 차례 관찰하면서 모든 학생에게 사전 준비와 피드백 기회를 준다.</p><p>예상에 따라 <b class="k">참여 기회</b>가 달라지는 고리를 줄이고 새 관찰로 기존 인상을 수정할 수 있다.</p><p class="meta"><span>채점</span>상황, 구체적인 실행, 끊어지는 기대-대우-행동의 연결을 모두 쓴다.</p><p class="meta"><span>근거</span>W7 p.25–27, W13 p.22.</p></div></details>
+<details><summary>해설 보기 · AI 작성</summary><div class="ans"><p>발표에 한 번 어려움을 겪은 학생에게 교사가 ‘발표를 못한다’는 이유로 기회를 줄이면 회피가 굳어질 수 있다. 나는 발표자를 <b class="k">순번제</b>로 정하고 동일 <b class="k">루브릭</b>으로 여러 차례 관찰하면서 모든 학생에게 사전 준비와 피드백 기회를 준다.</p><p>예상에 따라 <b class="k">참여 기회</b>가 달라지는 고리를 줄이고 새 관찰로 기존 인상을 수정할 수 있다.</p><p class="meta"><span>채점</span>상황, 구체적인 실행, 끊어지는 기대-대우-행동의 연결을 모두 쓴다.</p><p class="meta"><span>근거</span>W7 p.25–27, W13 p.22.</p></div></details>
 <div class="mark"><button type="button" data-v="ok">맞혔다</button><button type="button" data-v="re">다시 볼 문제</button></div>
 </article>
 <article class="q" id="q36" data-id="q36">
-<header><span class="num">문제 36</span><h4>발표 회피가 현실이 되는 과정</h4><span class="tag">W7</span></header>
+<header><span class="num">문제 36</span><h4>발표 회피가 현실이 되는 과정</h4><span class="tag">W7</span><span class="tag src st">학생출제</span></header>
 <div class="prompt"><p>한 차례 발표를 망친 학생에게 교사가 ‘발표를 못한다’고 생각하여 기회를 거의 주지 않았다. 학생은 자신감을 잃고 발표를 피했다.</p><p>자기충족적 예언으로 2~3문장에 설명하시오.</p></div>
 <textarea rows="2" placeholder="내 답을 먼저 써 보세요" aria-label="문제 36 내 답"></textarea>
-<details><summary>해설 보기</summary><div class="ans"><p>교사는 한 번의 발표를 근거로 학생이 발표를 못할 것이라 예측했고, 그 예측이 실제로 <b class="k">발표 기회</b>를 줄이는 <b class="k">차별적 대우</b>로 이어졌다. 학생은 <b class="k">참여 기회</b>가 줄면서 <b class="k">자신감</b>이 낮아져 발표를 피했고, 그 행동은 교사의 <b class="k">최초 예측</b>을 실현했다.</p><p class="meta"><span>채점</span>최초 믿음만 적지 말고 교사의 행동 변화와 학생의 변화가 매개한다는 점을 쓴다.</p><p class="meta"><span>근거</span>W7 p.26.</p></div></details>
+<details><summary>해설 보기 · AI 작성</summary><div class="ans"><p>교사는 한 번의 발표를 근거로 학생이 발표를 못할 것이라 예측했고, 그 예측이 실제로 <b class="k">발표 기회</b>를 줄이는 <b class="k">차별적 대우</b>로 이어졌다. 학생은 <b class="k">참여 기회</b>가 줄면서 <b class="k">자신감</b>이 낮아져 발표를 피했고, 그 행동은 교사의 <b class="k">최초 예측</b>을 실현했다.</p><p class="meta"><span>채점</span>최초 믿음만 적지 말고 교사의 행동 변화와 학생의 변화가 매개한다는 점을 쓴다.</p><p class="meta"><span>근거</span>W7 p.26.</p></div></details>
 <div class="mark"><button type="button" data-v="ok">맞혔다</button><button type="button" data-v="re">다시 볼 문제</button></div>
 </article>
 <p class="mref">모의시험에서 다시 점검 <a href="#m4">M4</a></p>
@@ -482,9 +484,9 @@ table.stack td:not(:first-child)::before{content:attr(data-l);display:block;font
 <h3>제도가 바뀌면 학교가 하는 일도 바뀐다</h3>
 <p>W9 p.13은 학교급별 순<b class="k">취학률</b> 상승을, p.14는 연도별 대학원생 수와 석사·박사 구성 변화를 보여 준다. 학생 수와 취학률의 변화는 교과, 졸업 자격, 취업 준비 등 학교가 맡는 기능을 바꾸는 한 요인이다.</p>
 <aside class="note check"><strong>스스로 확인</strong><p>공교육이 취학 기회의 보편성을 높이는 경로와 동일 교육과정의 의무를 통해 학습 자유를 제한할 수 있는 경로를 각각 한 문장으로 쓴다. 홈스쿨링 사례에서는 학습 선택권과 공교육의 책임을 각각 하나씩 적는다.</p></aside>
-<h3 class="qh">이 단원 문제 <small>학생 출제 문제가 없는 단원이라 강의안으로 만든 연습문제입니다. 연습문제는 보기를 누르면 바로 채점됩니다</small></h3>
+<h3 class="qh">이 단원 문제 <small>학생 출제 문제가 없는 단원이라 AI가 강의안으로 만든 연습문제입니다. 연습문제는 보기를 누르면 바로 채점됩니다</small></h3>
 <article class="q mc" id="c19" data-id="c19" data-ans="4">
-<header><span class="num">연습 C19</span><h4>공교육의 뜻</h4><span class="tag">W9</span><span class="tag">객관식</span></header>
+<header><span class="num">연습 C19</span><h4>공교육의 뜻</h4><span class="tag">W9</span><span class="tag">객관식</span><span class="tag src ai">AI출제</span></header>
 <div class="prompt"><p>공교육에 대한 강의안의 설명으로 옳지 <b>않은</b> 것은?</p></div>
 <div class="choices" role="group" aria-label="연습 C19 보기"><button type="button" class="ch" data-c="1" aria-pressed="false">① 국가 또는 준국가적 자치조직의 통제·관리·지원으로 국민 전체를 대상으로 운영되는 교육제도다.</button><button type="button" class="ch" data-c="2" aria-pressed="false">② 보편성과 평등성이 요건이다.</button><button type="button" class="ch" data-c="3" aria-pressed="false">③ 교육의 사회적 유용성, 교육내용의 중립성과 보편성이 요구된다.</button><button type="button" class="ch" data-c="4" aria-pressed="false">④ 공교육체제가 확립되면 교육(학습)의 자유가 커진다.</button></div>
 <p class="verdict" aria-live="polite"></p>
@@ -492,7 +494,7 @@ table.stack td:not(:first-child)::before{content:attr(data-l);display:block;font
 <div class="mark"><button type="button" data-v="ok">맞혔다</button><button type="button" data-v="re">다시 볼 문제</button></div>
 </article>
 <article class="q mc" id="c20" data-id="c20" data-ans="2">
-<header><span class="num">연습 C20</span><h4>교육제도의 변천 순서</h4><span class="tag">W9</span><span class="tag">객관식</span></header>
+<header><span class="num">연습 C20</span><h4>교육제도의 변천 순서</h4><span class="tag">W9</span><span class="tag">객관식</span><span class="tag src ai">AI출제</span></header>
 <div class="prompt"><p>교육제도 변천의 흐름을 바르게 나열한 것은?</p></div>
 <div class="choices" role="group" aria-label="연습 C20 보기"><button type="button" class="ch" data-c="1" aria-pressed="false">① 공교육 성립 <i class="ar">→</i> 사교육 주도기 <i class="ar">→</i> 교육의 다양화 <i class="ar">→</i> 공교육 대중화</button><button type="button" class="ch" data-c="2" aria-pressed="false">② 사교육 주도기 <i class="ar">→</i> 공교육 성립 <i class="ar">→</i> 공교육 대중화 <i class="ar">→</i> 교육의 다양화</button><button type="button" class="ch" data-c="3" aria-pressed="false">③ 사교육 주도기 <i class="ar">→</i> 공교육 대중화 <i class="ar">→</i> 공교육 성립 <i class="ar">→</i> 교육의 다양화</button><button type="button" class="ch" data-c="4" aria-pressed="false">④ 공교육 대중화 <i class="ar">→</i> 공교육 성립 <i class="ar">→</i> 사교육 주도기 <i class="ar">→</i> 교육의 다양화</button></div>
 <p class="verdict" aria-live="polite"></p>
@@ -500,7 +502,7 @@ table.stack td:not(:first-child)::before{content:attr(data-l);display:block;font
 <div class="mark"><button type="button" data-v="ok">맞혔다</button><button type="button" data-v="re">다시 볼 문제</button></div>
 </article>
 <article class="q mc" id="c21" data-id="c21" data-ans="3">
-<header><span class="num">연습 C21</span><h4>국민교육론과 공교육론</h4><span class="tag">W9</span><span class="tag">객관식</span></header>
+<header><span class="num">연습 C21</span><h4>국민교육론과 공교육론</h4><span class="tag">W9</span><span class="tag">객관식</span><span class="tag src ai">AI출제</span></header>
 <div class="prompt"><p>La Chalotais와 Condorcet에 대한 설명으로 옳은 것은?</p></div>
 <div class="choices" role="group" aria-label="연습 C21 보기"><button type="button" class="ch" data-c="1" aria-pressed="false">① La Chalotais는 교육이 특정 견해를 선전하거나 원리를 주입해서는 안 된다고 보았다.</button><button type="button" class="ch" data-c="2" aria-pressed="false">② Condorcet는 교육은 본질상 국가의 일이며 국가가 구성원을 가르칠 신성불가침의 권리를 가진다고 보았다.</button><button type="button" class="ch" data-c="3" aria-pressed="false">③ La Chalotais의 국민교육론은 국가에만 의존하는 교육체제를, Condorcet의 공교육론은 사실을 가르치고 사람들이 스스로 결정하도록 돕는 교육을 주장했다.</button><button type="button" class="ch" data-c="4" aria-pressed="false">④ 두 사람 모두 종교가 교육을 지배해야 한다고 보았다.</button></div>
 <p class="verdict" aria-live="polite"></p>
@@ -508,7 +510,7 @@ table.stack td:not(:first-child)::before{content:attr(data-l);display:block;font
 <div class="mark"><button type="button" data-v="ok">맞혔다</button><button type="button" data-v="re">다시 볼 문제</button></div>
 </article>
 <article class="q mc" id="c22" data-id="c22" data-ans="4">
-<header><span class="num">연습 C22</span><h4>획일성 비판에 대한 대응</h4><span class="tag">W9</span><span class="tag">객관식</span></header>
+<header><span class="num">연습 C22</span><h4>획일성 비판에 대한 대응</h4><span class="tag">W9</span><span class="tag">객관식</span><span class="tag src ai">AI출제</span></header>
 <div class="prompt"><p>학교제도의 획일성·몰개성성·순응성 조장 비판에 대한 대응 가운데 ‘학교 본위 제도의 개혁운동’에 해당하지 <b>않는</b> 것은?</p></div>
 <div class="choices" role="group" aria-label="연습 C22 보기"><button type="button" class="ch" data-c="1" aria-pressed="false">① 대안학교</button><button type="button" class="ch" data-c="2" aria-pressed="false">② 홈스쿨링</button><button type="button" class="ch" data-c="3" aria-pressed="false">③ 학점은행제·독학학위제</button><button type="button" class="ch" data-c="4" aria-pressed="false">④ 학교운영위원회</button></div>
 <p class="verdict" aria-live="polite"></p>
@@ -516,7 +518,7 @@ table.stack td:not(:first-child)::before{content:attr(data-l);display:block;font
 <div class="mark"><button type="button" data-v="ok">맞혔다</button><button type="button" data-v="re">다시 볼 문제</button></div>
 </article>
 <article class="q mc" id="c23" data-id="c23" data-ans="3">
-<header><span class="num">연습 C23</span><h4>Trow와 한국의 학교팽창</h4><span class="tag">W9</span><span class="tag">객관식</span></header>
+<header><span class="num">연습 C23</span><h4>Trow와 한국의 학교팽창</h4><span class="tag">W9</span><span class="tag">객관식</span><span class="tag src ai">AI출제</span></header>
 <div class="prompt"><p>Trow의 이론과 한국의 학교팽창에 대한 설명으로 옳은 것은?</p></div>
 <div class="choices" role="group" aria-label="연습 C23 보기"><button type="button" class="ch" data-c="1" aria-pressed="false">① 미국 중등교육은 대중 직업교육 <i class="ar">→</i> 소수 대학준비 <i class="ar">→</i> 대중 대학준비 순으로 변했다.</button><button type="button" class="ch" data-c="2" aria-pressed="false">② 고등교육 취학률 15%까지는 대중화 단계다.</button><button type="button" class="ch" data-c="3" aria-pressed="false">③ 고등교육 취학률이 50%를 넘으면 보편화 단계다.</button><button type="button" class="ch" data-c="4" aria-pressed="false">④ 한국 고등교육기관 순취학률은 2000년에 이미 70%를 넘었다.</button></div>
 <p class="verdict" aria-live="polite"></p>
@@ -542,38 +544,38 @@ table.stack td:not(:first-child)::before{content:attr(data-l);display:block;font
 <aside class="note check"><strong>스스로 확인</strong><p>직무에 학위보다 실무기술을 직접 확인하는 채용이 늘 경우, 지위경쟁과 기술기능이 각각 무엇을 예측할지 생각한다. p.23의 대학팽창 지속 여부 토론을 이론에 적용한 질문이다.</p></aside>
 <h3 class="qh">이 단원 문제 <small>5개 · 답을 써 본 뒤 해설을 여세요</small></h3>
 <article class="q" id="q05" data-id="q05">
-<header><span class="num">문제 05</span><h4>학력상승의 원인 두 가지</h4><span class="tag">W9</span></header>
+<header><span class="num">문제 05</span><h4>학력상승의 원인 두 가지</h4><span class="tag">W9</span><span class="tag src st">학생출제</span></header>
 <div class="prompt"><p>학력상승을 설명하는 이론 중 두 개를 골라 명칭과 각 이론의 특징 한 가지를 쓰시오.</p></div>
 <textarea rows="2" placeholder="내 답을 먼저 써 보세요" aria-label="문제 05 내 답"></textarea>
-<details><summary>해설 보기</summary><div class="ans"><p><b>학습욕구이론</b>은 인간의 자아실현을 위한 학습욕구가 학교에서 충족될 때 취학 수요가 증가한다고 본다. <b>기술기능이론</b>은 과학기술 발전으로 직업에 필요한 기술 수준이 올라 학교교육이 확대된다고 본다.</p><p class="meta"><span>채점</span><b class="k">마르크스이론</b>·<b class="k">지위경쟁이론</b>·<b class="k">국민통합이론</b>도 각각의 원<b class="k">인과</b> 짝을 맞춰 쓰면 가능하다.</p><p class="meta"><span>근거</span>W9 p.15–22.</p></div></details>
+<details><summary>해설 보기 · AI 작성</summary><div class="ans"><p><b>학습욕구이론</b>은 인간의 자아실현을 위한 학습욕구가 학교에서 충족될 때 취학 수요가 증가한다고 본다. <b>기술기능이론</b>은 과학기술 발전으로 직업에 필요한 기술 수준이 올라 학교교육이 확대된다고 본다.</p><p class="meta"><span>채점</span><b class="k">마르크스이론</b>·<b class="k">지위경쟁이론</b>·<b class="k">국민통합이론</b>도 각각의 원<b class="k">인과</b> 짝을 맞춰 쓰면 가능하다.</p><p class="meta"><span>근거</span>W9 p.15–22.</p></div></details>
 <div class="mark"><button type="button" data-v="ok">맞혔다</button><button type="button" data-v="re">다시 볼 문제</button></div>
 </article>
 <article class="q" id="q18" data-id="q18">
-<header><span class="num">문제 18</span><h4>학력을 지위 획득 수단으로 보는 이론</h4><span class="tag">W9</span></header>
+<header><span class="num">문제 18</span><h4>학력을 지위 획득 수단으로 보는 이론</h4><span class="tag">W9</span><span class="tag src st">학생출제</span></header>
 <div class="prompt"><p>학력을 사회적 지위를 얻는 수단으로 보는 이론의 이름과 이에 대한 자신의 생각을 3줄 이내로 쓰시오.</p></div>
 <textarea rows="2" placeholder="내 답을 먼저 써 보세요" aria-label="문제 18 내 답"></textarea>
-<details><summary>해설 보기</summary><div class="ans"><p><b>지위경쟁이론</b>. 동일한 기술을 요구하는 직무에서도 더 높은 학력이 경쟁 우위가 된다고 인식하면, 개인의 추가 진학이 반복되어 학력 요구가 높아질 수 있다.</p><p>국내 교육열의 일부를 설명하지만 산업계의 <b class="k">숙련</b> 수요나 사립대학의 공급도 함께 살펴야 한다.</p><p class="meta"><span>근거</span>W9 p.19, 21.</p></div></details>
+<details><summary>해설 보기 · AI 작성</summary><div class="ans"><p><b>지위경쟁이론</b>. 동일한 기술을 요구하는 직무에서도 더 높은 학력이 경쟁 우위가 된다고 인식하면, 개인의 추가 진학이 반복되어 학력 요구가 높아질 수 있다.</p><p>국내 교육열의 일부를 설명하지만 산업계의 <b class="k">숙련</b> 수요나 사립대학의 공급도 함께 살펴야 한다.</p><p class="meta"><span>근거</span>W9 p.19, 21.</p></div></details>
 <div class="mark"><button type="button" data-v="ok">맞혔다</button><button type="button" data-v="re">다시 볼 문제</button></div>
 </article>
 <article class="q" id="q20" data-id="q20">
-<header><span class="num">문제 20</span><h4>학교 팽창 이론의 한국 적용</h4><span class="tag">W9</span></header>
+<header><span class="num">문제 20</span><h4>학교 팽창 이론의 한국 적용</h4><span class="tag">W9</span><span class="tag src st">학생출제</span></header>
 <div class="prompt"><p>학교교육 확대를 설명하는 이론 중 하나를 골라 한국 사회에서 나타나는 방식을 쓰시오.</p></div>
 <textarea rows="2" placeholder="내 답을 먼저 써 보세요" aria-label="문제 20 내 답"></textarea>
-<details><summary>해설 보기</summary><div class="ans"><p><b>지위경쟁이론</b>. 좋은 일자리를 얻는 데 상위 대학 학력이 유리하다고 인식하면 학생과 가정은 경쟁적으로 진학과 추가 자격을 선택한다.</p><p>학위 보유가 늘어나면 기존 학위의 <b class="k">희소성</b>이 줄고 더 높은 학위나 자격을 요구할 수 있어 교육이 <b class="k">양적으로 팽창</b>한다.</p><p class="meta"><span>채점</span>이론명 <i class="ar">→</i> 한국 사례 <i class="ar">→</i> 학교 확대의 경로를 연결한다. 사례는 기제의 예시이며 단일 원인임을 입증하지 않는다.</p><p class="meta"><span>근거</span>W9 p.19, 21–22.</p></div></details>
+<details><summary>해설 보기 · AI 작성</summary><div class="ans"><p><b>지위경쟁이론</b>. 좋은 일자리를 얻는 데 상위 대학 학력이 유리하다고 인식하면 학생과 가정은 경쟁적으로 진학과 추가 자격을 선택한다.</p><p>학위 보유가 늘어나면 기존 학위의 <b class="k">희소성</b>이 줄고 더 높은 학위나 자격을 요구할 수 있어 교육이 <b class="k">양적으로 팽창</b>한다.</p><p class="meta"><span>채점</span>이론명 <i class="ar">→</i> 한국 사례 <i class="ar">→</i> 학교 확대의 경로를 연결한다. 사례는 기제의 예시이며 단일 원인임을 입증하지 않는다.</p><p class="meta"><span>근거</span>W9 p.19, 21–22.</p></div></details>
 <div class="mark"><button type="button" data-v="ok">맞혔다</button><button type="button" data-v="re">다시 볼 문제</button></div>
 </article>
 <article class="q" id="q30" data-id="q30">
-<header><span class="num">문제 30</span><h4>교육·고용 불일치와 교육인플레이션</h4><span class="tag">W9</span></header>
+<header><span class="num">문제 30</span><h4>교육·고용 불일치와 교육인플레이션</h4><span class="tag">W9</span><span class="tag src st">학생출제</span></header>
 <div class="prompt"><p>‘교육과 고용의 불일치’와 ‘교육인플레이션’을 각각 기술기능이론과 지위경쟁이론으로 설명하시오.</p></div>
 <textarea rows="2" placeholder="내 답을 먼저 써 보세요" aria-label="문제 30 내 답"></textarea>
-<details><summary>해설 보기</summary><div class="ans"><p><b>교육과 고용의 불일치</b>는 학교가 양성한 인력의 수나 기능이 실제 일자리의 수·요구 기술과 맞지 않는 현상이다. <b class="k">기술기능이론</b>이 전제하는 교육-직업의 긴밀한 대응에 대한 <b>한계</b>다.</p><p><b>교육인플레이션</b>은 동일한 지위를 얻기 위한 학력 경쟁으로 학위자가 늘고 기존 학위의 <b class="k">상대적 가치</b>가 떨어져 더 높은 학위가 요구되는 과정이다.</p><p class="meta"><span>채점</span><b class="k">미스매치</b>는 <b class="k">기술기능이론</b>의 기본 설명을 지지하는 사례라고 쓰기 어렵다. ‘학력이 높아졌다’만으로 <b class="k">교육인플레이션</b>의 기제 설명이 끝나지 않는다.</p><p class="meta"><span>근거</span>W9 p.17, 19.</p></div></details>
+<details><summary>해설 보기 · AI 작성</summary><div class="ans"><p><b>교육과 고용의 불일치</b>는 학교가 양성한 인력의 수나 기능이 실제 일자리의 수·요구 기술과 맞지 않는 현상이다. <b class="k">기술기능이론</b>이 전제하는 교육-직업의 긴밀한 대응에 대한 <b>한계</b>다.</p><p><b>교육인플레이션</b>은 동일한 지위를 얻기 위한 학력 경쟁으로 학위자가 늘고 기존 학위의 <b class="k">상대적 가치</b>가 떨어져 더 높은 학위가 요구되는 과정이다.</p><p class="meta"><span>채점</span><b class="k">미스매치</b>는 <b class="k">기술기능이론</b>의 기본 설명을 지지하는 사례라고 쓰기 어렵다. ‘학력이 높아졌다’만으로 <b class="k">교육인플레이션</b>의 기제 설명이 끝나지 않는다.</p><p class="meta"><span>근거</span>W9 p.17, 19.</p></div></details>
 <div class="mark"><button type="button" data-v="ok">맞혔다</button><button type="button" data-v="re">다시 볼 문제</button></div>
 </article>
 <article class="q" id="q34" data-id="q34">
-<header><span class="num">문제 34</span><h4>학력상승 이론에 속하지 않는 것</h4><span class="tag">W9</span></header>
+<header><span class="num">문제 34</span><h4>학력상승 이론에 속하지 않는 것</h4><span class="tag">W9</span><span class="tag src st">학생출제</span></header>
 <div class="prompt"><p>다음 중 강의안의 학력상승 이론에 속하지 않는 것은?</p><ol class="nums"><li><span class="n">①</span><div>기술기능이론</div></li><li><span class="n">②</span><div>지위경쟁이론</div></li><li><span class="n">③</span><div>학습욕구이론</div></li><li><span class="n">④</span><div>인정욕구이론</div></li><li><span class="n">⑤</span><div>마르크스이론.</div></li></ol></div>
 <textarea rows="2" placeholder="내 답을 먼저 써 보세요" aria-label="문제 34 내 답"></textarea>
-<details><summary>해설 보기</summary><div class="ans"><p><b>④ 인정욕구이론</b>. 목록의 다섯 번째 이론은 <b>국민통합이론</b>이다.</p><p>Maslow 도식에는 존중의 욕구가 있지만 강의안의 학력상승 이론 명칭은 <b class="k">학습욕구이론</b>이다.</p><p class="meta"><span>근거</span>W9 p.15–22.</p></div></details>
+<details><summary>해설 보기 · AI 작성</summary><div class="ans"><p><b>④ 인정욕구이론</b>. 목록의 다섯 번째 이론은 <b>국민통합이론</b>이다.</p><p>Maslow 도식에는 존중의 욕구가 있지만 강의안의 학력상승 이론 명칭은 <b class="k">학습욕구이론</b>이다.</p><p class="meta"><span>근거</span>W9 p.15–22.</p></div></details>
 <div class="mark"><button type="button" data-v="ok">맞혔다</button><button type="button" data-v="re">다시 볼 문제</button></div>
 </article>
 <p class="mref">모의시험에서 다시 점검 <a href="#m5">M5</a></p>
@@ -597,38 +599,38 @@ table.stack td:not(:first-child)::before{content:attr(data-l);display:block;font
 <aside class="note check"><strong>스스로 확인</strong><p>3개 이름 뒤에 ‘어떻게’를 한 문장씩 붙인다. W10은 교육이 사회에 미치는 영향, W11은 교육 기회·조건·결과가 어떻게 분배되는지를 다룬다.</p></aside>
 <h3 class="qh">이 단원 문제 <small>5개 · 답을 써 본 뒤 해설을 여세요</small></h3>
 <article class="q" id="q02" data-id="q02">
-<header><span class="num">문제 02</span><h4>교육의 사회평등 효과</h4><span class="tag">W10</span></header>
+<header><span class="num">문제 02</span><h4>교육의 사회평등 효과</h4><span class="tag">W10</span><span class="tag src st">학생출제</span></header>
 <div class="prompt"><p>사회의 평등화에 관한 교육의 기능을 세 가지 관점에서 간략하게 서술하시오.</p></div>
 <textarea rows="2" placeholder="내 답을 먼저 써 보세요" aria-label="문제 02 내 답"></textarea>
-<details><summary>해설 보기</summary><div class="ans"><p><b>평등화론</b>은 교육 보편화가 지식과 <b class="k">직업능력</b>을 키워 능력에 따른 선발과 <b class="k">상향이동</b>을 촉진한다고 본다. <b>불평등재생산론</b>은 학교가 배경에 따른 차이를 능력 차이처럼 <b class="k">정당화</b>하여 기존 <b class="k">계층구조</b>를 <b class="k">재생산</b>한다고 본다.</p><p><b>무관계론</b>은 다른 요인의 영향 때문에 교육의 사회평등화 효과가 작거나 이를 뒷받침하는 증거가 약하다고 본다.</p><p class="meta"><span>채점</span>학생 채점에서 빠졌던 평등화의 ‘과정’까지 적는다. ‘평등해진다’ 한 문장만으로는 기제가 없다.</p><p class="meta"><span>근거</span>W10 p.6–8, 12–19.</p></div></details>
+<details><summary>해설 보기 · AI 작성</summary><div class="ans"><p><b>평등화론</b>은 교육 보편화가 지식과 <b class="k">직업능력</b>을 키워 능력에 따른 선발과 <b class="k">상향이동</b>을 촉진한다고 본다. <b>불평등재생산론</b>은 학교가 배경에 따른 차이를 능력 차이처럼 <b class="k">정당화</b>하여 기존 <b class="k">계층구조</b>를 <b class="k">재생산</b>한다고 본다.</p><p><b>무관계론</b>은 다른 요인의 영향 때문에 교육의 사회평등화 효과가 작거나 이를 뒷받침하는 증거가 약하다고 본다.</p><p class="meta"><span>채점</span>학생 채점에서 빠졌던 평등화의 ‘과정’까지 적는다. ‘평등해진다’ 한 문장만으로는 기제가 없다.</p><p class="meta"><span>근거</span>W10 p.6–8, 12–19.</p></div></details>
 <div class="mark"><button type="button" data-v="ok">맞혔다</button><button type="button" data-v="re">다시 볼 문제</button></div>
 </article>
 <article class="q" id="q09" data-id="q09">
-<header><span class="num">문제 09</span><h4>세 교사의 관점 판별</h4><span class="tag">W10</span></header>
+<header><span class="num">문제 09</span><h4>세 교사의 관점 판별</h4><span class="tag">W10</span><span class="tag src st">학생출제</span></header>
 <div class="prompt"><p>A ‘교육 보급이 더 좋은 직업과 평등을 돕는다’, B ‘학교가 능력대로 배치하는 듯하지만 계급을 정당화한다’, C ‘두 주장 모두 증거가 약하고 이동에는 다른 요인도 작용한다’에 해당하는 관점을 각각 쓰시오.</p></div>
 <textarea rows="2" placeholder="내 답을 먼저 써 보세요" aria-label="문제 09 내 답"></textarea>
-<details><summary>해설 보기</summary><div class="ans"><p>A <b>평등화론</b>, B <b>불평등재생산론</b>, C <b>무관계론</b>.</p><p class="meta"><span>채점</span>C에서 중요한 것은 교육의 <b class="k">인과</b>적 효과에 대한 증거가 약하거나 다른 요인에 비해 작다는 판단이다.</p><p class="meta"><span>근거</span>W10 p.7–8, 12–13, 17–19.</p></div></details>
+<details><summary>해설 보기 · AI 작성</summary><div class="ans"><p>A <b>평등화론</b>, B <b>불평등재생산론</b>, C <b>무관계론</b>.</p><p class="meta"><span>채점</span>C에서 중요한 것은 교육의 <b class="k">인과</b>적 효과에 대한 증거가 약하거나 다른 요인에 비해 작다는 판단이다.</p><p class="meta"><span>근거</span>W10 p.7–8, 12–13, 17–19.</p></div></details>
 <div class="mark"><button type="button" data-v="ok">맞혔다</button><button type="button" data-v="re">다시 볼 문제</button></div>
 </article>
 <article class="q" id="q16" data-id="q16">
-<header><span class="num">문제 16</span><h4>세 관점의 명칭과 관점</h4><span class="tag">W10</span></header>
+<header><span class="num">문제 16</span><h4>세 관점의 명칭과 관점</h4><span class="tag">W10</span><span class="tag src st">학생출제</span></header>
 <div class="prompt"><p>교육이 사회의 평등화에 미치는 영향을 바라보는 세 가지 이론의 명칭과 각 관점을 간략히 서술하시오.</p></div>
 <textarea rows="2" placeholder="내 답을 먼저 써 보세요" aria-label="문제 16 내 답"></textarea>
-<details><summary>해설 보기</summary><div class="ans"><p><b>평등화론</b>은 교육에 의한 <b class="k">직업능력</b> 향상과 지위이동이 불평등을 줄일 수 있다고 본다. <b>불평등재생산론</b>은 교육이 지배층의 이익을 반영하고 능력 본위로 보이는 선발을 통해 기존 구조를 지속시킨다고 본다.</p><p><b>무관계론</b>은 교육과 사회평등의 연결을 입증할 증거가 약하며 관계가 있더라도 작다고 본다.</p><p class="meta"><span>채점</span>02번과 같은 개념이다. 시험에서 용어만 요구하면 명칭을, ‘관점’까지 요구하면 기제를 적는다.</p><p class="meta"><span>근거</span>W10 p.6–19.</p></div></details>
+<details><summary>해설 보기 · AI 작성</summary><div class="ans"><p><b>평등화론</b>은 교육에 의한 <b class="k">직업능력</b> 향상과 지위이동이 불평등을 줄일 수 있다고 본다. <b>불평등재생산론</b>은 교육이 지배층의 이익을 반영하고 능력 본위로 보이는 선발을 통해 기존 구조를 지속시킨다고 본다.</p><p><b>무관계론</b>은 교육과 사회평등의 연결을 입증할 증거가 약하며 관계가 있더라도 작다고 본다.</p><p class="meta"><span>채점</span>02번과 같은 개념이다. 시험에서 용어만 요구하면 명칭을, ‘관점’까지 요구하면 기제를 적는다.</p><p class="meta"><span>근거</span>W10 p.6–19.</p></div></details>
 <div class="mark"><button type="button" data-v="ok">맞혔다</button><button type="button" data-v="re">다시 볼 문제</button></div>
 </article>
 <article class="q" id="q22" data-id="q22">
-<header><span class="num">문제 22</span><h4>세 입장 중 하나를 골라 논하기</h4><span class="tag">W10</span></header>
+<header><span class="num">문제 22</span><h4>세 입장 중 하나를 골라 논하기</h4><span class="tag">W10</span><span class="tag src st">학생출제</span></header>
 <div class="prompt"><p>교육의 기능을 바라보는 세 가지 입장을 쓰고 그중 한 가지를 택해 간략히 논하시오.</p></div>
 <textarea rows="2" placeholder="내 답을 먼저 써 보세요" aria-label="문제 22 내 답"></textarea>
-<details><summary>해설 보기</summary><div class="ans"><p><b>평등화론·불평등재생산론·무관계론</b>. <b class="k">평등화론</b>에 따르면 의무교육이 확대되어 가정의 자원이 적은 학생도 기초 역량을 갖추면 새로운 직업에 진입하고 <b class="k">상향이동</b>할 기회가 커진다.</p><p>평등화 여부를 판단하려면 접근 기회의 확대가 직업·소득 격차 감소로 실제 연결되었는지 확인해야 한다.</p><p class="meta"><span>채점</span>세 명칭과 자기 입장의 근거를 모두 쓴다.</p><p class="meta"><span>근거</span>W10 p.6–11, 20–21.</p></div></details>
+<details><summary>해설 보기 · AI 작성</summary><div class="ans"><p><b>평등화론·불평등재생산론·무관계론</b>. <b class="k">평등화론</b>에 따르면 의무교육이 확대되어 가정의 자원이 적은 학생도 기초 역량을 갖추면 새로운 직업에 진입하고 <b class="k">상향이동</b>할 기회가 커진다.</p><p>평등화 여부를 판단하려면 접근 기회의 확대가 직업·소득 격차 감소로 실제 연결되었는지 확인해야 한다.</p><p class="meta"><span>채점</span>세 명칭과 자기 입장의 근거를 모두 쓴다.</p><p class="meta"><span>근거</span>W10 p.6–11, 20–21.</p></div></details>
 <div class="mark"><button type="button" data-v="ok">맞혔다</button><button type="button" data-v="re">다시 볼 문제</button></div>
 </article>
 <article class="q" id="q28" data-id="q28">
-<header><span class="num">문제 28</span><h4>몽골 사례로 무관계론 논의에 반박</h4><span class="tag">W10</span></header>
+<header><span class="num">문제 28</span><h4>몽골 사례로 무관계론 논의에 반박</h4><span class="tag">W10</span><span class="tag src st">학생출제</span></header>
 <div class="prompt"><p>(가) 몽골 상급 중등교육은 여학생 100명에 남학생 약 60명으로, 지문은 남학생의 조기 목축 노동 참여와 관련짓는다. (나) 교육이 사회의 평등·불평등을 만든다는 증거가 약하므로 교육 본질에 집중해야 한다.</p><p>(가)를 바탕으로 (나)에 5문장 이내로 반박하시오.</p></div>
 <textarea rows="2" placeholder="내 답을 먼저 써 보세요" aria-label="문제 28 내 답"></textarea>
-<details><summary>해설 보기</summary><div class="ans"><p>몽골 사례에서는 농촌의 목축 <b class="k">노동구조</b>가 남학생의 조기 노동 참여와 상급 중등교육 참여 격차에 연결된다. 교육의 학습 기능을 살피더라도 노동시장과 성별 역할이 누가 교육을 받는지 가르는 경로를 함께 연구해야 한다.</p><p>다만 지문은 사회구조가 교육 참여에 미치는 경로를 보여 주므로, 교육이 이후 소득이나 사회평등을 얼마나 바꾸는지는 <b class="k">별도 증거</b>가 필요하다.</p><p class="meta"><span>채점</span>교육 단계는 ‘상급 중등교육’이다. ‘남학생이 목축을 더 중요하게 여긴다’는 해석은 지문 정보보다 앞서 나간다.</p><p class="meta"><span>근거</span>W10 p.17–20 및 복붙 문항의 제시문.</p></div></details>
+<details><summary>해설 보기 · AI 작성</summary><div class="ans"><p>몽골 사례에서는 농촌의 목축 <b class="k">노동구조</b>가 남학생의 조기 노동 참여와 상급 중등교육 참여 격차에 연결된다. 교육의 학습 기능을 살피더라도 노동시장과 성별 역할이 누가 교육을 받는지 가르는 경로를 함께 연구해야 한다.</p><p>다만 지문은 사회구조가 교육 참여에 미치는 경로를 보여 주므로, 교육이 이후 소득이나 사회평등을 얼마나 바꾸는지는 <b class="k">별도 증거</b>가 필요하다.</p><p class="meta"><span>채점</span>교육 단계는 ‘상급 중등교육’이다. ‘남학생이 목축을 더 중요하게 여긴다’는 해석은 지문 정보보다 앞서 나간다.</p><p class="meta"><span>근거</span>W10 p.17–20 및 복붙 문항의 제시문.</p></div></details>
 <div class="mark"><button type="button" data-v="ok">맞혔다</button><button type="button" data-v="re">다시 볼 문제</button></div>
 </article>
 <p class="mref">모의시험에서 다시 점검 <a href="#m6">M6</a></p>
@@ -640,9 +642,9 @@ table.stack td:not(:first-child)::before{content:attr(data-l);display:block;font
 <h3>분배를 보여 주는 사례 <small>p.7–13</small></h3>
 <div class="tw"><table class="pairs"><thead><tr><th>사례</th><th>강의안의 핵심 비교</th></tr></thead><tbody><tr><td data-l="사례">지역과 대학</td><td data-l="강의안의 핵심 비교">2025학년도 서울·고려·연세대 합산 서울 출신 32.2% 대 전국 4년제 16.0%. 서울대 수도권 등록자 2021년 63.3% <i class="ar">→</i> 2026년 68.1%. 같은 학교에서도 정시 일반전형과 지역균형전형의 구성은 다르다.</td></tr><tr><td data-l="사례">사교육과 가구소득</td><td data-l="강의안의 핵심 비교">2025년 자료의 월평균 사교육비는 300만 원 미만 가구 19.2만 원, 800만 원 이상 가구 66.2만 원. 참여율 52.8% 대 84.9%. 지역별 전체학생 평균은 서울 66.3만 원, 읍·면 32.5만 원.</td></tr><tr><td data-l="사례">N수와 SES</td><td data-l="강의안의 핵심 비교">SES 하위 20% 재수·반수 선택 10.7%, 상위 20% 35.1%. 입학 경로별 비교에서 현역과 재수생의 가구소득·고3 사교육비 차이를 제시. 이 비교 자체로 <b class="k">인과</b>관계를 확정할 수 없다.</td></tr></tbody></table></div>
 <aside class="note tip"><strong>비교할 때 기준 맞추기</strong><p>등록자 중 수도권 고교 출신 비중, 전국 인구 비중 대비 선발지수, 사교육 참여율은 분자와 분모가 각각 다르다. 32.2% 대 16.0%는 16.2%p 차이, 약 2배다.</p></aside>
-<h3 class="qh">이 단원 문제 <small>학생 출제 문제가 없는 단원이라 강의안으로 만든 연습문제입니다. 연습문제는 보기를 누르면 바로 채점됩니다</small></h3>
+<h3 class="qh">이 단원 문제 <small>학생 출제 문제가 없는 단원이라 AI가 강의안으로 만든 연습문제입니다. 연습문제는 보기를 누르면 바로 채점됩니다</small></h3>
 <article class="q mc" id="c24" data-id="c24" data-ans="4">
-<header><span class="num">연습 C24</span><h4>교육기회 지표의 정의</h4><span class="tag">W11</span><span class="tag">객관식</span></header>
+<header><span class="num">연습 C24</span><h4>교육기회 지표의 정의</h4><span class="tag">W11</span><span class="tag">객관식</span><span class="tag src ai">AI출제</span></header>
 <div class="prompt"><p>교육기회 점유수준 지표의 정의로 옳지 <b>않은</b> 것은?</p></div>
 <div class="choices" role="group" aria-label="연습 C24 보기"><button type="button" class="ch" data-c="1" aria-pressed="false">① 취학률 – 취학 해당인구 가운데 실제로 취학하고 있는 학생 수의 비율</button><button type="button" class="ch" data-c="2" aria-pressed="false">② 진급률 – 입학 당시의 학생 수를 기준으로 각 학년마다 진급한 학생 수의 비율</button><button type="button" class="ch" data-c="3" aria-pressed="false">③ 탈락률 – 기준년도 학생 수에 대한 각 학년별 낙제자와 퇴학자를 합한 수의 비율</button><button type="button" class="ch" data-c="4" aria-pressed="false">④ 교육선발지수 – 해당 집단의 학생 수를 전체 학생 수로 나눈 값에 100을 곱한 것</button></div>
 <p class="verdict" aria-live="polite"></p>
@@ -650,7 +652,7 @@ table.stack td:not(:first-child)::before{content:attr(data-l);display:block;font
 <div class="mark"><button type="button" data-v="ok">맞혔다</button><button type="button" data-v="re">다시 볼 문제</button></div>
 </article>
 <article class="q mc" id="c25" data-id="c25" data-ans="3">
-<header><span class="num">연습 C25</span><h4>교육선발지수 계산</h4><span class="tag">W11</span><span class="tag">객관식</span></header>
+<header><span class="num">연습 C25</span><h4>교육선발지수 계산</h4><span class="tag">W11</span><span class="tag">객관식</span><span class="tag src ai">AI출제</span></header>
 <div class="prompt"><p>어느 대학 신입생 가운데 A 지역 출신이 9%이고, 전체 인구 가운데 A 지역 인구가 3%다. A 지역의 교육선발지수와 해석으로 옳은 것은?</p></div>
 <div class="choices" role="group" aria-label="연습 C25 보기"><button type="button" class="ch" data-c="1" aria-pressed="false">① 33 – 인구 비중보다 적게 뽑혔다</button><button type="button" class="ch" data-c="2" aria-pressed="false">② 100 – 인구 비중과 같다</button><button type="button" class="ch" data-c="3" aria-pressed="false">③ 300 – 인구 비중의 3배로 뽑혔다</button><button type="button" class="ch" data-c="4" aria-pressed="false">④ 6 – 두 비율의 차이가 6%p다</button></div>
 <p class="verdict" aria-live="polite"></p>
@@ -658,7 +660,7 @@ table.stack td:not(:first-child)::before{content:attr(data-l);display:block;font
 <div class="mark"><button type="button" data-v="ok">맞혔다</button><button type="button" data-v="re">다시 볼 문제</button></div>
 </article>
 <article class="q mc" id="c26" data-id="c26" data-ans="2">
-<header><span class="num">연습 C26</span><h4>대학교육기회의 분배</h4><span class="tag">W11</span><span class="tag">객관식</span></header>
+<header><span class="num">연습 C26</span><h4>대학교육기회의 분배</h4><span class="tag">W11</span><span class="tag">객관식</span><span class="tag src ai">AI출제</span></header>
 <div class="prompt"><p>W11 강의안의 대학교육기회 분배에 대한 설명으로 옳은 것은?</p></div>
 <div class="choices" role="group" aria-label="연습 C26 보기"><button type="button" class="ch" data-c="1" aria-pressed="false">① 대학이 대중화되면서 계층 간 교육기회의 차이가 완전히 사라졌다.</button><button type="button" class="ch" data-c="2" aria-pressed="false">② 전체 교육기회의 계층 차이는 줄어 보이지만, 학교의 계층화에 따라 새로운 교육 불평등이 생긴다.</button><button type="button" class="ch" data-c="3" aria-pressed="false">③ 서울대·고려대·연세대 신입생의 서울 출신 비중(32.2%)은 전국 4년제 평균(16.0%)과 비슷하다.</button><button type="button" class="ch" data-c="4" aria-pressed="false">④ 서울대 정원 내 등록자 중 수도권 고교 출신 비중은 2021학년도보다 2026학년도에 줄었다.</button></div>
 <p class="verdict" aria-live="polite"></p>
@@ -666,7 +668,7 @@ table.stack td:not(:first-child)::before{content:attr(data-l);display:block;font
 <div class="mark"><button type="button" data-v="ok">맞혔다</button><button type="button" data-v="re">다시 볼 문제</button></div>
 </article>
 <article class="q mc" id="c32" data-id="c32" data-ans="4">
-<header><span class="num">연습 C32</span><h4>지역별·계층별 분배의 요인</h4><span class="tag">W11</span><span class="tag">객관식</span></header>
+<header><span class="num">연습 C32</span><h4>지역별·계층별 분배의 요인</h4><span class="tag">W11</span><span class="tag">객관식</span><span class="tag src ai">AI출제</span></header>
 <div class="prompt"><p>대학교육기회의 지역별 분배를 좌우하는 도시·농촌 간 사회경제적 요인으로 강의안에 제시되지 <b>않은</b> 것은?</p></div>
 <div class="choices" role="group" aria-label="연습 C32 보기"><button type="button" class="ch" data-c="1" aria-pressed="false">① 대학의 위치</button><button type="button" class="ch" data-c="2" aria-pressed="false">② 자녀교육 포부수준</button><button type="button" class="ch" data-c="3" aria-pressed="false">③ 교육비 부담 경제력</button><button type="button" class="ch" data-c="4" aria-pressed="false">④ 대학 입학정원의 성별 비율</button></div>
 <p class="verdict" aria-live="polite"></p>
@@ -674,7 +676,7 @@ table.stack td:not(:first-child)::before{content:attr(data-l);display:block;font
 <div class="mark"><button type="button" data-v="ok">맞혔다</button><button type="button" data-v="re">다시 볼 문제</button></div>
 </article>
 <article class="q mc" id="c27" data-id="c27" data-ans="4">
-<header><span class="num">연습 C27</span><h4>사교육·N수 자료의 해석</h4><span class="tag">W11</span><span class="tag">객관식</span></header>
+<header><span class="num">연습 C27</span><h4>사교육·N수 자료의 해석</h4><span class="tag">W11</span><span class="tag">객관식</span><span class="tag src ai">AI출제</span></header>
 <div class="prompt"><p>W11 강의안 자료를 잘못 해석한 것은?</p></div>
 <div class="choices" role="group" aria-label="연습 C27 보기"><button type="button" class="ch" data-c="1" aria-pressed="false">① 월평균 가구소득 800만 원 이상 가구의 1인당 사교육비는 300만 원 미만 가구의 약 3.4배다.</button><button type="button" class="ch" data-c="2" aria-pressed="false">② 사교육 참여율도 52.8% 대 84.9%로 소득에 따라 차이가 난다.</button><button type="button" class="ch" data-c="3" aria-pressed="false">③ SES 상위 20%의 재수·반수 선택 비율(35.1%)이 하위 20%(10.7%)보다 높다.</button><button type="button" class="ch" data-c="4" aria-pressed="false">④ 재수생의 가구소득이 현역 입학생보다 높으므로, 재수를 하면 가구소득이 오른다는 인과관계가 확인된다.</button></div>
 <p class="verdict" aria-live="polite"></p>
@@ -690,9 +692,9 @@ table.stack td:not(:first-child)::before{content:attr(data-l);display:block;font
 <div class="tw"><table class="pairs"><thead><tr><th>자원</th><th>직접 관찰할 수 있는 경로</th></tr></thead><tbody><tr><td data-l="자원">재정자본</td><td data-l="직접 관찰할 수 있는 경로">교통비·학원비·교재비를 부담할 수 있어 듣고 싶은 강좌에 접근한다.</td></tr><tr><td data-l="자원">인간자본</td><td data-l="직접 관찰할 수 있는 경로">부모가 지식·경험을 바탕으로 과목이나 지원 과정에서 직접 조언한다.</td></tr><tr><td data-l="자원">문화자본</td><td data-l="직접 관찰할 수 있는 경로">오랫동안 익힌 말하기·쓰기 방식이 학교 평가가 중시하는 표현 방식과 잘 맞는다.</td></tr><tr><td data-l="자원">사회자본</td><td data-l="직접 관찰할 수 있는 경로">학교·가족이 서로 아는 사람들을 통해 진학 제도와 장학금 정보를 얻는다.</td></tr></tbody></table></div>
 <p>한 자원은 여러 경로에 연결될 수 있다. 예를 들어 부모 학위는 제도화된 문화자본이며, 그 과정에서 얻은 지식을 자녀에게 가르치는 경로는 인간자본이다.</p>
 <aside class="note tip"><strong>W11 p.17–18</strong><p>교육평등에는 입학 기회 밖의 문제도 있다. 서로 다른 능력·가정환경을 가진 학생에게 같은 지원과 다른 지원 중 무엇이 평등한지, 그리고 평가되는 능력에 배경 자원이 들어가는지 생각한다.</p></aside>
-<h3 class="qh">이 단원 문제 <small>학생 출제 문제가 없는 단원이라 강의안으로 만든 연습문제입니다. 연습문제는 보기를 누르면 바로 채점됩니다</small></h3>
+<h3 class="qh">이 단원 문제 <small>학생 출제 문제가 없는 단원이라 AI가 강의안으로 만든 연습문제입니다. 연습문제는 보기를 누르면 바로 채점됩니다</small></h3>
 <article class="q mc" id="c28" data-id="c28" data-ans="2">
-<header><span class="num">연습 C28</span><h4>교육기회 분배의 결정요인</h4><span class="tag">W11</span><span class="tag">객관식</span></header>
+<header><span class="num">연습 C28</span><h4>교육기회 분배의 결정요인</h4><span class="tag">W11</span><span class="tag">객관식</span><span class="tag src ai">AI출제</span></header>
 <div class="prompt"><p>교육기회 분배의 결정요인에 대한 강의안 설명으로 옳은 것은?</p></div>
 <div class="choices" role="group" aria-label="연습 C28 보기"><button type="button" class="ch" data-c="1" aria-pressed="false">① 여러 연구를 종합하면 개인의 지적 능력 요인이 배경요인보다 더 강하다.</button><button type="button" class="ch" data-c="2" aria-pressed="false">② 여러 연구를 종합하면 배경요인의 영향력이 상대적으로 더 강하다.</button><button type="button" class="ch" data-c="3" aria-pressed="false">③ McDonough &amp; Fann(2007)은 결정요인을 개인 차원 하나로만 보았다.</button><button type="button" class="ch" data-c="4" aria-pressed="false">④ 김영화(1993)는 본인의 성별이 교육기회와 관계없다고 보았다.</button></div>
 <p class="verdict" aria-live="polite"></p>
@@ -700,7 +702,7 @@ table.stack td:not(:first-child)::before{content:attr(data-l);display:block;font
 <div class="mark"><button type="button" data-v="ok">맞혔다</button><button type="button" data-v="re">다시 볼 문제</button></div>
 </article>
 <article class="q mc" id="c29" data-id="c29" data-ans="4">
-<header><span class="num">연습 C29</span><h4>Bourdieu의 문화자본</h4><span class="tag">W11</span><span class="tag">객관식</span></header>
+<header><span class="num">연습 C29</span><h4>Bourdieu의 문화자본</h4><span class="tag">W11</span><span class="tag">객관식</span><span class="tag src ai">AI출제</span></header>
 <div class="prompt"><p>Bourdieu 문화자본의 세 형태와 예를 잘못 연결한 것은?</p></div>
 <div class="choices" role="group" aria-label="연습 C29 보기"><button type="button" class="ch" data-c="1" aria-pressed="false">① 체화된 문화자본 – 독서 습관, 풍부한 어휘, 예술 감상 능력</button><button type="button" class="ch" data-c="2" aria-pressed="false">② 객관화된 문화자본 – 집에 있는 책, 미술품, 악기</button><button type="button" class="ch" data-c="3" aria-pressed="false">③ 제도화된 문화자본 – 학위, 학력, 자격증(부모의 학력)</button><button type="button" class="ch" data-c="4" aria-pressed="false">④ 객관화된 문화자본 – 오랜 사회화로 몸과 마음에 밴 아비투스</button></div>
 <p class="verdict" aria-live="polite"></p>
@@ -708,7 +710,7 @@ table.stack td:not(:first-child)::before{content:attr(data-l);display:block;font
 <div class="mark"><button type="button" data-v="ok">맞혔다</button><button type="button" data-v="re">다시 볼 문제</button></div>
 </article>
 <article class="q mc" id="c30" data-id="c30" data-ans="4">
-<header><span class="num">연습 C30</span><h4>Coleman의 사회자본</h4><span class="tag">W11</span><span class="tag">객관식</span></header>
+<header><span class="num">연습 C30</span><h4>Coleman의 사회자본</h4><span class="tag">W11</span><span class="tag">객관식</span><span class="tag src ai">AI출제</span></header>
 <div class="prompt"><p>Coleman(1988)의 사회자본에 대한 설명으로 옳지 <b>않은</b> 것은?</p></div>
 <div class="choices" role="group" aria-label="연습 C30 보기"><button type="button" class="ch" data-c="1" aria-pressed="false">① 사람들 사이의 관계 구조 속에 존재하며 행위를 가능하게 하는 자원이다.</button><button type="button" class="ch" data-c="2" aria-pressed="false">② 가족 내 사회자본은 부모-자녀 관계의 강도, 곧 부모가 자녀에게 쏟는 관심·시간·대화다.</button><button type="button" class="ch" data-c="3" aria-pressed="false">③ 세대 간 폐쇄성은 부모들이 서로 알면 규범과 감독이 강화되는 것이다.</button><button type="button" class="ch" data-c="4" aria-pressed="false">④ 사회자본이 클수록 고교 중퇴율이 높다.</button></div>
 <p class="verdict" aria-live="polite"></p>
@@ -716,7 +718,7 @@ table.stack td:not(:first-child)::before{content:attr(data-l);display:block;font
 <div class="mark"><button type="button" data-v="ok">맞혔다</button><button type="button" data-v="re">다시 볼 문제</button></div>
 </article>
 <article class="q mc" id="c31" data-id="c31" data-ans="1">
-<header><span class="num">연습 C31</span><h4>한 경로에서 자본 구별하기</h4><span class="tag">W11</span><span class="tag">객관식</span></header>
+<header><span class="num">연습 C31</span><h4>한 경로에서 자본 구별하기</h4><span class="tag">W11</span><span class="tag">객관식</span><span class="tag src ai">AI출제</span></header>
 <div class="prompt"><p>‘부모의 학위’ 자체와, ‘부모가 학위 과정에서 얻은 지식을 자녀에게 직접 가르치는 경로’를 차례로 분류한 것은?</p></div>
 <div class="choices" role="group" aria-label="연습 C31 보기"><button type="button" class="ch" data-c="1" aria-pressed="false">① 제도화된 문화자본 – 인간자본</button><button type="button" class="ch" data-c="2" aria-pressed="false">② 객관화된 문화자본 – 사회자본</button><button type="button" class="ch" data-c="3" aria-pressed="false">③ 체화된 문화자본 – 재정자본</button><button type="button" class="ch" data-c="4" aria-pressed="false">④ 인간자본 – 제도화된 문화자본</button></div>
 <p class="verdict" aria-live="polite"></p>
@@ -743,31 +745,31 @@ table.stack td:not(:first-child)::before{content:attr(data-l);display:block;font
 <aside class="note tip"><strong>같은 용어 주의</strong><p>Farrell의 결과는 졸업 후 직업·소득·지위, 김신일·강대중의 교육결과는 학교교육의 학업성취를 가리킨다. 강의 끝의 SFFA 판례는 교육평등을 입학전형에 적용하는 토의 자료다.</p></aside>
 <h3 class="qh">이 단원 문제 <small>4개 · 답을 써 본 뒤 해설을 여세요</small></h3>
 <article class="q" id="q03" data-id="q03">
-<header><span class="num">문제 03</span><h4>교육평등관 다섯 가지</h4><span class="tag">W11</span></header>
+<header><span class="num">문제 03</span><h4>교육평등관 다섯 가지</h4><span class="tag">W11</span><span class="tag src st">학생출제</span></header>
 <div class="prompt"><p>김신일·강대중(2022)의 교육평등관 종류를 모두 적으시오.</p></div>
 <textarea rows="2" placeholder="내 답을 먼저 써 보세요" aria-label="문제 03 내 답"></textarea>
-<details><summary>해설 보기</summary><div class="ans"><ol class="nums"><li><span class="n">①</span><div>교육기회의 <b class="k">허용적 평등</b></div></li><li><span class="n">②</span><div>교육기회의 <b class="k">보장적 평등</b></div></li><li><span class="n">③</span><div><b class="k">교육조건의 평등</b></div></li><li><span class="n">④</span><div><b class="k">교육결과의 평등</b></div></li><li><span class="n">⑤</span><div><b class="k">사회개혁 평등관</b>.</div></li></ol><p class="meta"><span>채점</span>4단계 정책 흐름과 다섯 가지 평등관 목록을 구별한다. Farrell의 접근·<b class="k">생존</b>·산출·결과와도 구별한다.</p><p class="meta"><span>근거</span>W11 p.19, 21–27.</p></div></details>
+<details><summary>해설 보기 · AI 작성</summary><div class="ans"><ol class="nums"><li><span class="n">①</span><div>교육기회의 <b class="k">허용적 평등</b></div></li><li><span class="n">②</span><div>교육기회의 <b class="k">보장적 평등</b></div></li><li><span class="n">③</span><div><b class="k">교육조건의 평등</b></div></li><li><span class="n">④</span><div><b class="k">교육결과의 평등</b></div></li><li><span class="n">⑤</span><div><b class="k">사회개혁 평등관</b>.</div></li></ol><p class="meta"><span>채점</span>4단계 정책 흐름과 다섯 가지 평등관 목록을 구별한다. Farrell의 접근·<b class="k">생존</b>·산출·결과와도 구별한다.</p><p class="meta"><span>근거</span>W11 p.19, 21–27.</p></div></details>
 <div class="mark"><button type="button" data-v="ok">맞혔다</button><button type="button" data-v="re">다시 볼 문제</button></div>
 </article>
 <article class="q" id="q14" data-id="q14">
-<header><span class="num">문제 14</span><h4>기회균형할당제</h4><span class="tag">W11</span></header>
+<header><span class="num">문제 14</span><h4>기회균형할당제</h4><span class="tag">W11</span><span class="tag src st">학생출제</span></header>
 <div class="prompt"><p>대학 신입생의 일정 비율을 저소득층과 농어촌 학생에게 할당하는 사례는 어떤 교육평등관인가?</p></div>
 <textarea rows="2" placeholder="내 답을 먼저 써 보세요" aria-label="문제 14 내 답"></textarea>
-<details><summary>해설 보기</summary><div class="ans"><p><b>교육기회의 보장적 평등</b>. 지원 자격을 열어 두는 데 더해 배경에 따른 실제 <b class="k">취학·진학 장벽</b>을 완화하기 때문이다.</p><p class="meta"><span>채점</span>허용은 제도상 지원 가능, 보장은 실제 진학을 막는 조건에 개입한다. 이 문항의 초점은 입학 기회다.</p><p class="meta"><span>근거</span>W11 p.22–23.</p></div></details>
+<details><summary>해설 보기 · AI 작성</summary><div class="ans"><p><b>교육기회의 보장적 평등</b>. 지원 자격을 열어 두는 데 더해 배경에 따른 실제 <b class="k">취학·진학 장벽</b>을 완화하기 때문이다.</p><p class="meta"><span>채점</span>허용은 제도상 지원 가능, 보장은 실제 진학을 막는 조건에 개입한다. 이 문항의 초점은 입학 기회다.</p><p class="meta"><span>근거</span>W11 p.22–23.</p></div></details>
 <div class="mark"><button type="button" data-v="ok">맞혔다</button><button type="button" data-v="re">다시 볼 문제</button></div>
 </article>
 <article class="q" id="q31" data-id="q31">
-<header><span class="num">문제 31</span><h4>자신이 지지하는 교육평등관</h4><span class="tag">W11</span></header>
+<header><span class="num">문제 31</span><h4>자신이 지지하는 교육평등관</h4><span class="tag">W11</span><span class="tag src st">학생출제</span></header>
 <div class="prompt"><p>허용적 평등·보장적 평등·조건의 평등·결과의 평등 중 하나를 골라 주장과 근거를 갖추어 쓰시오.</p></div>
 <textarea rows="2" placeholder="내 답을 먼저 써 보세요" aria-label="문제 31 내 답"></textarea>
-<details><summary>해설 보기</summary><div class="ans"><p>나는 <b>교육기회의 보장적 평등</b>을 지지한다. 누구나 지원할 수 있어도 등록금·통학비·정보 차이로 실제 진학 기회가 다르다면 <b class="k">형식적 허용</b>만으로 장벽이 해소되지 않는다.</p><p>기회균형전형과 장학 지원을 함께 제공하면 실제로 지원하고 취학할 수 있는 가능성을 높일 수 있다.</p><p class="meta"><span>채점</span>중심 입장, 앞뒤 유형과 다른 기준, 구체 정책, 기대되는 경로를 쓴다. 다른 입장의 선택도 가능하다.</p><p class="meta"><span>근거</span>W11 p.21–28.</p></div></details>
+<details><summary>해설 보기 · AI 작성</summary><div class="ans"><p>나는 <b>교육기회의 보장적 평등</b>을 지지한다. 누구나 지원할 수 있어도 등록금·통학비·정보 차이로 실제 진학 기회가 다르다면 <b class="k">형식적 허용</b>만으로 장벽이 해소되지 않는다.</p><p>기회균형전형과 장학 지원을 함께 제공하면 실제로 지원하고 취학할 수 있는 가능성을 높일 수 있다.</p><p class="meta"><span>채점</span>중심 입장, 앞뒤 유형과 다른 기준, 구체 정책, 기대되는 경로를 쓴다. 다른 입장의 선택도 가능하다.</p><p class="meta"><span>근거</span>W11 p.21–28.</p></div></details>
 <div class="mark"><button type="button" data-v="ok">맞혔다</button><button type="button" data-v="re">다시 볼 문제</button></div>
 </article>
 <article class="q" id="q38" data-id="q38">
-<header><span class="num">문제 38</span><h4>배경요인·Farrell·보장적 평등</h4><span class="tag">W11</span></header>
+<header><span class="num">문제 38</span><h4>배경요인·Farrell·보장적 평등</h4><span class="tag">W11</span><span class="tag src st">학생출제</span></header>
 <div class="prompt"><p>옳은 문항을 고르시오.</p><ul class="opts"><li>a) 초기에는 배경요인을 강조했으나 연구를 종합하면 지적 능력이 더 강했다.</li><li>b) Farrell의 접근의 평등은 각 집단이 퇴학·제적 없이 계속 재학할 확률이 같은 것이다.</li><li>c) 교육받을 기회의 허용만으로는 실질적 평등을 달성하기 어렵다는 것이 보장적 평등의 관점이다.</li></ul></div>
 <textarea rows="2" placeholder="내 답을 먼저 써 보세요" aria-label="문제 38 내 답"></textarea>
-<details><summary>해설 보기</summary><div class="ans"><p><b>c만 옳다.</b> a는 순서가 뒤집혔다. 초기 연구가 지적 능력을 강조했으나 강의안의 종합은 <b class="k">배경요인</b>이 더 강했다.</p><p>b는 <b>생존(재학)의 평등</b>이다. <b>접근의 평등</b>은 각 집단이 입학·진학할 확률의 일치다.</p><p class="meta"><span>근거</span>W11 p.14, 19, 22–23. 문항에 주차 표기가 없어서 근거로 분류했다.</p></div></details>
+<details><summary>해설 보기 · AI 작성</summary><div class="ans"><p><b>c만 옳다.</b> a는 순서가 뒤집혔다. 초기 연구가 지적 능력을 강조했으나 강의안의 종합은 <b class="k">배경요인</b>이 더 강했다.</p><p>b는 <b>생존(재학)의 평등</b>이다. <b>접근의 평등</b>은 각 집단이 입학·진학할 확률의 일치다.</p><p class="meta"><span>근거</span>W11 p.14, 19, 22–23. 문항에 주차 표기가 없어서 근거로 분류했다.</p></div></details>
 <div class="mark"><button type="button" data-v="ok">맞혔다</button><button type="button" data-v="re">다시 볼 문제</button></div>
 </article>
 <p class="mref">모의시험에서 다시 점검 <a href="#m6">M6</a></p>
@@ -781,16 +783,16 @@ table.stack td:not(:first-child)::before{content:attr(data-l);display:block;font
 <p><b>역기능</b></p><ol class="nums"><li><span class="n">①</span><div>암기 위주</div></li><li><span class="n">②</span><div>교육과정 일부만 평가</div></li><li><span class="n">③</span><div>선택적 교수·학습</div></li><li><span class="n">④</span><div>벼락치기와 정상 학습습관 약화</div></li><li><span class="n">⑤</span><div>불안과 부정행위 등 비정상 행동</div></li><li><span class="n">⑥</span><div>교육과정·교육방법 개혁 저해.</div></li></ol>
 <p><b>사회적 기능</b></p><ol class="nums"><li><span class="n">①</span><div><b class="k">사회적 선발</b></div></li><li><span class="n">②</span><div>지식 공식화·위계화</div></li><li><span class="n">③</span><div>사회통제</div></li><li><span class="n">④</span><div>사회질서의 <b class="k">정당화</b>·<b class="k">재생산</b></div></li><li><span class="n">⑤</span><div>문화의 형성과 변화.</div></li></ol><p>‘지식에 대한 <b class="k">관료적 세례</b>’는 시험이 공식적으로 가치 있는 지식과 답의 표현 방식을 지정한다는 뜻이다.</p>
 <aside class="note check"><strong>스스로 확인</strong><p>생성형 AI가 정답을 잘 맞히는 상황에서 선택형 문항과 풀이 과정 설명을 함께 평가하는 안을 제시하고, 교육적 기능 하나와 사회적 기능 하나를 연결한다. W12 p.14는 학생 출제 활동, p.15는 AI 시대 선발 토의다.</p></aside>
-<h3 class="qh">이 단원 문제 <small>학생 출제 문제가 없는 단원이라 강의안으로 만든 연습문제와 모의문제입니다. 연습문제는 보기를 누르면 바로 채점됩니다</small></h3>
+<h3 class="qh">이 단원 문제 <small>학생 출제 문제가 없는 단원이라 AI가 강의안으로 만든 연습문제와 모의문제입니다. 연습문제는 보기를 누르면 바로 채점됩니다</small></h3>
 <article class="q" id="um7" data-id="m7">
-<header><span class="num">모의 M7</span><h4>시험이 수업을 바꾸는 경로</h4><span class="tag">W12</span><span class="tag">5점</span></header>
+<header><span class="num">모의 M7</span><h4>시험이 수업을 바꾸는 경로</h4><span class="tag">W12</span><span class="tag">5점</span><span class="tag src ai">AI출제</span></header>
 <div class="prompt"><p>한 학교가 선다형 위주의 졸업시험에 토론 기록과 논술형 문항을 추가했다. 평가의 환류를 교육목표·내용·교수활동과 연결하고, 시험의 순기능과 역기능을 각각 하나 쓰시오.</p></div>
 <textarea rows="2" placeholder="내 답을 먼저 써 보세요" aria-label="모의 M7 내 답"></textarea>
 <details><summary>해설 보기</summary><div class="ans"><p>평가에서 토론과 논증이 중요해지면 목표에 논증 능력을 반영하고, 내용에 근거 활용과 반론 검토를 넣으며, 수업은 토론과 논술 연습을 늘릴 수 있다. <b class="k">순기능</b>은 공통 기준으로 최저 학습 수준을 제시하는 것이고, <b class="k">역기능</b>은 점수에 직접 연결되는 토론 기록의 형식만 반복 연습하는 선택적 교수·학습이 생길 수 있다는 점이다.</p><p class="meta"><span>채점</span>목표·내용·교수활동의 변화 각 1, <b class="k">순기능</b> 1, <b class="k">역기능</b> 1.</p><p class="meta"><span>근거</span>W12 p.10–13.</p></div></details>
 <div class="mark"><button type="button" data-v="ok">맞혔다</button><button type="button" data-v="re">다시 볼 문제</button></div>
 </article>
 <article class="q mc" id="c6" data-id="c6" data-ans="3">
-<header><span class="num">연습 C6</span><h4>학생흐름과 선발 단계</h4><span class="tag">W12</span><span class="tag">객관식</span></header>
+<header><span class="num">연습 C6</span><h4>학생흐름과 선발 단계</h4><span class="tag">W12</span><span class="tag">객관식</span><span class="tag src ai">AI출제</span></header>
 <div class="prompt"><p>학생흐름과 선발에 대한 설명으로 옳은 것은?</p></div>
 <div class="choices" role="group" aria-label="연습 C6 보기"><button type="button" class="ch" data-c="1" aria-pressed="false">① 단선제는 학생 흐름을 일찍 갈라놓으며, 유럽 국가가 대표적이다.</button><button type="button" class="ch" data-c="2" aria-pressed="false">② 한국은 유급제를 시행하면서 학업성취 기준 미달 학생 대책도 충분하다.</button><button type="button" class="ch" data-c="3" aria-pressed="false">③ 유럽과 미국은 대학 입시 경쟁의 강도가 낮은 분산선발이라 중등학교 교육이 정상적으로 운영된다.</button><button type="button" class="ch" data-c="4" aria-pressed="false">④ 한국의 졸업은 바칼로레아·아비투어처럼 엄격한 졸업시험 심사로 결정된다.</button></div>
 <p class="verdict" aria-live="polite"></p>
@@ -798,7 +800,7 @@ table.stack td:not(:first-child)::before{content:attr(data-l);display:block;font
 <div class="mark"><button type="button" data-v="ok">맞혔다</button><button type="button" data-v="re">다시 볼 문제</button></div>
 </article>
 <article class="q mc" id="c7" data-id="c7" data-ans="3">
-<header><span class="num">연습 C7</span><h4>한국 교육선발의 특성</h4><span class="tag">W12</span><span class="tag">객관식</span></header>
+<header><span class="num">연습 C7</span><h4>한국 교육선발의 특성</h4><span class="tag">W12</span><span class="tag">객관식</span><span class="tag src ai">AI출제</span></header>
 <div class="prompt"><p>한국 교육선발의 특성과 강의안이 지적한 문제를 잘못 연결한 것은?</p></div>
 <div class="choices" role="group" aria-label="연습 C7 보기"><button type="button" class="ch" data-c="1" aria-pressed="false">① 입학단계에서의 선발 – 입학만 하면 졸업은 걱정하지 않는 대학문화, 고교생의 과도한 학습부담</button><button type="button" class="ch" data-c="2" aria-pressed="false">② 상급학교에 의한 선발 – 고등학교 교육이 대학의 지배에서 벗어나지 못하는 교육의 비민주성</button><button type="button" class="ch" data-c="3" aria-pressed="false">③ 상대적 경쟁선발 – 평가기준의 질적 다양화를 촉진</button><button type="button" class="ch" data-c="4" aria-pressed="false">④ 객관식 시험선발 – 장기간의 훈련이 권위주의적 사회구조에 쉽게 순응하는 인간을 형성</button></div>
 <p class="verdict" aria-live="polite"></p>
@@ -806,7 +808,7 @@ table.stack td:not(:first-child)::before{content:attr(data-l);display:block;font
 <div class="mark"><button type="button" data-v="ok">맞혔다</button><button type="button" data-v="re">다시 볼 문제</button></div>
 </article>
 <article class="q mc" id="c8" data-id="c8" data-ans="3">
-<header><span class="num">연습 C8</span><h4>시험의 순기능과 역기능</h4><span class="tag">W12</span><span class="tag">객관식</span></header>
+<header><span class="num">연습 C8</span><h4>시험의 순기능과 역기능</h4><span class="tag">W12</span><span class="tag">객관식</span><span class="tag src ai">AI출제</span></header>
 <div class="prompt"><p>APEID(1978)가 제시한 시험의 <b>역기능</b>에 해당하지 않는 것은?</p></div>
 <div class="choices" role="group" aria-label="연습 C8 보기"><button type="button" class="ch" data-c="1" aria-pressed="false">① 암기력을 주로 테스트한다.</button><button type="button" class="ch" data-c="2" aria-pressed="false">② 교육과정의 일부분만 다룬다.</button><button type="button" class="ch" data-c="3" aria-pressed="false">③ 각 단계별로 이수해야 할 최저 학습 수준을 지시한다.</button><button type="button" class="ch" data-c="4" aria-pressed="false">④ 교육과정·교육방법 등에 관한 교육개혁을 가로막는다.</button></div>
 <p class="verdict" aria-live="polite"></p>
@@ -814,7 +816,7 @@ table.stack td:not(:first-child)::before{content:attr(data-l);display:block;font
 <div class="mark"><button type="button" data-v="ok">맞혔다</button><button type="button" data-v="re">다시 볼 문제</button></div>
 </article>
 <article class="q mc" id="c9" data-id="c9" data-ans="4">
-<header><span class="num">연습 C9</span><h4>시험의 교육적·사회적 기능</h4><span class="tag">W12</span><span class="tag">객관식</span></header>
+<header><span class="num">연습 C9</span><h4>시험의 교육적·사회적 기능</h4><span class="tag">W12</span><span class="tag">객관식</span><span class="tag src ai">AI출제</span></header>
 <div class="prompt"><p>시험의 기능에 대한 설명으로 옳지 <b>않은</b> 것은?</p></div>
 <div class="choices" role="group" aria-label="연습 C9 보기"><button type="button" class="ch" data-c="1" aria-pressed="false">① Tyler 모형에서 평가는 환류되어 교육목표·교육내용·교수활동에 다시 영향을 준다.</button><button type="button" class="ch" data-c="2" aria-pressed="false">② ‘지식에 대한 관료적 세례’는 시험이 세속적 지식을 성스러운 지식으로 바꾸는 공식적 의식과 같다는 뜻이다.</button><button type="button" class="ch" data-c="3" aria-pressed="false">③ 시험의 사회적 기능에는 사회적 선발, 지식의 공식화와 위계화, 사회통제가 포함된다.</button><button type="button" class="ch" data-c="4" aria-pressed="false">④ Butterfield(1990)는 시험의 목적을 자격부여와 경쟁촉진 두 가지로 보았다.</button></div>
 <p class="verdict" aria-live="polite"></p>
@@ -830,16 +832,16 @@ table.stack td:not(:first-child)::before{content:attr(data-l);display:block;font
 <p>디지털 세계에서의 학습은 모델링·프로그래밍으로 문제를 풀고 계획·점검·조정하는 능력도 관찰한다. 해양 생태계 모형 및 Karel 거북이 코딩이 예시다.</p><p>2022 창의적 사고력 예시는 같은 삽화에 서로 다른 제목 3개를 붙이는 과제다. p.11–12의 거리뷰 검색 활동도 서로 다른 정보 탐색과제의 사례로 읽을 수 있다.</p>
 <h3>학업성취를 만드는 요인 <small>p.13–19</small></h3>
 <div class="tw"><table class="pairs"><thead><tr><th>수준</th><th>핵심과 해석할 때 주의할 점</th></tr></thead><tbody><tr><td data-l="수준">개인</td><td data-l="핵심과 해석할 때 주의할 점">지능과 성취의 상관은 강의안에서 .50~.70. 지능검사에는 유전 외 환경과 계층문화의 영향도 들어간다. 적성, 흥미, 성별·나이·국적, 보충·사교육도 관련 요인.</td></tr><tr><td data-l="수준">학교</td><td data-l="핵심과 해석할 때 주의할 점">시설·재정·교구·학급 규모, 학교풍토·유형, 교사의 실력·열의·학생 관계 등의 조합. Coleman(1966)은 당시 관찰된 격차를 학교의 교육조건 차이만으로 설명하기 어렵다는 논쟁을 촉발했다.</td></tr><tr><td data-l="수준">가정</td><td data-l="핵심과 해석할 때 주의할 점">재정자본(지출·물질 자원), 인간자본(부모 지식·경험·기술), 문화자본(학교가 가치 있게 인정하는 문화), 사회자본(부모·학교·지역의 관계). 가족구조·대화·가정 언어·형제 수 등도 작동한다.</td></tr><tr><td data-l="수준">지역</td><td data-l="핵심과 해석할 때 주의할 점">지역사회 <i class="ar">→</i> 학교 특성 <i class="ar">→</i> 성취. 건강·주거·복지, 소득·지방재정, 취업, 인구 이동·밀도·계층, 주민의 지식 등 생태학적 맥락을 고려한다.</td></tr><tr><td data-l="수준">사교육</td><td data-l="핵심과 해석할 때 주의할 점">보충 또는 경쟁 목적. 강의안의 2024<i class="ar">→</i>2025 참여율 80.0%<i class="ar">→</i>75.7%. 전체 학생과 참여 학생의 비용 평균은 분모가 다르며, 사교육 효과 연구의 결과는 엇갈린다.</td></tr></tbody></table></div>
-<h3 class="qh">이 단원 문제 <small>학생 출제 문제가 없는 단원이라 강의안으로 만든 연습문제와 모의문제입니다. 연습문제는 보기를 누르면 바로 채점됩니다</small></h3>
+<h3 class="qh">이 단원 문제 <small>학생 출제 문제가 없는 단원이라 AI가 강의안으로 만든 연습문제와 모의문제입니다. 연습문제는 보기를 누르면 바로 채점됩니다</small></h3>
 <article class="q" id="um8" data-id="m8">
-<header><span class="num">모의 M8</span><h4>사교육과 성취의 해석</h4><span class="tag">W13</span><span class="tag">5점</span></header>
+<header><span class="num">모의 M8</span><h4>사교육과 성취의 해석</h4><span class="tag">W13</span><span class="tag">5점</span><span class="tag src ai">AI출제</span></header>
 <div class="prompt"><p>사교육 참여 학생의 평균 점수가 더 높은 경우, 이것만으로 사교육 효과를 확정할 수 있는가? 가능한 다른 요인 두 가지와 학교에서 시도할 개선 방안 하나를 쓰시오.</p></div>
 <textarea rows="2" placeholder="내 답을 먼저 써 보세요" aria-label="모의 M8 내 답"></textarea>
 <details><summary>해설 보기</summary><div class="ans"><p>참여 집단과 비참여 집단의 <b class="k">원래 차이</b>까지 섞일 수 있으므로 평균 점수 차이만으로 효과를 확정할 수 없다. 부모 SES는 사교육 접근과 학습환경에 모두 영향을 줄 수 있고, 기존 성취 수준도 추가 학습 참여와 향후 성적에 영향을 줄 수 있다.</p><p>학교가 기초학력 진단 후 무료 소집단 보충수업을 제공하고 시작점과 성취 변화 및 접근 격차를 함께 확인할 수 있다.</p><p class="meta"><span>채점</span><b class="k">인과</b> 해석의 한계 1, 다른 요인과 경로 2, 실행안 1, 평가 방법 1.</p><p class="meta"><span>근거</span>W13 p.13–23.</p></div></details>
 <div class="mark"><button type="button" data-v="ok">맞혔다</button><button type="button" data-v="re">다시 볼 문제</button></div>
 </article>
 <article class="q mc" id="c10" data-id="c10" data-ans="2">
-<header><span class="num">연습 C10</span><h4>학업성취의 뜻</h4><span class="tag">W13</span><span class="tag">객관식</span></header>
+<header><span class="num">연습 C10</span><h4>학업성취의 뜻</h4><span class="tag">W13</span><span class="tag">객관식</span><span class="tag src ai">AI출제</span></header>
 <div class="prompt"><p>학업성취에 대한 강의안의 설명으로 옳은 것은?</p></div>
 <div class="choices" role="group" aria-label="연습 C10 보기"><button type="button" class="ch" data-c="1" aria-pressed="false">① 학업성취는 인지적 영역의 교과 점수만을 가리킨다.</button><button type="button" class="ch" data-c="2" aria-pressed="false">② 특정 소수 교과의 성취도로 개인·학교·국가 전체의 학업성취를 해석하면 오류다.</button><button type="button" class="ch" data-c="3" aria-pressed="false">③ 학교 밖 정보 접근성이 높아지면서 정의적 영역 교육에 대한 기대가 줄었다.</button><button type="button" class="ch" data-c="4" aria-pressed="false">④ PISA는 교과서 내용의 암기 정도를 측정하는 시험이다.</button></div>
 <p class="verdict" aria-live="polite"></p>
@@ -847,7 +849,7 @@ table.stack td:not(:first-child)::before{content:attr(data-l);display:block;font
 <div class="mark"><button type="button" data-v="ok">맞혔다</button><button type="button" data-v="re">다시 볼 문제</button></div>
 </article>
 <article class="q mc" id="c11" data-id="c11" data-ans="2">
-<header><span class="num">연습 C11</span><h4>PISA 2025 한국 결과</h4><span class="tag">W13</span><span class="tag">객관식</span></header>
+<header><span class="num">연습 C11</span><h4>PISA 2025 한국 결과</h4><span class="tag">W13</span><span class="tag">객관식</span><span class="tag src ai">AI출제</span></header>
 <div class="prompt"><p>PISA 2025 한국 결과에 대한 강의안 자료로 옳은 것은?</p></div>
 <div class="choices" role="group" aria-label="연습 C11 보기"><button type="button" class="ch" data-c="1" aria-pressed="false">① 수학·읽기·과학 모두 유의하게 하락했다.</button><button type="button" class="ch" data-c="2" aria-pressed="false">② 읽기 평균이 515점에서 501점으로 유의하게 하락했고, 상위 비율은 줄고 하위 비율은 늘었다.</button><button type="button" class="ch" data-c="3" aria-pressed="false">③ 수학은 하위 성취수준 비율이 줄었다.</button><button type="button" class="ch" data-c="4" aria-pressed="false">④ 읽기는 상위 비율이 늘고 하위 비율이 줄었다.</button></div>
 <p class="verdict" aria-live="polite"></p>
@@ -855,7 +857,7 @@ table.stack td:not(:first-child)::before{content:attr(data-l);display:block;font
 <div class="mark"><button type="button" data-v="ok">맞혔다</button><button type="button" data-v="re">다시 볼 문제</button></div>
 </article>
 <article class="q mc" id="c12" data-id="c12" data-ans="2">
-<header><span class="num">연습 C12</span><h4>ESCS 자료 읽기</h4><span class="tag">W13</span><span class="tag">객관식</span></header>
+<header><span class="num">연습 C12</span><h4>ESCS 자료 읽기</h4><span class="tag">W13</span><span class="tag">객관식</span><span class="tag src ai">AI출제</span></header>
 <div class="prompt"><p>PISA 2025 과학의 ESCS(경제·사회·문화적 배경) 자료를 바르게 읽은 것은?</p></div>
 <div class="choices" role="group" aria-label="연습 C12 보기"><button type="button" class="ch" data-c="1" aria-pressed="false">① 한국은 ESCS가 설명하는 점수 분산 비율이 7.7%이므로 상·하위 집단 간 점수 차가 없다.</button><button type="button" class="ch" data-c="2" aria-pressed="false">② 한국의 사회경제적 상·하위 집단 간 점수 차는 69점으로, OECD 평균 85점보다 작지만 여전히 크다.</button><button type="button" class="ch" data-c="3" aria-pressed="false">③ 학업탄력적 학생은 사회경제적 상위 25% 가운데 자국 성취 상위 25%에 든 학생이다.</button><button type="button" class="ch" data-c="4" aria-pressed="false">④ 한국의 학업탄력적 학생 비율은 OECD 평균보다 낮다.</button></div>
 <p class="verdict" aria-live="polite"></p>
@@ -863,7 +865,7 @@ table.stack td:not(:first-child)::before{content:attr(data-l);display:block;font
 <div class="mark"><button type="button" data-v="ok">맞혔다</button><button type="button" data-v="re">다시 볼 문제</button></div>
 </article>
 <article class="q mc" id="c36" data-id="c36" data-ans="4">
-<header><span class="num">연습 C36</span><h4>디지털 세계에서의 학습</h4><span class="tag">W13</span><span class="tag">객관식</span></header>
+<header><span class="num">연습 C36</span><h4>디지털 세계에서의 학습</h4><span class="tag">W13</span><span class="tag">객관식</span><span class="tag src ai">AI출제</span></header>
 <div class="prompt"><p>PISA 2025 혁신적 영역인 ‘디지털 세계에서의 학습’에 대한 설명으로 옳지 <b>않은</b> 것은?</p></div>
 <div class="choices" role="group" aria-label="연습 C36 보기"><button type="button" class="ch" data-c="1" aria-pressed="false">① 모델링·프로그래밍 등 디지털 도구로 자료를 탐색·분석하고 오류를 점검·수정해 문제를 해결하는 ‘컴퓨팅 문제해결력’을 평가한다.</button><button type="button" class="ch" data-c="2" aria-pressed="false">② 학습 과정에서의 자기조절(계획·점검·조정)도 함께 관찰한다.</button><button type="button" class="ch" data-c="3" aria-pressed="false">③ 한국은 538점으로 OECD 38개국 중 2~5위에 해당한다.</button><button type="button" class="ch" data-c="4" aria-pressed="false">④ 한국은 OECD 평균(500점)보다 낮았다.</button></div>
 <p class="verdict" aria-live="polite"></p>
@@ -871,7 +873,7 @@ table.stack td:not(:first-child)::before{content:attr(data-l);display:block;font
 <div class="mark"><button type="button" data-v="ok">맞혔다</button><button type="button" data-v="re">다시 볼 문제</button></div>
 </article>
 <article class="q mc" id="c13" data-id="c13" data-ans="3">
-<header><span class="num">연습 C13</span><h4>학업성취의 개인·학교·지역 요인</h4><span class="tag">W13</span><span class="tag">객관식</span></header>
+<header><span class="num">연습 C13</span><h4>학업성취의 개인·학교·지역 요인</h4><span class="tag">W13</span><span class="tag">객관식</span><span class="tag src ai">AI출제</span></header>
 <div class="prompt"><p>학업성취 결정요인에 대한 설명으로 옳지 <b>않은</b> 것은?</p></div>
 <div class="choices" role="group" aria-label="연습 C13 보기"><button type="button" class="ch" data-c="1" aria-pressed="false">① 지능과 학업성취의 상관은 .50~.70으로, 지능의 영향력이 다른 요인보다 크다.</button><button type="button" class="ch" data-c="2" aria-pressed="false">② Jencks 등(1972)은 지능지수의 50~67%가 유전자 이외의 요인이라고 보았다.</button><button type="button" class="ch" data-c="3" aria-pressed="false">③ Coleman 보고서(1966)는 학교 교육조건의 차이가 학업성취 차이를 만든다는 것을 확인했다.</button><button type="button" class="ch" data-c="4" aria-pressed="false">④ 지역사회 특성은 학교 특성을 거쳐 학업성취에 영향을 줄 수 있다.</button></div>
 <p class="verdict" aria-live="polite"></p>
@@ -879,7 +881,7 @@ table.stack td:not(:first-child)::before{content:attr(data-l);display:block;font
 <div class="mark"><button type="button" data-v="ok">맞혔다</button><button type="button" data-v="re">다시 볼 문제</button></div>
 </article>
 <article class="q mc" id="c14" data-id="c14" data-ans="3">
-<header><span class="num">연습 C14</span><h4>가정의 네 가지 자본</h4><span class="tag">W13</span><span class="tag">객관식</span></header>
+<header><span class="num">연습 C14</span><h4>가정의 네 가지 자본</h4><span class="tag">W13</span><span class="tag">객관식</span><span class="tag src ai">AI출제</span></header>
 <div class="prompt"><p>가정요인의 네 가지 자본과 설명을 잘못 연결한 것은?</p></div>
 <div class="choices" role="group" aria-label="연습 C14 보기"><button type="button" class="ch" data-c="1" aria-pressed="false">① 재정자본 – 가정이 자녀의 학교 공부를 돕기 위해 지출하는 금액</button><button type="button" class="ch" data-c="2" aria-pressed="false">② 인간자본 – 가정의 계층이 높을수록 부모의 지식·경험·지적 기능을 자녀에게 제공</button><button type="button" class="ch" data-c="3" aria-pressed="false">③ 문화자본(Bourdieu) – 학부모들과의 유대 형성, 학교운영위원회 참여</button><button type="button" class="ch" data-c="4" aria-pressed="false">④ 사회자본(Coleman) – 인간관계가 갖는 교육적 영향력</button></div>
 <p class="verdict" aria-live="polite"></p>
@@ -887,7 +889,7 @@ table.stack td:not(:first-child)::before{content:attr(data-l);display:block;font
 <div class="mark"><button type="button" data-v="ok">맞혔다</button><button type="button" data-v="re">다시 볼 문제</button></div>
 </article>
 <article class="q mc" id="c35" data-id="c35" data-ans="4">
-<header><span class="num">연습 C35</span><h4>사교육</h4><span class="tag">W13</span><span class="tag">객관식</span></header>
+<header><span class="num">연습 C35</span><h4>사교육</h4><span class="tag">W13</span><span class="tag">객관식</span><span class="tag src ai">AI출제</span></header>
 <div class="prompt"><p>W13 강의안의 사교육 내용으로 옳지 <b>않은</b> 것은?</p></div>
 <div class="choices" role="group" aria-label="연습 C35 보기"><button type="button" class="ch" data-c="1" aria-pressed="false">① 사교육의 목적은 보충목적과 경쟁목적으로 나뉜다(Baker et al., 2001).</button><button type="button" class="ch" data-c="2" aria-pressed="false">② 한국은 사교육 의존도가 높다.</button><button type="button" class="ch" data-c="3" aria-pressed="false">③ 사교육 참여율은 2024년 80.0%에서 2025년 75.7%로 낮아졌다.</button><button type="button" class="ch" data-c="4" aria-pressed="false">④ 사교육 효과에 관한 연구 결과는 일관되게 큰 효과를 보여 준다.</button></div>
 <p class="verdict" aria-live="polite"></p>
@@ -905,9 +907,9 @@ table.stack td:not(:first-child)::before{content:attr(data-l);display:block;font
 <p>강의안은 수능 수학에 대한 LLM 성과를 2026학년도 시험 평가 연구와 2027학년도 시험 관련 사례로 제시한다. 이는 다양한 도구가 답을 낼 수 있는 상황에 어떤 과정을 학업성취로 볼지 토의하기 위한 자료다.</p>
 <p><b>응용 답안 예시.</b> 개인의 독립 해결력과 AI 보조 상황의 검토·활용 역량을 구별하여 평가한다. 예를 들어 먼저 독립 풀이를 쓰게 한 뒤 AI 답안을 받아 오류를 고치고 선택한 해결 과정을 구술하도록 한다.</p><p>저비용 개별 피드백이 격차를 줄일 수 있고, 유료 접근·기기·교사 지원·검증 문해력의 차이는 격차를 키울 수 있으므로 접근 보장과 활용 교육을 함께 설계한다.</p>
 <aside class="note tip"><strong>W7 연결</strong><p>자기충족적 예언은 기제를 설명하고, W13은 이를 대상으로 한 실험·관찰 증거와 재현성 문제를 함께 다룬다. ‘교사의 기대가 성적을 반드시 높인다’로 일반화하지 않는다.</p></aside>
-<h3 class="qh">이 단원 문제 <small>학생 출제 문제가 없는 단원이라 강의안으로 만든 연습문제입니다. 연습문제는 보기를 누르면 바로 채점됩니다</small></h3>
+<h3 class="qh">이 단원 문제 <small>학생 출제 문제가 없는 단원이라 AI가 강의안으로 만든 연습문제입니다. 연습문제는 보기를 누르면 바로 채점됩니다</small></h3>
 <article class="q mc" id="c15" data-id="c15" data-ans="3">
-<header><span class="num">연습 C15</span><h4>교사 기대 연구</h4><span class="tag">W13</span><span class="tag">객관식</span></header>
+<header><span class="num">연습 C15</span><h4>교사 기대 연구</h4><span class="tag">W13</span><span class="tag">객관식</span><span class="tag src ai">AI출제</span></header>
 <div class="prompt"><p>교사 기대에 관한 연구의 설명으로 옳은 것은?</p></div>
 <div class="choices" role="group" aria-label="연습 C15 보기"><button type="button" class="ch" data-c="1" aria-pressed="false">① Rosenthal &amp; Jacobson(1968)은 관찰연구로 교사의 학생 구분이 사회계층과 연결됨을 보였다.</button><button type="button" class="ch" data-c="2" aria-pressed="false">② Rist(1970)는 실험연구로 교사의 기대만으로 성적이 오를 수 있음을 보였다.</button><button type="button" class="ch" data-c="3" aria-pressed="false">③ Rosenthal &amp; Jacobson의 효과는 사회경제적 지위가 낮은 학생에게 더 뚜렷했고, 재현성 비판도 받는다.</button><button type="button" class="ch" data-c="4" aria-pressed="false">④ 두 연구는 교사가 기대하면 성적이 반드시 오른다는 결론에 합의한다.</button></div>
 <p class="verdict" aria-live="polite"></p>
@@ -915,7 +917,7 @@ table.stack td:not(:first-child)::before{content:attr(data-l);display:block;font
 <div class="mark"><button type="button" data-v="ok">맞혔다</button><button type="button" data-v="re">다시 볼 문제</button></div>
 </article>
 <article class="q mc" id="c16" data-id="c16" data-ans="4">
-<header><span class="num">연습 C16</span><h4>학교 효과성 연구</h4><span class="tag">W13</span><span class="tag">객관식</span></header>
+<header><span class="num">연습 C16</span><h4>학교 효과성 연구</h4><span class="tag">W13</span><span class="tag">객관식</span><span class="tag src ai">AI출제</span></header>
 <div class="prompt"><p>학교 효과성 연구에 대한 설명으로 옳지 <b>않은</b> 것은?</p></div>
 <div class="choices" role="group" aria-label="연습 C16 보기"><button type="button" class="ch" data-c="1" aria-pressed="false">① 지능 같은 개인요인은 학교가 통제하기 어려워 학교요인 연구에 집중한다.</button><button type="button" class="ch" data-c="2" aria-pressed="false">② 다수 연구(Simons, 1975; Hanushek, 1997)는 교육여건과 학업성취의 관계를 지지하지 않는다.</button><button type="button" class="ch" data-c="3" aria-pressed="false">③ 능력별편성·계열편성의 학업성취 효과는 연구 결과가 상당히 엇갈린다.</button><button type="button" class="ch" data-c="4" aria-pressed="false">④ McDill(1967)은 학생문화가 지능·사회경제적 지위보다 성적에 더 큰 영향을 준다고 보았다.</button></div>
 <p class="verdict" aria-live="polite"></p>
@@ -923,7 +925,7 @@ table.stack td:not(:first-child)::before{content:attr(data-l);display:block;font
 <div class="mark"><button type="button" data-v="ok">맞혔다</button><button type="button" data-v="re">다시 볼 문제</button></div>
 </article>
 <article class="q mc" id="c17" data-id="c17" data-ans="4">
-<header><span class="num">연습 C17</span><h4>학업성취 격차의 원인</h4><span class="tag">W13</span><span class="tag">객관식</span></header>
+<header><span class="num">연습 C17</span><h4>학업성취 격차의 원인</h4><span class="tag">W13</span><span class="tag">객관식</span><span class="tag src ai">AI출제</span></header>
 <div class="prompt"><p>강의안이 정리한 학업성취 격차의 원인으로 옳지 <b>않은</b> 것은?</p></div>
 <div class="choices" role="group" aria-label="연습 C17 보기"><button type="button" class="ch" data-c="1" aria-pressed="false">① 지능(지능지수가 많은 부분을 결정하지만 환경요인도 작용)</button><button type="button" class="ch" data-c="2" aria-pressed="false">② 가정배경과 이를 매개하는 4가지 매개자본(Dijkstra &amp; Peschar, 2003)</button><button type="button" class="ch" data-c="3" aria-pressed="false">③ 도시와 농촌의 지역 격차</button><button type="button" class="ch" data-c="4" aria-pressed="false">④ 남학생이 여학생보다 꾸준히 높고, 최근 그 격차가 더 커진 성별 격차</button></div>
 <p class="verdict" aria-live="polite"></p>
@@ -931,7 +933,7 @@ table.stack td:not(:first-child)::before{content:attr(data-l);display:block;font
 <div class="mark"><button type="button" data-v="ok">맞혔다</button><button type="button" data-v="re">다시 볼 문제</button></div>
 </article>
 <article class="q mc" id="c18" data-id="c18" data-ans="4">
-<header><span class="num">연습 C18</span><h4>AI 시대의 학업성취</h4><span class="tag">W13</span><span class="tag">객관식</span></header>
+<header><span class="num">연습 C18</span><h4>AI 시대의 학업성취</h4><span class="tag">W13</span><span class="tag">객관식</span><span class="tag src ai">AI출제</span></header>
 <div class="prompt"><p>AI가 대학수학능력시험 수학에서 만점권 성과를 낸 상황에 대한 이 학습지의 응용 답안 예시와 거리가 <b>먼</b> 것은?</p></div>
 <div class="choices" role="group" aria-label="연습 C18 보기"><button type="button" class="ch" data-c="1" aria-pressed="false">① 개인의 독립 해결력과 AI 보조 상황의 검토·활용 역량을 구별해 평가한다.</button><button type="button" class="ch" data-c="2" aria-pressed="false">② 먼저 독립 풀이를 쓰게 한 뒤 AI 답안의 오류를 고치고 해결 과정을 구술하게 한다.</button><button type="button" class="ch" data-c="3" aria-pressed="false">③ 유료 접근, 기기, 검증 문해력의 차이는 격차를 키울 수 있어 접근 보장과 활용 교육을 함께 설계한다.</button><button type="button" class="ch" data-c="4" aria-pressed="false">④ AI가 만점권이므로 학업성취 평가를 없애고 AI가 낸 답을 그대로 학생의 성취로 인정한다.</button></div>
 <p class="verdict" aria-live="polite"></p>
@@ -942,59 +944,59 @@ table.stack td:not(:first-child)::before{content:attr(data-l);display:block;font
 </section>
 <section class="unit" id="all"><p class="kicker">통합 · 한 학기 전체</p><h2>한 학기를 묶는 문제</h2>
 <article class="q" id="q13" data-id="q13">
-<header><span class="num">문제 13</span><h4>교육의 가장 중요한 가치</h4><span class="tag">통합</span></header>
+<header><span class="num">문제 13</span><h4>교육의 가장 중요한 가치</h4><span class="tag">통합</span><span class="tag src st">학생출제</span></header>
 <div class="prompt"><p>한 학기 내용에 근거하여 본인이 생각하는 교육의 가장 중요한 가치와 이유를 3문장 이내로 서술하시오.</p></div>
 <textarea rows="2" placeholder="내 답을 먼저 써 보세요" aria-label="문제 13 내 답"></textarea>
-<details><summary>해설 보기</summary><div class="ans"><p>교육의 중요한 가치는 서로 다른 배경의 학생들이 함께 사회에 참여할 수 있도록 <b class="k">공통 규범</b>과 능력을 기르는 데 있다고 본다. Durkheim의 <b class="k">보편적 사회화</b>로 설명하면, 학교에서 타<b class="k">인과</b> 협력하고 공적인 규칙을 익히는 일은 사회 구성원으로 살아가는 데 필요하다.</p><p>동시에 학교는 학생들이 그 규칙을 비판하고 개선하는 경험도 제공해야 한다.</p><p class="meta"><span>채점</span>가치 한 가지, 강의 개념 한 가지, 그 개념과 가치가 연결되는 이유를 3문장 안에 쓴다.</p><p class="meta"><span>근거</span>W5 p.8–10 및 W7 p.11, 21–22 응용.</p></div></details>
+<details><summary>해설 보기 · AI 작성</summary><div class="ans"><p>교육의 중요한 가치는 서로 다른 배경의 학생들이 함께 사회에 참여할 수 있도록 <b class="k">공통 규범</b>과 능력을 기르는 데 있다고 본다. Durkheim의 <b class="k">보편적 사회화</b>로 설명하면, 학교에서 타<b class="k">인과</b> 협력하고 공적인 규칙을 익히는 일은 사회 구성원으로 살아가는 데 필요하다.</p><p>동시에 학교는 학생들이 그 규칙을 비판하고 개선하는 경험도 제공해야 한다.</p><p class="meta"><span>채점</span>가치 한 가지, 강의 개념 한 가지, 그 개념과 가치가 연결되는 이유를 3문장 안에 쓴다.</p><p class="meta"><span>근거</span>W5 p.8–10 및 W7 p.11, 21–22 응용.</p></div></details>
 <div class="mark"><button type="button" data-v="ok">맞혔다</button><button type="button" data-v="re">다시 볼 문제</button></div>
 </article></section>
 <section class="unit" id="mock"><p class="kicker">시간 재고 풀기 · 서술형과 단답형 8문항 · 40점 · 40분</p><h2>보충 모의시험</h2>
 <p>학생 출제 목록에서 주차가 명시된 문항이 없던 W3·W12·W13까지 함께 점검합니다. M1~M8은 이 학습지에서 추가한 모의문제입니다.</p>
 <div class="timer"><output id="clock">40:00</output><button type="button" id="tstart">40분 시작</button><button type="button" id="treset">초기화</button></div>
 <article class="q" id="m1" data-id="m1">
-<header><span class="num">모의 M1</span><h4>교육을 사회현상으로 본다는 것</h4><span class="tag">W2</span><span class="tag">5점</span></header>
+<header><span class="num">모의 M1</span><h4>교육을 사회현상으로 본다는 것</h4><span class="tag">W2</span><span class="tag">5점</span><span class="tag src ai">AI출제</span></header>
 <div class="prompt"><p>학교의 출석 기준을 예로 들어 사회적 사실의 의미를 설명하시오. 이어 초기·현대 교육사회학이 이 현상을 연구할 때 어떤 질문을 각각 던질지 쓰시오.</p></div>
 <textarea rows="2" placeholder="내 답을 먼저 써 보세요" aria-label="모의 M1 내 답"></textarea>
 <details><summary>해설 보기</summary><div class="ans"><p>출석 기준은 개인이 정하기 전에 학교 제도로 존재하고, 진급·성적 등 학생의 행동과 선택에 영향을 미치므로 <b class="k">사회적 사실</b>의 예가 된다. 초기 교육사회학은 ‘출석 문제를 줄이려면 어떤 지원이 효과적인가’를, 현대 교육사회학은 ‘출석 기준과 학생의 계층·학교 환경이 어떤 관계를 이루는가’를 물을 수 있다.</p><p class="meta"><span>채점</span>외재성 1, <b class="k">영향력</b> 1, 구체 사례 1, 두 지향에 맞는 질문 각 1.</p><p class="meta"><span>근거</span>W2 p.4–8.</p></div></details>
 <div class="mark"><button type="button" data-v="ok">맞혔다</button><button type="button" data-v="re">다시 볼 문제</button></div>
 </article><article class="q" id="m2" data-id="m2">
-<header><span class="num">모의 M2</span><h4>학습의 시간과 공간</h4><span class="tag">W3</span><span class="tag">5점</span></header>
+<header><span class="num">모의 M2</span><h4>학습의 시간과 공간</h4><span class="tag">W3</span><span class="tag">5점</span><span class="tag src ai">AI출제</span></header>
 <div class="prompt"><p>회사가 대학과 협력해 재직자 야간 과정을 운영한다. lifelong과 lifewide를 각각 적용하고, 이 제도에 대한 평생교육 담론의 상반된 평가를 하나씩 쓰시오.</p></div>
 <textarea rows="2" placeholder="내 답을 먼저 써 보세요" aria-label="모의 M2 내 답"></textarea>
 <details><summary>해설 보기</summary><div class="ans"><p>야간 과정은 교육이 청소년기를 넘어 성인기까지 이어진다는 점에서 <b class="k">lifelong</b>이다. 대학·일터·일상 등 교육이 이루어지는 공간과 활동을 연결한다는 점에서 <b class="k">lifewide</b>다.</p><p>개인이 필요한 배움에 접근할 수 있게 돕는 제도일 수 있고, 회사가 원하는 역량을 근로자가 자신의 시간과 비용으로 스스로 갖추도록 요구하는 방식이 될 수도 있다.</p><p class="meta"><span>채점</span>시간 1, 공간 1, 학습 자율화 1, 국가·기업의 요구나 개인 책임 1, 사례 연결 1.</p><p class="meta"><span>근거</span>W3 p.3–10, 16.</p></div></details>
 <div class="mark"><button type="button" data-v="ok">맞혔다</button><button type="button" data-v="re">다시 볼 문제</button></div>
 </article><article class="q" id="m3" data-id="m3">
-<header><span class="num">모의 M3</span><h4>같은 선발에 대한 두 이론</h4><span class="tag">W5–6</span><span class="tag">5점</span></header>
+<header><span class="num">모의 M3</span><h4>같은 선발에 대한 두 이론</h4><span class="tag">W5–6</span><span class="tag">5점</span><span class="tag src ai">AI출제</span></header>
 <div class="prompt"><p>모든 학생이 같은 음악 수행평가를 받는다. 공통 규범과 능력에 따른 선발 논리를 활용한 기능론의 설명 하나, 배경 자원과 정당화를 활용한 갈등론의 설명 하나를 쓰시오.</p></div>
 <textarea rows="2" placeholder="내 답을 먼저 써 보세요" aria-label="모의 M3 내 답"></textarea>
 <details><summary>해설 보기</summary><div class="ans"><p>기능론에서 공통 기준은 학교가 공유하는 규칙과 성취 목표를 제시하고 성취에 따라 학생의 적성을 파악하는 데 쓰일 수 있다. 갈등론에서 평가 기준이 사전 연주 경험을 전제로 하고 그 경험이 <b class="k">가정 자원</b>에 따라 다르면, 배경에 따른 차이가 점수에 반영되고 시험 결과는 능력 차이로 <b class="k">정당화</b>될 수 있다.</p><p class="meta"><span>채점</span>기능론의 공통 기준·선발 각 1, 갈등론의 자원·<b class="k">정당화</b> 각 1, 사례 적용 1.</p><p class="meta"><span>근거</span>W5 p.7–12, W6 p.12, 16, W11 p.15.</p></div></details>
 <div class="mark"><button type="button" data-v="ok">맞혔다</button><button type="button" data-v="re">다시 볼 문제</button></div>
 </article><article class="q" id="m4" data-id="m4">
-<header><span class="num">모의 M4</span><h4>유형화와 기대 효과 분리</h4><span class="tag">W7</span><span class="tag">5점</span></header>
+<header><span class="num">모의 M4</span><h4>유형화와 기대 효과 분리</h4><span class="tag">W7</span><span class="tag">5점</span><span class="tag src ai">AI출제</span></header>
 <div class="prompt"><p>교사가 지각한 학생을 ‘의욕 없는 학생’으로 여기고 이후 모둠장을 맡기지 않았다. 학생은 책임 역할을 계속 피했다.</p><p>유형화의 세 단계와 자기충족적 예언의 경로를 각각 적용하시오.</p></div>
 <textarea rows="2" placeholder="내 답을 먼저 써 보세요" aria-label="모의 M4 내 답"></textarea>
 <details><summary>해설 보기</summary><div class="ans"><p><b class="k">유형화</b>에서는 지각을 단서로 의욕이 낮다고 <b class="k">추측</b>하고, 이후의 태도를 보며 가설을 <b class="k">정교화</b>한 뒤 ‘의욕 없는 학생’으로 <b class="k">고정화</b>한다. <b class="k">자기충족적 예언</b>에서는 의욕이 없을 것이라는 기대가 교사의 역할 제한으로 이어지고, 학생이 책임을 맡을 기회와 <b class="k">자신감</b>을 잃어 역할을 피하면서 예상이 실제가 된다.</p><p class="meta"><span>채점</span>세 단계 각 1, 기대에 따른 교사의 행동 1, 학생의 변화·예측 실현 1.</p><p class="meta"><span>근거</span>W7 p.25–27.</p></div></details>
 <div class="mark"><button type="button" data-v="ok">맞혔다</button><button type="button" data-v="re">다시 볼 문제</button></div>
 </article><article class="q" id="m5" data-id="m5">
-<header><span class="num">모의 M5</span><h4>학위 요구가 높아지는 두 경로</h4><span class="tag">W9</span><span class="tag">5점</span></header>
+<header><span class="num">모의 M5</span><h4>학위 요구가 높아지는 두 경로</h4><span class="tag">W9</span><span class="tag">5점</span><span class="tag src ai">AI출제</span></header>
 <div class="prompt"><p>A 직무의 기술 요구가 높아져 전문 인력 교육이 늘어난다. B 업무는 같지만 경쟁자가 많아져 기업의 요구 학위가 높아진다.</p><p>두 사례에 해당하는 이론과 서로 다른 작동 경로를 쓰시오.</p></div>
 <textarea rows="2" placeholder="내 답을 먼저 써 보세요" aria-label="모의 M5 내 답"></textarea>
 <details><summary>해설 보기</summary><div class="ans"><p>A는 <b>기술기능이론</b>이다. 기술 발달로 실제 업무에 필요한 <b class="k">숙련</b> 수준이 높아지고, 그 숙련을 기르는 교육이 확대된다.</p><p>B는 <b>지위경쟁이론</b>이다. 직무 기술이 같아도 지위 경쟁에서 유리하려 더 높은 학위를 얻으면 기존 학위의 가치가 떨어지고 요구 수준이 다시 올라간다.</p><p class="meta"><span>채점</span>이론명 각 1, 실제 <b class="k">숙련</b> 수요 1, 학력의 상대적 평가절하 1, 두 사례의 차이 1.</p><p class="meta"><span>근거</span>W9 p.17, 19.</p></div></details>
 <div class="mark"><button type="button" data-v="ok">맞혔다</button><button type="button" data-v="re">다시 볼 문제</button></div>
 </article><article class="q" id="m6" data-id="m6">
-<header><span class="num">모의 M6</span><h4>사회평등과 교육평등 연결</h4><span class="tag">W10–11</span><span class="tag">5점</span></header>
+<header><span class="num">모의 M6</span><h4>사회평등과 교육평등 연결</h4><span class="tag">W10–11</span><span class="tag">5점</span><span class="tag src ai">AI출제</span></header>
 <div class="prompt"><p>대학이 농어촌 특별전형을 운영하고, 입학 뒤 기초과목 격차를 줄이기 위해 튜터를 배치한다. 두 정책을 교육평등관으로 분류하고, 참여자의 졸업 후 소득이 증가한 사실만으로 사회평등화가 입증되는지 설명하시오.</p></div>
 <textarea rows="2" placeholder="내 답을 먼저 써 보세요" aria-label="모의 M6 내 답"></textarea>
 <details><summary>해설 보기</summary><div class="ans"><p>특별전형은 농어촌 학생의 입학 장벽을 낮추는 <b>기회의 보장적 평등</b>, 튜터 배치는 기초과목의 성취 격차를 줄이도록 지원하는 <b>교육결과의 평등</b>이다. 소득 증가는 사회평등화에 부합할 수 있지만, 비교 집단의 소득과 경기·직업구조의 변화도 확인해야 소득 격차가 줄었는지, 정책 때문인지 판단할 수 있다.</p><p class="meta"><span>채점</span>두 유형 각 1, 두 정책의 분류 근거 각 1, 소득 증가와 평등화·<b class="k">인과</b>의 구별 1.</p><p class="meta"><span>근거</span>W10 p.7–11, 20, W11 p.23–25.</p></div></details>
 <div class="mark"><button type="button" data-v="ok">맞혔다</button><button type="button" data-v="re">다시 볼 문제</button></div>
 </article><article class="q" id="m7" data-id="m7">
-<header><span class="num">모의 M7</span><h4>시험이 수업을 바꾸는 경로</h4><span class="tag">W12</span><span class="tag">5점</span></header>
+<header><span class="num">모의 M7</span><h4>시험이 수업을 바꾸는 경로</h4><span class="tag">W12</span><span class="tag">5점</span><span class="tag src ai">AI출제</span></header>
 <div class="prompt"><p>한 학교가 선다형 위주의 졸업시험에 토론 기록과 논술형 문항을 추가했다. 평가의 환류를 교육목표·내용·교수활동과 연결하고, 시험의 순기능과 역기능을 각각 하나 쓰시오.</p></div>
 <textarea rows="2" placeholder="내 답을 먼저 써 보세요" aria-label="모의 M7 내 답"></textarea>
 <details><summary>해설 보기</summary><div class="ans"><p>평가에서 토론과 논증이 중요해지면 목표에 논증 능력을 반영하고, 내용에 근거 활용과 반론 검토를 넣으며, 수업은 토론과 논술 연습을 늘릴 수 있다. <b class="k">순기능</b>은 공통 기준으로 최저 학습 수준을 제시하는 것이고, <b class="k">역기능</b>은 점수에 직접 연결되는 토론 기록의 형식만 반복 연습하는 선택적 교수·학습이 생길 수 있다는 점이다.</p><p class="meta"><span>채점</span>목표·내용·교수활동의 변화 각 1, <b class="k">순기능</b> 1, <b class="k">역기능</b> 1.</p><p class="meta"><span>근거</span>W12 p.10–13.</p></div></details>
 <div class="mark"><button type="button" data-v="ok">맞혔다</button><button type="button" data-v="re">다시 볼 문제</button></div>
 </article><article class="q" id="m8" data-id="m8">
-<header><span class="num">모의 M8</span><h4>사교육과 성취의 해석</h4><span class="tag">W13</span><span class="tag">5점</span></header>
+<header><span class="num">모의 M8</span><h4>사교육과 성취의 해석</h4><span class="tag">W13</span><span class="tag">5점</span><span class="tag src ai">AI출제</span></header>
 <div class="prompt"><p>사교육 참여 학생의 평균 점수가 더 높은 경우, 이것만으로 사교육 효과를 확정할 수 있는가? 가능한 다른 요인 두 가지와 학교에서 시도할 개선 방안 하나를 쓰시오.</p></div>
 <textarea rows="2" placeholder="내 답을 먼저 써 보세요" aria-label="모의 M8 내 답"></textarea>
 <details><summary>해설 보기</summary><div class="ans"><p>참여 집단과 비참여 집단의 <b class="k">원래 차이</b>까지 섞일 수 있으므로 평균 점수 차이만으로 효과를 확정할 수 없다. 부모 SES는 사교육 접근과 학습환경에 모두 영향을 줄 수 있고, 기존 성취 수준도 추가 학습 참여와 향후 성적에 영향을 줄 수 있다.</p><p>학교가 기초학력 진단 후 무료 소집단 보충수업을 제공하고 시작점과 성취 변화 및 접근 격차를 함께 확인할 수 있다.</p><p class="meta"><span>채점</span><b class="k">인과</b> 해석의 한계 1, 다른 요인과 경로 2, 실행안 1, 평가 방법 1.</p><p class="meta"><span>근거</span>W13 p.13–23.</p></div></details>
