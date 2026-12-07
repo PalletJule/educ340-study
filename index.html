@@ -142,7 +142,7 @@ table.stack td:not(:first-child)::before{content:attr(data-l);display:block;font
 <div class="acct"><p class="legend" id="loggedin" hidden><b id="whoami"></b> 이름으로 보는 중 <button type="button" id="out">로그아웃</button></p>
 <p class="legend" id="loggedout">로그인하지 않았어요 <button type="button" id="loginbtn">이름과 PIN으로 로그인</button></p>
 <p class="legend" aria-live="polite"><span id="sync">로그인하지 않으면 표시와 답은 이 브라우저에만 저장됩니다.</span></p>
-<p class="legend">PIN은 서버에 암호화된 형태로만 저장되어 페이지 주인도 볼 수 없습니다. 5번 틀리면 10분 동안 잠기고, 잊으면 되찾을 수 없습니다.</p></div>
+<p class="legend">PIN은 서버에 암호화된 형태로만 저장되어 페이지 주인도 볼 수 없습니다. 잊으면 되찾을 수 없습니다.</p></div>
 <p class="legend">형광펜은 굵은 개념어와, 답안에 들어가야 할 키워드가 설명·해설에서 처음 나오는 곳입니다. 문제 지문에는 칠하지 않았습니다.</p>
 <section class="unit" id="w2"><p class="kicker">W2 · EDUC340_W2.pdf · 11쪽</p><h2>교육사회학의 성격과 발달</h2>
 <h3>교육을 사회현상으로 읽기 <small>p.2–7</small></h3>
@@ -731,11 +731,13 @@ function paint(){
 }
 const API='https://ikyccdgoeridmnorfqqi.supabase.co/rest/v1/rpc/',KEY='sb_publishable_CXntquOr6-nMnJnpPd4Dhg_8SGucK3d';
 let who=null,busy=false,again=false,timer=null;
-async function rpc(f,body){
-  const r=await fetch(API+f,{method:'POST',headers:{'apikey':KEY,'Content-Type':'application/json'},body:JSON.stringify(body)});
-  if(!r.ok)throw new Error('http '+r.status);return r.json();
+async function rpc(f,body,ms=8000){ // 응답이 없으면 무한정 기다리지 않는다
+  const ac=new AbortController(),t=setTimeout(()=>ac.abort(),ms);
+  try{const r=await fetch(API+f,{method:'POST',headers:{'apikey':KEY,'Content-Type':'application/json'},body:JSON.stringify(body),signal:ac.signal,cache:'no-store'});
+    if(!r.ok)throw new Error('http '+r.status);return await r.json()}
+  finally{clearTimeout(t)}
 }
-const lockMsg=u=>'PIN을 여러 번 틀려 '+new Date(u).toLocaleTimeString('ko-KR',{hour:'2-digit',minute:'2-digit'})+'까지 잠겼습니다.';
+async function rpc2(f,body){try{return await rpc(f,body)}catch(e){return await rpc(f,body,12000)}} // 한 번 더 시도
 const $=id=>document.getElementById(id);
 function showIn(){$('loggedin').hidden=!who;$('loggedout').hidden=!!who;if(who)$('whoami').textContent=who.n}
 async function push(){
@@ -743,7 +745,6 @@ async function push(){
   busy=true;
   try{const r=await rpc('educ340_save',{p_name:who.n,p_pin:who.p,p_data:{s:st.s,a:st.a}});
     if(r.status==='saved')say('“'+who.n+'” 이름으로 저장됐습니다. 다른 기기에서 같은 이름과 PIN을 넣으면 이어집니다.');
-    else if(r.status==='locked')say(lockMsg(r.until));
     else if(r.status==='too_big')say('써 둔 답이 너무 길어 서버에 저장하지 못했습니다. 이 브라우저에는 저장됩니다.');
     else{say('서버가 저장을 거부했습니다. 다시 로그인해 주세요.');logout(false)}}
   catch(e){say('서버에 연결하지 못했습니다. 이 브라우저에는 저장되고, 다음에 표시할 때 다시 보냅니다.')}
@@ -779,24 +780,27 @@ function setStep(s){step=s;pin='';drawDots();$('gerr').textContent='';
   if(s==='confirm'){$('g2q').textContent='PIN을 한 번 더 입력해주세요';$('g2s').textContent='“'+gname+'”은(는) 처음 보는 이름이에요. 이 PIN으로 새로 만들게요.'}}
 function drawDots(){dots.forEach((d,i)=>d.className=i<pin.length?'on':'')}
 function shake(msg){$('gerr').textContent=msg;const d=$('dots');d.classList.remove('shake');void d.offsetWidth;d.classList.add('shake');pin='';drawDots()}
-function welcome(n,msg){who={n,p:first||pin};ls.set(K+'who',JSON.stringify(who));ls.set(K+'skip','');showIn();closeGate();say(msg);toast(msg)}
+function welcome(n,msg){$('gerr').textContent='';who={n,p:first||pin};ls.set(K+'who',JSON.stringify(who));ls.set(K+'skip','');showIn();closeGate();say(msg);toast(msg)}
 function toast(t){const e=$('toast');e.textContent=t;e.classList.add('show');clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove('show'),2600)}
 async function submitPin(){
   if(working)return;working=true;$('gerr').textContent='확인하고 있어요…';
   try{
-    if(step==='pin'){const r=await rpc('educ340_load',{p_name:gname,p_pin:pin});
+    if(step==='pin'){const r=await rpc2('educ340_load',{p_name:gname,p_pin:pin});
       if(r.status==='ok'){first=pin;const localNewer=merge(r.data);welcome(gname,'“'+gname+'”님, 이어서 볼게요.');first='';if(localNewer)push()}
       else if(r.status==='new'){first=pin;setStep('confirm')}
-      else if(r.status==='wrong')shake('PIN이 맞지 않아요. 5번 틀리면 10분 동안 잠겨요.');
-      else if(r.status==='locked')shake(lockMsg(r.until));
+      else if(r.status==='wrong')shake('PIN이 맞지 않아요. 다시 입력해주세요.');
       else shake('다시 입력해주세요.');}
     else if(step==='confirm'){
       if(pin!==first){first='';setStep('pin');shake('PIN이 일치하지 않아요. 처음부터 다시 입력해주세요.')}
-      else{const r=await rpc('educ340_save',{p_name:gname,p_pin:pin,p_data:{s:st.s,a:st.a},p_create:true});
-        if(r.status==='created'){welcome(gname,'“'+gname+'” 이름을 만들었어요. 이제 어느 기기에서든 이어서 볼 수 있어요.');first=''}
-        else{first='';setStep('pin');shake('그 사이 같은 이름이 생겼어요. PIN을 다시 확인하거나 다른 이름을 써 주세요.')}}}
-  }catch(e){shake('서버에 연결하지 못했어요. 잠시 뒤 다시 입력해주세요.')}
-  working=false;
+      else{let r;
+        try{r=await rpc('educ340_save',{p_name:gname,p_pin:pin,p_data:{s:st.s,a:st.a},p_create:true})}
+        catch(e){ // 응답만 못 받고 실제로는 만들어졌을 수 있으니 불러와서 확인한다
+          const c=await rpc('educ340_load',{p_name:gname,p_pin:pin},12000);
+          r=c.status==='ok'?{status:'created',data:c.data}:c.status==='new'?await rpc('educ340_save',{p_name:gname,p_pin:pin,p_data:{s:st.s,a:st.a},p_create:true},12000):{status:'wrong'}}
+        if(r.status==='created'){if(r.data)merge(r.data);welcome(gname,'“'+gname+'” 이름을 만들었어요. 이제 어느 기기에서든 이어서 볼 수 있어요.');first=''}
+        else{first='';setStep('pin');shake('이미 있는 이름이에요. 그 이름의 PIN을 입력하거나, 뒤로 가서 다른 이름을 써 주세요.')}}}
+  }catch(e){shake('서버 응답이 늦어요. 같은 PIN을 다시 입력해주세요.')}
+  finally{working=false}
 }
 function key(k){if(step==='name'||working)return;
   if(k==='del'){pin=pin.slice(0,-1);$('gerr').textContent='';drawDots();return}
@@ -815,7 +819,7 @@ function logout(clear){who=null;ls.set(K+'who','');showIn();if(clear)say('이 �
 $('out').addEventListener('click',()=>{logout(true);openGate()});
 async function refresh(){ // 다른 기기에서 바꾼 것을 가져온다
   if(!who||busy)return;
-  try{const r=await rpc('educ340_load',{p_name:who.n,p_pin:who.p});if(r.status==='ok'&&merge(r.data))push()}catch(e){}
+  try{const r=await rpc2('educ340_load',{p_name:who.n,p_pin:who.p});if(r.status==='ok'&&merge(r.data))push()}catch(e){}
 }
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')refresh()});
 try{const w=JSON.parse(ls.get(K+'who')||'null');if(w&&w.n&&w.p){who=w;showIn();say('“'+w.n+'” 이름으로 이어서 보는 중입니다.');refresh()}else{showIn();if(!ls.get(K+'skip'))openGate()}}catch(e){showIn();openGate()}
