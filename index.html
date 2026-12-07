@@ -104,8 +104,18 @@ table{font-size:15px}table thead{display:none}table tr{display:block;padding:10p
 table td{display:block;border:0;padding:2px 0;width:auto!important}
 table.stack td:not(:first-child)::before{content:attr(data-l);display:block;font-size:13px;color:var(--sub);font-weight:600}
 .core{padding:16px 16px 4px}}
-.login .row{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 8px}.login input{font:16px/1.4 inherit;font-family:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px 12px;min-height:44px;flex:1 1 10em}.login input:focus{outline:2px solid var(--blue);border-color:transparent}.login b{background:none}.login #out{margin-left:8px;min-height:36px;padding:4px 10px;font-size:14px}
+.acct button{min-height:36px;padding:4px 12px;font-size:14px;margin-left:6px}.acct b{background:none}.gate{position:fixed;inset:0;z-index:50;background:var(--bg);display:flex;justify-content:center;overflow-y:auto}.gbox{width:min(100%,440px);min-height:100dvh;display:flex;flex-direction:column;padding:16px 24px max(20px,env(safe-area-inset-bottom))}.gtop{display:flex;align-items:center;gap:8px;min-height:44px}.gbrand{font-size:14px;color:var(--sub)}.gicon{border:0;background:none;font-size:24px;min-width:44px;padding:0}.gq{font-size:26px;line-height:1.38;margin:36px 0 8px;letter-spacing:-.01em}.gs{color:var(--sub);font-size:16px;line-height:1.6;margin:0 0 28px}.gin{width:100%;font-size:24px;font-weight:600;line-height:1.4;font-family:inherit;color:var(--ink);background:none;border:0;border-bottom:2px solid var(--line);padding:10px 0;border-radius:0}.gin:focus{outline:none;border-bottom-color:#3182f6}.dots{display:flex;gap:18px;justify-content:center;margin:28px 0 10px}.dots i{width:16px;height:16px;border-radius:50%;background:var(--line);transition:background .12s}.dots i.on{background:var(--ink)}.dots.shake{animation:sh .35s}@keyframes sh{20%,60%{transform:translateX(-8px)}40%,80%{transform:translateX(8px)}}.gerr{min-height:1.6em;text-align:center;color:#f04452;font-size:15px;margin:0 0 8px}.pad{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:auto}.pad button{border:0;background:none;font-size:28px;font-weight:600;line-height:1;font-family:inherit;color:var(--ink);min-height:64px;border-radius:14px}.pad button:active{background:var(--soft)}.gbottom{margin-top:auto;padding-top:16px;display:grid;gap:6px}#g2:not([hidden])~.gbottom{margin-top:12px}#g2{display:flex;flex-direction:column;flex:1}#g2[hidden]{display:none}.cta{width:100%;min-height:56px;border:0;border-radius:16px;background:#3182f6;color:#fff;font-size:17px;font-weight:700}.cta:disabled{opacity:.35}.ghost{border:0;background:none;color:var(--sub);font-size:15px}.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);background:#191f28;color:#fff;padding:12px 18px;border-radius:14px;font-size:15px;opacity:0;pointer-events:none;transition:.25s;z-index:60;max-width:calc(100% - 32px)}.toast.show{opacity:1;transform:translate(-50%,0)}@media(prefers-reduced-motion:reduce){.dots.shake{animation:none}.toast,.dots i{transition:none}}
 </style></head><body>
+<div id="gate" class="gate" role="dialog" aria-modal="true" aria-labelledby="gq1" hidden><div class="gbox">
+<div class="gtop"><button type="button" id="gback" class="gicon" aria-label="뒤로" hidden>←</button><span class="gbrand">교육사회학 기말 학습지</span></div>
+<section id="g1"><h2 class="gq" id="gq1">이름을 알려주세요</h2><p class="gs">다른 기기에서 이어 볼 때 쓰는 이름이에요.<br>실명 대신 별명도 괜찮아요.</p>
+<input id="nm" class="gin" maxlength="30" autocomplete="username" placeholder="이름 또는 별명" aria-label="이름 또는 별명"></section>
+<section id="g2" hidden><h2 class="gq" id="g2q">PIN 4자리를 입력해주세요</h2><p class="gs" id="g2s"></p>
+<div class="dots" id="dots" aria-hidden="true"><i></i><i></i><i></i><i></i></div><p class="gerr" id="gerr" aria-live="assertive"></p>
+<div class="pad" id="pad"><button type="button" data-k="1">1</button><button type="button" data-k="2">2</button><button type="button" data-k="3">3</button><button type="button" data-k="4">4</button><button type="button" data-k="5">5</button><button type="button" data-k="6">6</button><button type="button" data-k="7">7</button><button type="button" data-k="8">8</button><button type="button" data-k="9">9</button><span></span><button type="button" data-k="0">0</button><button type="button" data-k="del" aria-label="지우기">⌫</button></div></section>
+<div class="gbottom"><button type="button" id="gnext" class="cta" disabled>다음</button><button type="button" id="gskip" class="ghost">로그인 없이 볼게요</button></div>
+</div></div><div id="toast" class="toast" role="status"></div>
+
 <nav class="top" aria-label="단원 이동"><a href="#intro">안내</a><a href="#w2">W2</a><a href="#w3">W3</a><a href="#w5">W5</a><a href="#w6">W6</a><a href="#w56">★ 비교</a><a href="#w7a">W7</a><a href="#w9a">W9</a><a href="#w10">W10</a><a href="#w11a">W11</a><a href="#w12">W12</a><a href="#w13a">W13</a><a href="#all">통합</a><a href="#mock">모의시험</a><a href="#review">직전 복습</a><a href="#refs">자료</a><span class="prog" id="prog"></span></nav>
 <main>
 <header class="cover" id="intro">
@@ -129,14 +139,10 @@ table.stack td:not(:first-child)::before{content:attr(data-l);display:block;font
 <h3>문제 지도 <small>학생 문제 38개 · 모의 8개</small></h3>
 <div class="grid" id="grid"><a href="#q01" data-g="q01">01</a><a href="#q02" data-g="q02">02</a><a href="#q03" data-g="q03">03</a><a href="#q04" data-g="q04">04</a><a href="#q05" data-g="q05">05</a><a href="#q06" data-g="q06">06</a><a href="#q07" data-g="q07">07</a><a href="#q08" data-g="q08">08</a><a href="#q09" data-g="q09">09</a><a href="#q10" data-g="q10">10</a><a href="#q11" data-g="q11">11</a><a href="#q12" data-g="q12">12</a><a href="#q13" data-g="q13">13</a><a href="#q14" data-g="q14">14</a><a href="#q15" data-g="q15">15</a><a href="#q16" data-g="q16">16</a><a href="#q17" data-g="q17">17</a><a href="#q18" data-g="q18">18</a><a href="#q19" data-g="q19">19</a><a href="#q20" data-g="q20">20</a><a href="#q21" data-g="q21">21</a><a href="#q22" data-g="q22">22</a><a href="#q23" data-g="q23">23</a><a href="#q24" data-g="q24">24</a><a href="#q25" data-g="q25">25</a><a href="#q26" data-g="q26">26</a><a href="#q27" data-g="q27">27</a><a href="#q28" data-g="q28">28</a><a href="#q29" data-g="q29">29</a><a href="#q30" data-g="q30">30</a><a href="#q31" data-g="q31">31</a><a href="#q32" data-g="q32">32</a><a href="#q33" data-g="q33">33</a><a href="#q34" data-g="q34">34</a><a href="#q35" data-g="q35">35</a><a href="#q36" data-g="q36">36</a><a href="#q37" data-g="q37">37</a><a href="#q38" data-g="q38">38</a><a href="#m1" data-g="m1">M1</a><a href="#m2" data-g="m2">M2</a><a href="#m3" data-g="m3">M3</a><a href="#m4" data-g="m4">M4</a><a href="#m5" data-g="m5">M5</a><a href="#m6" data-g="m6">M6</a><a href="#m7" data-g="m7">M7</a><a href="#m8" data-g="m8">M8</a></div>
 <p class="legend">초록은 맞힌 문제, 주황은 다시 볼 문제입니다.</p>
-<div class="login" id="login">
-<p class="legend"><b>이름과 PIN으로 이어 보기</b> 다른 기기에서 같은 이름과 PIN을 넣으면 표시와 답이 이어집니다. 실명 대신 별명을 쓰세요.</p>
-<div class="row"><input id="nm" maxlength="30" autocomplete="username" placeholder="이름(별명)" aria-label="이름(별명)">
-<input id="pin" inputmode="numeric" pattern="[0-9]*" maxlength="8" type="password" autocomplete="current-password" placeholder="PIN 숫자 4~8자리" aria-label="PIN">
-<button type="button" id="go">불러오기</button></div></div>
-<div class="login" id="logout" hidden><p class="legend"><b id="whoami"></b> 이름으로 보는 중 <button type="button" id="out">이 기기에서 로그아웃</button></p></div>
+<div class="acct"><p class="legend" id="loggedin" hidden><b id="whoami"></b> 이름으로 보는 중 <button type="button" id="out">로그아웃</button></p>
+<p class="legend" id="loggedout">로그인하지 않았어요 <button type="button" id="loginbtn">이름과 PIN으로 로그인</button></p>
 <p class="legend" aria-live="polite"><span id="sync">로그인하지 않으면 표시와 답은 이 브라우저에만 저장됩니다.</span></p>
-<p class="legend">PIN은 서버에 암호화된 형태로만 저장되어 페이지 주인도 볼 수 없습니다. 5번 틀리면 10분 동안 잠기고, 잊으면 되찾을 수 없습니다. 이 기기에는 로그아웃할 때까지 이름과 PIN이 기억됩니다.</p>
+<p class="legend">PIN은 서버에 암호화된 형태로만 저장되어 페이지 주인도 볼 수 없습니다. 5번 틀리면 10분 동안 잠기고, 잊으면 되찾을 수 없습니다.</p></div>
 <p class="legend">형광펜은 굵은 개념어와, 답안에 들어가야 할 키워드가 설명·해설에서 처음 나오는 곳입니다. 문제 지문에는 칠하지 않았습니다.</p>
 <section class="unit" id="w2"><p class="kicker">W2 · EDUC340_W2.pdf · 11쪽</p><h2>교육사회학의 성격과 발달</h2>
 <h3>교육을 사회현상으로 읽기 <small>p.2–7</small></h3>
@@ -724,14 +730,14 @@ function paint(){
     a.textContent=(id[0]==='q'?'문제 ':'모의 M')+id.slice(1);rl.append(a,' ')}
 }
 const API='https://ikyccdgoeridmnorfqqi.supabase.co/rest/v1/rpc/',KEY='sb_publishable_CXntquOr6-nMnJnpPd4Dhg_8SGucK3d';
-let who=null,busy=false,again=false,timer=null,creating=false;
-const loginBox=document.getElementById('login'),outBox=document.getElementById('logout'),nameIn=document.getElementById('nm'),pinIn=document.getElementById('pin'),goBtn=document.getElementById('go');
+let who=null,busy=false,again=false,timer=null;
 async function rpc(f,body){
   const r=await fetch(API+f,{method:'POST',headers:{'apikey':KEY,'Content-Type':'application/json'},body:JSON.stringify(body)});
   if(!r.ok)throw new Error('http '+r.status);return r.json();
 }
 const lockMsg=u=>'PIN을 여러 번 틀려 '+new Date(u).toLocaleTimeString('ko-KR',{hour:'2-digit',minute:'2-digit'})+'까지 잠겼습니다.';
-function showIn(){loginBox.hidden=!!who;outBox.hidden=!who;if(who)document.getElementById('whoami').textContent=who.n}
+const $=id=>document.getElementById(id);
+function showIn(){$('loggedin').hidden=!who;$('loggedout').hidden=!!who;if(who)$('whoami').textContent=who.n}
 async function push(){
   if(!who)return; if(busy){again=true;return}
   busy=true;
@@ -762,39 +768,57 @@ function merge(remote){ // 더 최근 항목을 쓴다. 로컬이 더 최근이�
       else if(L&&lt>rt)localNewer=true;}}
   ls.set(LS,JSON.stringify(st));paint();return localNewer;
 }
-async function login(){
-  const n=nameIn.value.trim(),p=pinIn.value.trim();
-  if(!n||n.length>30){say('이름(별명)을 1~30자로 넣어 주세요.');return}
-  if(!/^[0-9]{4,8}$/.test(p)){say('PIN은 숫자 4~8자리입니다.');return}
-  goBtn.disabled=true;say('확인하는 중…');
+// ---- 토스식 시작 화면: 이름 → PIN 4자리(키패드) → 처음이면 PIN 확인 ----
+const gate=$('gate'),nameIn=$('nm'),dots=[...$('dots').children],next=$('gnext');
+let step='name',pin='',first='',gname='',working=false;
+function openGate(){gate.hidden=false;document.documentElement.style.overflow='hidden';setStep('name');nameIn.value=who?who.n:(nameIn.value||'');next.disabled=!nameIn.value.trim();setTimeout(()=>nameIn.focus(),50)}
+function closeGate(){gate.hidden=true;document.documentElement.style.overflow=''}
+function setStep(s){step=s;pin='';drawDots();$('gerr').textContent='';
+  $('g1').hidden=s!=='name';$('g2').hidden=s==='name';$('gback').hidden=s==='name';next.hidden=s!=='name';
+  if(s==='pin'){$('g2q').textContent='PIN 4자리를 입력해주세요';$('g2s').textContent='처음이면 지금 새로 정하면 돼요.'}
+  if(s==='confirm'){$('g2q').textContent='PIN을 한 번 더 입력해주세요';$('g2s').textContent='“'+gname+'”은(는) 처음 보는 이름이에요. 이 PIN으로 새로 만들게요.'}}
+function drawDots(){dots.forEach((d,i)=>d.className=i<pin.length?'on':'')}
+function shake(msg){$('gerr').textContent=msg;const d=$('dots');d.classList.remove('shake');void d.offsetWidth;d.classList.add('shake');pin='';drawDots()}
+function welcome(n,msg){who={n,p:first||pin};ls.set(K+'who',JSON.stringify(who));ls.set(K+'skip','');showIn();closeGate();say(msg);toast(msg)}
+function toast(t){const e=$('toast');e.textContent=t;e.classList.add('show');clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove('show'),2600)}
+async function submitPin(){
+  if(working)return;working=true;$('gerr').textContent='확인하고 있어요…';
   try{
-    if(creating){const r=await rpc('educ340_save',{p_name:n,p_pin:p,p_data:{s:st.s,a:st.a},p_create:true});
-      creating=false;goBtn.textContent='불러오기';
-      if(r.status==='created'){who={n,p};ls.set(K+'who',JSON.stringify(who));showIn();say('“'+n+'” 이름을 새로 만들었습니다. 이 기기의 기록을 올렸습니다.')}
-      else if(r.status==='wrong')say('그 사이에 같은 이름이 생겼습니다. 다른 이름을 쓰거나 PIN을 확인하세요.');
-      else say('만들지 못했습니다. 다시 시도해 주세요.');
-    }else{const r=await rpc('educ340_load',{p_name:n,p_pin:p});
-      if(r.status==='ok'){who={n,p};ls.set(K+'who',JSON.stringify(who));showIn();
-        const localNewer=merge(r.data);say('“'+n+'” 기록을 불러왔습니다.');if(localNewer)push()}
-      else if(r.status==='new'){creating=true;goBtn.textContent='이 이름으로 새로 만들기';
-        say('처음 보는 이름입니다. 오타가 아니면 한 번 더 누르세요. PIN은 잊으면 되찾을 수 없으니 기억해 두세요.')}
-      else if(r.status==='wrong')say('PIN이 맞지 않습니다. 5번 틀리면 10분 동안 잠깁니다.');
-      else if(r.status==='locked')say(lockMsg(r.until));
-      else say('이름이나 PIN 형식을 확인해 주세요.');}
-  }catch(e){say('서버에 연결하지 못했습니다. 잠시 뒤 다시 눌러 주세요.')}
-  goBtn.disabled=false;
+    if(step==='pin'){const r=await rpc('educ340_load',{p_name:gname,p_pin:pin});
+      if(r.status==='ok'){first=pin;const localNewer=merge(r.data);welcome(gname,'“'+gname+'”님, 이어서 볼게요.');first='';if(localNewer)push()}
+      else if(r.status==='new'){first=pin;setStep('confirm')}
+      else if(r.status==='wrong')shake('PIN이 맞지 않아요. 5번 틀리면 10분 동안 잠겨요.');
+      else if(r.status==='locked')shake(lockMsg(r.until));
+      else shake('다시 입력해주세요.');}
+    else if(step==='confirm'){
+      if(pin!==first){first='';setStep('pin');shake('PIN이 일치하지 않아요. 처음부터 다시 입력해주세요.')}
+      else{const r=await rpc('educ340_save',{p_name:gname,p_pin:pin,p_data:{s:st.s,a:st.a},p_create:true});
+        if(r.status==='created'){welcome(gname,'“'+gname+'” 이름을 만들었어요. 이제 어느 기기에서든 이어서 볼 수 있어요.');first=''}
+        else{first='';setStep('pin');shake('그 사이 같은 이름이 생겼어요. PIN을 다시 확인하거나 다른 이름을 써 주세요.')}}}
+  }catch(e){shake('서버에 연결하지 못했어요. 잠시 뒤 다시 입력해주세요.')}
+  working=false;
 }
-function logout(clear){who=null;ls.set(K+'who','');showIn();if(clear){pinIn.value='';say('이 기기에서 로그아웃했습니다. 이 브라우저의 기록은 남아 있습니다.')}}
-goBtn.addEventListener('click',login);
-pinIn.addEventListener('keydown',e=>{if(e.key==='Enter')login()});
-nameIn.addEventListener('input',()=>{if(creating){creating=false;goBtn.textContent='불러오기'}});
-document.getElementById('out').addEventListener('click',()=>logout(true));
+function key(k){if(step==='name'||working)return;
+  if(k==='del'){pin=pin.slice(0,-1);$('gerr').textContent='';drawDots();return}
+  if(pin.length<4){pin+=k;drawDots();if(pin.length===4)setTimeout(submitPin,120)}}
+$('pad').addEventListener('click',e=>{const b=e.target.closest('button');if(b&&b.dataset.k)key(b.dataset.k)});
+document.addEventListener('keydown',e=>{if(gate.hidden||step==='name')return;
+  if(/^[0-9]$/.test(e.key)){key(e.key);e.preventDefault()}else if(e.key==='Backspace'){key('del');e.preventDefault()}});
+nameIn.addEventListener('input',()=>{next.disabled=!nameIn.value.trim()});
+const toPin=()=>{const n=nameIn.value.trim();if(!n||n.length>30)return;gname=n;setStep('pin')};
+next.addEventListener('click',toPin);
+nameIn.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.isComposing)toPin()});
+$('gback').addEventListener('click',()=>{first='';setStep('name');nameIn.focus()});
+$('gskip').addEventListener('click',()=>{ls.set(K+'skip','1');closeGate();say('로그인하지 않아 표시와 답은 이 브라우저에만 저장됩니다.')});
+$('loginbtn').addEventListener('click',openGate);
+function logout(clear){who=null;ls.set(K+'who','');showIn();if(clear)say('이 기기에서 로그아웃했습니다. 이 브라우저의 기록은 남아 있습니다.')}
+$('out').addEventListener('click',()=>{logout(true);openGate()});
 async function refresh(){ // 다른 기기에서 바꾼 것을 가져온다
   if(!who||busy)return;
   try{const r=await rpc('educ340_load',{p_name:who.n,p_pin:who.p});if(r.status==='ok'&&merge(r.data))push()}catch(e){}
 }
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')refresh()});
-try{const w=JSON.parse(ls.get(K+'who')||'null');if(w&&w.n&&w.p){who=w;nameIn.value=w.n;showIn();say('“'+w.n+'” 이름으로 이어서 보는 중입니다.');refresh()}else showIn()}catch(e){showIn()}
+try{const w=JSON.parse(ls.get(K+'who')||'null');if(w&&w.n&&w.p){who=w;showIn();say('“'+w.n+'” 이름으로 이어서 보는 중입니다.');refresh()}else{showIn();if(!ls.get(K+'skip'))openGate()}}catch(e){showIn();openGate()}
 let end=0,tick=null;const clock=document.getElementById('clock'),start=document.getElementById('tstart');
 const show=ms=>{const s=Math.max(0,Math.round(ms/1000));clock.textContent=String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0')};
 start.addEventListener('click',()=>{
